@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SUN FIT Coach v14</title>
+  <title>SUN FIT Coach v15</title>
   <style>
     :root {
       --bg: #141210;
@@ -96,27 +96,39 @@
     .tpl-chip button { padding: 0; min-width: 0; background: transparent; color: var(--sun); font-size: 12px; }
     details summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--muted); }
 
-    /* Полноэкранный режим: цифры сверху -> этап в середине -> упражнение крупно внизу */
+    /* Полноэкранный режим v15: без рамки, мягкая подсветка фона (Вариант Б) */
     .fs-overlay {
       position: fixed; inset: 0; z-index: 999;
-      background: var(--bg);
+      background: radial-gradient(circle at 50% 18%, rgba(255, 183, 3, 0.16), transparent 55%), var(--bg);
       display: none; flex-direction: column; justify-content: space-between;
       padding: 20px 18px 28px; text-align: center;
-      border: 6px solid var(--work);
+      border: none;
+      transition: background .3s ease;
     }
-    .fs-overlay.rest { border-color: var(--rest); }
-    .fs-overlay.gear { border-color: var(--gear); }
+    .fs-overlay.rest {
+      background: radial-gradient(circle at 50% 18%, rgba(46, 196, 182, 0.16), transparent 55%), var(--bg);
+    }
+    .fs-overlay.gear {
+      background: radial-gradient(circle at 50% 18%, rgba(255, 89, 94, 0.16), transparent 55%), var(--bg);
+    }
     .fs-overlay.open { display: flex; }
-    .fs-top { display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .fs-top-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; }
-    .fs-clock { font-size: clamp(86px, 26vw, 176px); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 0.98; }
-    .fs-stage { font-size: clamp(18px, 4.2vw, 28px); font-weight: 800; color: var(--sun); text-transform: uppercase; letter-spacing: 0.04em; }
-    .fs-bottom { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .fs-hero { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 12px; }
+    .fs-clock { font-size: clamp(104px, 31vw, 220px); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 0.94; }
+    .fs-stage { font-size: clamp(24px, 5.5vw, 38px); font-weight: 800; color: var(--sun); letter-spacing: 0.03em; }
+    .fs-overlay.rest .fs-stage { color: var(--rest); }
+    .fs-overlay.gear .fs-stage { color: var(--gear); }
+    .fs-bar { width: 100%; max-width: 560px; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .fs-bar > div { height: 100%; width: 0%; background: var(--work); transition: width .25s linear; }
+    .fs-overlay.rest .fs-bar > div { background: var(--rest); }
+    .fs-overlay.gear .fs-bar > div { background: var(--gear); }
+    .fs-mid { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: auto 0; padding: 12px 0; }
     .fs-title {
-      font-size: clamp(36px, 9.5vw, 72px); font-weight: 900; line-height: 1.08;
+      font-size: clamp(38px, 9.8vw, 76px); font-weight: 900; line-height: 1.06;
       display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .fs-next { font-size: 15px; color: var(--muted); }
+    .fs-next { font-size: 16px; color: var(--muted); }
+    .fs-controls { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   </style>
 </head>
 <body>
@@ -125,7 +137,7 @@
       <div class="sun-badge">SF</div>
       <div>
         <h1>SUN FIT COACH</h1>
-        <div class="sub" id="summaryLine">v14 • 240+ упражнений без повторов</div>
+        <div class="sub" id="summaryLine">v15 • 1000+ упражнений без повторов</div>
       </div>
     </div>
     <div class="row" style="gap:6px;">
@@ -367,20 +379,26 @@
     <div id="livePlanOut"></div>
   </section>
 
-  <!-- Полноэкранный режим: цифры сверху -> этап в середине -> упражнение крупно внизу -->
+  <!-- Полноэкранный режим v15: без рамки, Вариант Б -->
   <div class="fs-overlay" id="fsOverlay">
-    <div class="fs-top">
-      <div class="fs-top-bar">
-        <span class="pill" id="fsMeta">ШАГ 1/1</span>
-        <button class="sec mini" type="button" onclick="closeFullscreen()">Закрыть ✕</button>
-      </div>
-      <div class="fs-clock" id="fsClock">00:45</div>
-      <div class="fs-stage" id="fsStage">РАБОТА</div>
+    <div class="fs-top-bar">
+      <span class="pill" id="fsMeta">ШАГ 1/1</span>
+      <button class="sec mini" type="button" onclick="closeFullscreen()">Закрыть ✕</button>
     </div>
-    <div class="fs-bottom">
-      <div class="fs-title" id="fsTitle">Разминка</div>
+
+    <div class="fs-hero">
+      <div class="fs-clock" id="fsClock">05:00</div>
+      <div class="fs-stage" id="fsStage">Разминка</div>
+      <div class="fs-bar"><div id="fsBar"></div></div>
+    </div>
+
+    <div class="fs-mid">
+      <div class="fs-title" id="fsTitle"></div>
       <div class="fs-next" id="fsNext">Далее: подготовка</div>
-      <div class="row" style="justify-content:center; width:100%; max-width:440px; margin-top:6px;">
+    </div>
+
+    <div class="fs-controls">
+      <div class="row" style="justify-content:center; width:100%; max-width:440px;">
         <button class="sec" type="button" onclick="shiftSec(-5)">-5с</button>
         <button id="fsRunBtn" type="button" onclick="toggleRun()">Старт</button>
         <button class="sec" type="button" onclick="shiftSec(5)">+5с</button>
@@ -391,8 +409,8 @@
 <script>
 const WARMUP_SEC = 300;
 const COOLDOWN_SEC = 300;
-const THEME_KEY = "sunfit_theme_v14";
-const TPL_KEY = "sunfit_templates_v14";
+const THEME_KEY = "sunfit_theme_v15";
+const TPL_KEY = "sunfit_templates_v15";
 
 const BLOCK_LABELS = {
   strength: "Силовой",
@@ -402,36 +420,77 @@ const BLOCK_LABELS = {
 };
 
 const SEEDS = [
+  // Ягодицы и ЗПБ
   { zone:"glutes", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Ягодичный мост с гантелью" },
   { zone:"glutes", eq:"bodybar", k:1, b:1, w:1, li:1, st:1, base:"Мост с бодибаром" },
   { zone:"glutes", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Мост с разведением резинки" },
   { zone:"glutes", eq:"none", k:1, b:1, w:1, li:1, st:0, base:"Одноногий ягодичный мост" },
-  { zone:"hamstrings", eq:"bodybar", k:0, b:1, w:1, li:1, st:0, base:"Румынская тяга с бодибаром" },
-  { zone:"hamstrings", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Румынская тяга" },
+  { zone:"glutes", eq:"kettlebell", k:1, b:1, w:1, li:1, st:0, base:"Хип-траст с гирей" },
+  { zone:"glutes", eq:"medball", k:1, b:1, w:1, li:1, st:1, base:"Мост со сжатием медбола" },
+  { zone:"glutes", eq:"step", k:1, b:1, w:1, li:1, st:0, base:"Мост со стопами на степе" },
   { zone:"glutes", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Ракушка с резинкой" },
   { zone:"glutes", eq:"band", k:0, b:1, w:1, li:1, st:0, base:"Приставные шаги с резинкой" },
+  { zone:"glutes", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Отведение бедра в упоре с резинкой" },
+  { zone:"glutes", eq:"mat", k:1, b:1, w:0, li:1, st:0, base:"Пожарный гидрант на коврике" },
+  { zone:"glutes", eq:"none", k:1, b:1, w:1, li:1, st:1, base:"Удержание моста на одной ноге" },
+  { zone:"hamstrings", eq:"bodybar", k:0, b:1, w:1, li:1, st:0, base:"Румынская тяга с бодибаром" },
+  { zone:"hamstrings", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Румынская тяга" },
+  { zone:"hamstrings", eq:"kettlebell", k:0, b:1, w:1, li:1, st:0, base:"Тяга гири на прямых ногах" },
+  { zone:"hamstrings", eq:"mat", k:1, b:1, w:0, li:1, st:0, base:"Сгибание голени на коврике" },
+  { zone:"hamstrings", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Наклон корпуса с резинкой" },
+  { zone:"hamstrings", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Мёртвая тяга в полуприседе" },
+  // Ноги
   { zone:"legs", eq:"dumbbells", k:0, b:1, w:1, li:1, st:0, base:"Гоблет-присед с гантелью" },
   { zone:"legs", eq:"none", k:0, b:1, w:1, li:1, st:1, base:"Стульчик у стены" },
   { zone:"legs", eq:"dumbbells", k:0, b:1, w:1, li:1, st:0, base:"Обратные выпады с гантелями" },
   { zone:"legs", eq:"step", k:0, b:1, w:1, li:1, st:0, base:"Зашагивание на степ" },
+  { zone:"legs", eq:"bodybar", k:0, b:1, w:1, li:1, st:0, base:"Присед с бодибаром на плечах" },
+  { zone:"legs", eq:"kettlebell", k:0, b:1, w:1, li:1, st:0, base:"Сумо-присед с гирей" },
+  { zone:"legs", eq:"band", k:0, b:1, w:1, li:1, st:0, base:"Присед с резинкой над коленями" },
+  { zone:"legs", eq:"none", k:0, b:1, w:1, li:1, st:0, base:"Болгарский сплит-присед с опорой" },
+  { zone:"legs", eq:"dumbbells", k:0, b:1, w:1, li:1, st:0, base:"Боковые выпады с гантелями" },
+  { zone:"legs", eq:"medball", k:0, b:1, w:1, li:1, st:0, base:"Присед с выносом медбола" },
+  { zone:"legs", eq:"step", k:0, b:1, w:1, li:1, st:0, base:"Подъём на носки на степе" },
+  { zone:"legs", eq:"none", k:0, b:1, w:1, li:1, st:1, base:"Полуприсед с фиксацией" },
+  // Спина, грудь, плечи, руки
   { zone:"back", eq:"dumbbells", k:1, b:0, w:1, li:1, st:0, base:"Тяга гантелей в наклоне" },
   { zone:"back", eq:"band", k:1, b:1, w:1, li:1, st:1, base:"Разведение резинки на груди" },
   { zone:"back", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Супермен" },
   { zone:"back", eq:"kettlebell", k:1, b:0, w:1, li:1, st:0, base:"Тяга гири одной рукой" },
+  { zone:"back", eq:"bodybar", k:1, b:0, w:1, li:1, st:0, base:"Тяга бодибара в наклоне" },
+  { zone:"back", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Тяга резинки к поясу" },
+  { zone:"back", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Крылья ангела лёжа" },
+  { zone:"back", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Шраги с гантелями" },
   { zone:"chest", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Жим гантелей лёжа" },
   { zone:"chest", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Жим резинки от груди" },
   { zone:"chest", eq:"none", k:1, b:1, w:0, li:1, st:0, base:"Отжимания с колен" },
+  { zone:"chest", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Разводка гантелей лёжа" },
+  { zone:"chest", eq:"step", k:1, b:1, w:0, li:1, st:0, base:"Отжимания от степа" },
+  { zone:"chest", eq:"medball", k:1, b:1, w:0, li:1, st:0, base:"Сжатие медбола у груди" },
   { zone:"shoulders", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Жим гантелей" },
   { zone:"shoulders", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Махи гантелями в стороны" },
   { zone:"shoulders", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Жим резинки вверх" },
+  { zone:"shoulders", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Махи гантелями вперёд" },
+  { zone:"shoulders", eq:"kettlebell", k:1, b:1, w:1, li:1, st:0, base:"Жим гири одной рукой" },
+  { zone:"shoulders", eq:"bodybar", k:1, b:1, w:1, li:1, st:0, base:"Армейский жим с бодибаром" },
   { zone:"arms", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Сгибания на бицепс" },
   { zone:"arms", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Французский жим" },
   { zone:"arms", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Разгибания на трицепс" },
+  { zone:"arms", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Молотковые сгибания" },
+  { zone:"arms", eq:"step", k:1, b:1, w:0, li:1, st:0, base:"Обратные отжимания от степа" },
+  { zone:"arms", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Бицепс с резинкой" },
+  // Пресс, кор и пилатес
   { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Мёртвый жук" },
   { zone:"core", eq:"mat", k:1, b:1, w:0, li:1, st:1, base:"Планка на предплечьях" },
   { zone:"core", eq:"mat", k:1, b:1, w:0, li:1, st:1, base:"Боковая планка с колена" },
   { zone:"core", eq:"medball", k:1, b:1, w:1, li:1, st:0, base:"Русский твист с медболом" },
   { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Лодочка" },
+  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:0, base:"Скручивания на коврике" },
+  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:0, base:"Велосипед лёжа" },
+  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:0, base:"Касание пяток" },
+  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Сотня в пилатесе" },
+  { zone:"core", eq:"band", k:1, b:1, w:1, li:1, st:1, base:"Паллоф-пресс с резинкой" },
+  // Кроссфит, Табата, бокс и кардио
   { zone:"cardio", eq:"none", k:1, b:1, w:1, li:1, st:0, base:"Конькобежец без прыжка" },
   { zone:"cardio", eq:"none", k:1, b:1, w:1, li:0, st:0, base:"Джампинг-джек" },
   { zone:"cardio", eq:"none", k:1, b:1, w:1, li:1, st:0, base:"Шаговый джампинг-джек" },
@@ -442,6 +501,11 @@ const SEEDS = [
   { zone:"cardio", eq:"mat", k:1, b:1, w:0, li:1, st:0, base:"Скалолаз" },
   { zone:"cardio", eq:"step", k:0, b:1, w:1, li:1, st:0, base:"Степ-тапы" },
   { zone:"cardio", eq:"medball", k:1, b:1, w:1, li:1, st:0, base:"Слэм медбола" },
+  { zone:"cardio", eq:"none", k:1, b:1, w:1, li:1, st:0, base:"Боксерская двойка в темпе" },
+  { zone:"cardio", eq:"none", k:1, b:1, w:1, li:1, st:0, base:"Уклон и прямой удар" },
+  { zone:"cardio", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Фермерская проходка на месте" },
+  { zone:"cardio", eq:"step", k:0, b:1, w:1, li:1, st:0, base:"Базовый шаг на степе" },
+  // Стретчинг, МФР и мобилизация
   { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Кошка-корова" },
   { zone:"mobility", eq:"mat", k:1, b:1, w:0, li:1, st:1, base:"Собака мордой вниз" },
   { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Поза ребёнка" },
@@ -449,7 +513,9 @@ const SEEDS = [
   { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Поза голубь" },
   { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Наклон к прямой ноге" },
   { zone:"mobility", eq:"none", k:1, b:1, w:1, li:1, st:1, base:"Круги плечами" },
-  { zone:"mobility", eq:"band", k:1, b:1, w:1, li:1, st:1, base:"Провороты с резинкой" }
+  { zone:"mobility", eq:"band", k:1, b:1, w:1, li:1, st:1, base:"Провороты с резинкой" },
+  { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Раскрытие грудного отдела лёжа" },
+  { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Мягкая скрутка лёжа" }
 ];
 const VARS = [
   ["база","Контроль корпуса и дыхания."],
@@ -457,17 +523,24 @@ const VARS = [
   ["темп 3-1-1-0","Плавный возврат в старт."],
   ["с опорой","Чистая техника с опорой."],
   ["по очереди","Ровная работа на обе стороны."],
-  ["изометрия","Удержание с контролем таза."]
+  ["изометрия","Удержание с контролем таза."],
+  ["левая сторона","Акцент на левую сторону."],
+  ["правая сторона","Акцент на правую сторону."],
+  ["пульс 1.5","Короткий дожим в нижней точке."],
+  ["медленно","Плавный контроль без инерции."],
+  ["табата-темп","Ровный активный ритм."],
+  ["анти-ротация","Таз и рёбра неподвижны."],
+  ["дыхание 4-4","Глубокий вдох и долгий выдох."]
 ];
 const CATALOG = [];
 SEEDS.forEach((s, idx) => {
   VARS.forEach((v, vi) => {
     CATALOG.push({
-      id: idx * 10 + vi + 1,
+      id: idx * 20 + vi + 1,
       baseName: s.base,
       shortName: s.base,
       name: vi === 0 ? s.base : `${s.base} · ${v[0]}`,
-      zone: s.zone, eq: s.eq, k: !!s.k, b: !!s.b, w: !!s.w, li: !!s.li, st: !!(s.st || vi === 1 || vi === 5),
+      zone: s.zone, eq: s.eq, k: !!s.k, b: !!s.b, w: !!s.w, li: !!s.li, st: !!(s.st || vi === 1 || vi === 5 || vi === 9),
       cue: v[1]
     });
   });
@@ -529,9 +602,7 @@ function speakCue(phrase) {
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(phrase);
-    u.lang = "ru-RU";
-    u.rate = 1.04;
-    u.pitch = 1.0;
+    u.lang = "ru-RU"; u.rate = 1.04; u.pitch = 1.0;
     const voices = speechSynthesis.getVoices().filter(v => /ru/i.test(v.lang));
     const idx = parseInt(document.getElementById("voiceSelect").value, 10);
     if (voices[idx]) u.voice = voices[idx];
@@ -597,7 +668,7 @@ function buildSteps() {
   const s = sessions[0];
   const arr = [];
 
-  if (warm > 0) arr.push({ title:"Разминка", shortTitle:"Разминка", stage:"Разминка", type:"rest", sec:warm, hint:"Суставы и дыхание" });
+  if (warm > 0) arr.push({ title:"Разминка", shortTitle:"", stage:"Разминка", isPhaseOnly:true, type:"rest", sec:warm, hint:"Суставы и дыхание" });
 
   if (mode === "auto" && s) {
     const reps = [num("rBlock1", 1), num("rBlock2", 1), num("rBlock3", 1)];
@@ -608,15 +679,15 @@ function buildSteps() {
           arr.push({
             title: ex.name, shortTitle: ex.shortName,
             stage: `${b.title} · Круг ${lap}/${k}`,
-            type:"work", sec:work, hint:`${eIdx+1}/${b.items.length} · ${ex.cue}`
+            isPhaseOnly:false, type:"work", sec:work, hint:`${eIdx+1}/${b.items.length} · ${ex.cue}`
           });
           if (rest > 0 && !(bIdx === s.blocks.length - 1 && lap === k && eIdx === b.items.length - 1)) {
-            arr.push({ title:"Пауза", shortTitle:"Пауза", stage:"Отдых", type:"rest", sec:rest, hint:"Восстановление" });
+            arr.push({ title:"Пауза", shortTitle:"", stage:"Пауза", isPhaseOnly:true, type:"rest", sec:rest, hint:"Восстановление" });
           }
         });
       }
       if (bIdx < s.blocks.length - 1 && gear > 0) {
-        arr.push({ title:"Смена инвентаря", shortTitle:"Смена", stage:"Смена инвентаря", type:"gear", sec:gear, hint:gearHint });
+        arr.push({ title:"Смена инвентаря", shortTitle:"", stage:"Смена инвентаря", isPhaseOnly:true, type:"gear", sec:gear, hint:gearHint });
       }
     });
   } else {
@@ -625,13 +696,13 @@ function buildSteps() {
     const flat = s ? s.blocks.flatMap(b => b.items) : [];
     for (let r = 1; r <= rounds; r++) {
       const ex = flat.length ? flat[(r - 1) % flat.length] : null;
-      arr.push({ title: ex ? ex.name : `Раунд ${r}`, shortTitle: ex ? ex.shortName : `Раунд ${r}`, stage:"Работа", type:"work", sec:work, hint: ex ? ex.cue : "Работа" });
-      if (r < rounds && rest > 0) arr.push({ title:"Пауза", shortTitle:"Пауза", stage:"Отдых", type:"rest", sec:rest, hint:"Восстановление" });
-      if (gearEvery > 0 && gear > 0 && r < rounds && r % gearEvery === 0) arr.push({ title:"Смена инвентаря", shortTitle:"Смена", stage:"Смена инвентаря", type:"gear", sec:gear, hint:gearHint });
+      arr.push({ title: ex ? ex.name : `Раунд ${r}`, shortTitle: ex ? ex.shortName : `Раунд ${r}`, stage:"Работа", isPhaseOnly:false, type:"work", sec:work, hint: ex ? ex.cue : "Работа" });
+      if (r < rounds && rest > 0) arr.push({ title:"Пауза", shortTitle:"", stage:"Пауза", isPhaseOnly:true, type:"rest", sec:rest, hint:"Восстановление" });
+      if (gearEvery > 0 && gear > 0 && r < rounds && r % gearEvery === 0) arr.push({ title:"Смена инвентаря", shortTitle:"", stage:"Смена инвентаря", isPhaseOnly:true, type:"gear", sec:gear, hint:gearHint });
     }
   }
 
-  if (cool > 0) arr.push({ title:"Заминка", shortTitle:"Заминка", stage:"Заминка", type:"rest", sec:cool, hint:"Растяжка и восстановление" });
+  if (cool > 0) arr.push({ title:"Заминка", shortTitle:"", stage:"Заминка", isPhaseOnly:true, type:"rest", sec:cool, hint:"Растяжка и восстановление" });
   return arr;
 }
 
@@ -704,27 +775,30 @@ function openTelegram() {
 }
 
 function renderLive(animateCue = true) {
-  const st = steps[curIdx] || { title:"Пусто", shortTitle:"Пусто", stage:"", sec:0, hint:"", type:"work" };
+  const st = steps[curIdx] || { title:"Пусто", shortTitle:"", stage:"", isPhaseOnly:true, sec:0, hint:"", type:"work" };
   const next = steps[curIdx + 1];
   const total = steps.reduce((a, b) => a + b.sec, 0);
   const rem = left + steps.slice(curIdx + 1).reduce((a, b) => a + b.sec, 0);
   const toneClass = st.type === "rest" ? "rest" : st.type === "gear" ? "gear" : "";
 
   document.getElementById("liveCard").className = "card live-card " + toneClass;
-  document.getElementById("fsOverlay").className = "fs-overlay " + (document.getElementById("fsOverlay").classList.contains("open") ? "open " : "") + toneClass;
+  const fsOpen = document.getElementById("fsOverlay").classList.contains("open");
+  document.getElementById("fsOverlay").className = "fs-overlay " + (fsOpen ? "open " : "") + toneClass;
 
   const label = st.type === "gear" ? "СМЕНА ИНВЕНТАРЯ" : st.type === "rest" ? "ПАУЗА" : "РАБОТА";
   document.getElementById("phasePill").textContent = `${label} • ШАГ ${curIdx + 1}/${steps.length}`;
   document.getElementById("clockMeta").textContent = `Итого ${fmt(total)} • Осталось ${fmt(rem)}`;
   document.getElementById("liveClock").textContent = fmt(left);
 
-  const nextShort = next ? (next.shortTitle || next.title) : "Финал";
+  const nextShort = next ? (next.isPhaseOnly ? next.title : (next.shortTitle || next.title)) : "Финал";
   const nextText = next ? `Далее: ${nextShort} · ${fmt(next.sec)}` : (st.hint || "Финал");
+  const fsTitleVal = st.isPhaseOnly ? "" : (st.shortTitle || st.title);
+
   const cueEl = document.getElementById("cueStage");
   const applyCue = () => {
     document.getElementById("liveTitle").textContent = st.title;
     document.getElementById("liveNext").textContent = nextText;
-    document.getElementById("fsTitle").textContent = st.shortTitle || st.title;
+    document.getElementById("fsTitle").textContent = fsTitleVal;
     document.getElementById("fsNext").textContent = nextText;
   };
   if (animateCue && lastAnnouncedIdx !== curIdx) {
@@ -737,11 +811,13 @@ function renderLive(animateCue = true) {
     applyCue();
   }
 
+  const pct = `${st.sec ? ((st.sec - left) / st.sec) * 100 : 0}%`;
   document.getElementById("fsMeta").textContent = `ШАГ ${curIdx + 1}/${steps.length}`;
   document.getElementById("fsStage").textContent = st.stage || label;
   document.getElementById("fsClock").textContent = fmt(left);
-  document.getElementById("liveBar").style.width = `${st.sec ? ((st.sec - left) / st.sec) * 100 : 0}%`;
-  document.getElementById("summaryLine").textContent = `v14 • ${document.getElementById("calcMode").value === "auto" ? "Авто" : "Ручной"} • ${fmt(total)}`;
+  document.getElementById("fsBar").style.width = pct;
+  document.getElementById("liveBar").style.width = pct;
+  document.getElementById("summaryLine").textContent = `v15 • ${CATALOG.length} упр. • ${fmt(total)}`;
 
   document.getElementById("stepList").innerHTML = steps.map((s, i) => `
     <div class="item ${i === curIdx ? "active" : ""}">
@@ -863,7 +939,7 @@ function buildPlan() {
   if (opts.useHist) lastHist = hist;
   drawPlans();
   rebuildTiming();
-  document.getElementById("buildStatus").textContent = `Собрано без повторов: ${sessions.length} • Блоки: ${opts.ns.join("/")} упр.`;
+  document.getElementById("buildStatus").textContent = `Собрано без повторов: ${sessions.length} • База: ${CATALOG.length} поз.`;
 }
 
 function replaceEx(sIdx, bIdx, eIdx) {
