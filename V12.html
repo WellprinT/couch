@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SUN FIT Coach v12</title>
+  <style>
+    :root {
+      --bg: #141210;
+      --surface: #1f1b17;
+      --surface-2: #2b2520;
+      --text: #fff8ee;
+      --muted: #b8aa99;
+      --sun: #ff9f1c;
+      --sun-soft: rgba(255, 159, 28, 0.16);
+      --work: #ffb703;
+      --rest: #2ec4b6;
+      --gear: #ff595e;
+      --border: #3d352e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+      background: radial-gradient(circle at top right, rgba(255,159,28,0.14), transparent 45%), var(--bg);
+      color: var(--text);
+      padding: 16px 14px 86px;
+    }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .sun-badge {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #ffd166, #ff9f1c);
+      color: #141210; font-weight: 900; display: grid; place-items: center; font-size: 16px;
+    }
+    h1 { margin: 0; font-size: 19px; letter-spacing: 0.02em; }
+    .sub { color: var(--muted); font-size: 11.5px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--surface); padding: 5px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 12px; }
+    .tab { border: none; background: transparent; color: var(--muted); padding: 10px 8px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .tab.active { background: var(--sun); color: #141210; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 15px; margin-bottom: 12px; }
+    .live-card { border-width: 2px; border-color: var(--work); transition: border-color .35s ease; }
+    .live-card.rest { border-color: var(--rest); }
+    .live-card.gear { border-color: var(--gear); }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--sun-soft); color: var(--sun); }
+    .clock { font-size: 52px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.05; margin: 10px 0 8px; }
+    .cue-stage { transition: opacity .26s ease, transform .26s ease; opacity: 1; transform: translateY(0); }
+    .cue-stage.is-switching { opacity: 0; transform: translateY(6px); }
+    .ex-now { font-size: 21px; font-weight: 800; margin: 0 0 4px; }
+    .ex-next { font-size: 13px; color: var(--muted); }
+    .bar { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 12px 0; }
+    .bar > div { height: 100%; width: 0%; background: linear-gradient(90deg, #ffd166, #ff9f1c); transition: width .25s linear; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    label.fld { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--muted); }
+    label.chk { display: flex; gap: 6px; align-items: center; font-size: 12.5px; background: var(--surface-2); padding: 8px 10px; border-radius: 10px; }
+    input, select, button { border-radius: 12px; padding: 11px 12px; font-size: 13.5px; border: 1px solid var(--border); font-weight: 700; }
+    input, select { background: var(--surface-2); color: var(--text); width: 100%; }
+    button { background: var(--sun); color: #141210; border-color: transparent; cursor: pointer; flex: 1; min-width: 90px; }
+    button.sec { background: var(--surface-2); color: var(--text); border-color: var(--border); flex: 0 1 auto; }
+    button.mini { padding: 7px 10px; font-size: 12px; min-width: 0; flex: 0 0 auto; border-radius: 9px; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; margin-bottom: 7px; font-size: 13px; }
+    .item.active { border-color: var(--sun); }
+    .small { font-size: 11.5px; color: var(--muted); }
+    ol { margin: 0; padding-left: 18px; }
+    li { margin-bottom: 8px; font-size: 13.5px; }
+    .li-row { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .status { font-size: 12px; color: var(--rest); min-height: 18px; margin-top: 8px; }
+    .tpl-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 700; }
+    .tpl-chip button { padding: 0; min-width: 0; background: transparent; color: var(--sun); font-size: 12px; }
+    details summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="sun-badge">SF</div>
+      <div>
+        <h1>SUN FIT COACH</h1>
+        <div class="sub" id="summaryLine">240 упражнений • 3 блока • Круги (сценарий А)</div>
+      </div>
+    </div>
+    <button class="sec mini" type="button" onclick="openTelegram()">TG Музыка</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" id="tab-live" type="button" onclick="switchTab('live')">Класс</button>
+    <button class="tab" id="tab-build" type="button" onclick="switchTab('build')">Конструктор</button>
+    <button class="tab" id="tab-time" type="button" onclick="switchTab('time')">Тайминг</button>
+  </div>
+
+  <section class="view active" id="view-live">
+    <div class="card live-card" id="liveCard">
+      <div class="row" style="justify-content:space-between;">
+        <span class="pill" id="phasePill">РАБОТА • ШАГ 1/1</span>
+        <span class="small" id="clockMeta">Итого 00:00 • Осталось 00:00</span>
+      </div>
+      <div class="clock" id="liveClock">05:00</div>
+      <div class="cue-stage" id="cueStage">
+        <div class="ex-now" id="liveTitle">Разминка</div>
+        <div class="ex-next" id="liveNext">Далее: подготовка</div>
+      </div>
+      <div class="bar"><div id="liveBar"></div></div>
+      <div class="row" style="margin-bottom:8px;">
+        <button id="runBtn" type="button" onclick="toggleRun()">Старт</button>
+        <button class="sec mini" type="button" onclick="shiftSec(-5)">-5с</button>
+        <button class="sec mini" type="button" onclick="shiftSec(5)">+5с</button>
+        <button class="sec mini" type="button" onclick="prevStep()">◀</button>
+        <button class="sec mini" type="button" onclick="nextStep()">▶</button>
+        <button class="sec mini" type="button" onclick="resetRun()">Сброс</button>
+      </div>
+      <details style="margin-top:6px;">
+        <summary>Звук, сигналы и фон</summary>
+        <div class="row" style="margin-top:8px;">
+          <button class="sec mini" type="button" onclick="beep(2,880)">Тест сигнала</button>
+          <label class="chk" style="padding:5px 9px;"><input type="checkbox" id="soundOn" checked /> Сигналы</label>
+          <select id="musicMode" style="width:auto; padding:6px 9px; font-size:12px;" onchange="applyMusicMode()">
+            <option value="telegram" selected>Фон: Telegram</option>
+            <option value="beat">Фон: Пульс BPM</option>
+            <option value="track">Фон: Файл</option>
+          </select>
+          <select id="bpmSelect" style="width:auto; padding:6px 9px; font-size:12px;" onchange="updateBpm()">
+            <option value="115">115 BPM</option>
+            <option value="126">126 BPM</option>
+            <option value="128" selected>128 BPM</option>
+            <option value="136">136 BPM</option>
+            <option value="140">140 BPM</option>
+          </select>
+        </div>
+        <div class="row" id="fileRow" style="display:none; margin-top:8px;">
+          <input type="file" id="audioFiles" accept="audio/*" multiple onchange="loadAudioFiles(event)" />
+          <select id="trackSelect" onchange="applyMusicMode()"></select>
+        </div>
+        <audio id="player" playsinline loop></audio>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+        <b>Шаблоны класса</b>
+        <div class="row" style="gap:6px;">
+          <input id="tplName" placeholder="Имя шаблона" style="width:130px; padding:6px 9px; font-size:12px;" />
+          <button class="sec mini" type="button" onclick="saveTemplate()">Сохранить</button>
+        </div>
+      </div>
+      <div class="row" id="tplList"></div>
+    </div>
+
+    <div id="livePlanOut"></div>
+  </section>
+
+  <section class="view" id="view-build">
+    <div class="card">
+      <div class="grid2" style="margin-bottom:8px;">
+        <label class="fld">Фокус / зона
+          <select id="format">
+            <option value="all_body" selected>Всё тело (баланс зон)</option>
+            <option value="glutes">Ягодицы и ЗПБ</option>
+            <option value="legs">Ноги (квадрицепс + ЗПБ)</option>
+            <option value="upper">Верх (грудь, спина, плечи, руки)</option>
+            <option value="hiit">Кардио-акцент</option>
+          </select>
+        </label>
+        <label class="fld">Количество тренировок
+          <select id="count">
+            <option value="1" selected>1 тренировка</option>
+            <option value="2">2 тренировки</option>
+            <option value="3">3 тренировки</option>
+            <option value="4">4 тренировки</option>
+            <option value="5">5 тренировок</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid3" style="margin-bottom:8px;">
+        <label class="fld">Упр. в Блок 1 (Силовой)
+          <select id="nBlock1" onchange="buildPlan()">
+            <option value="3">3</option>
+            <option value="4" selected>4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </label>
+        <label class="fld">Упр. в Блок 2 (Кардио+Пресс)
+          <select id="nBlock2" onchange="buildPlan()">
+            <option value="3">3</option>
+            <option value="4" selected>4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </label>
+        <label class="fld">Упр. в Блок 3 (Пампинг)
+          <select id="nBlock3" onchange="buildPlan()">
+            <option value="3">3</option>
+            <option value="4" selected>4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid3" style="margin-bottom:8px;">
+        <label class="fld">Кругов Блок 1
+          <select id="rBlock1" onchange="rebuildTiming()">
+            <option value="1" selected>× 1 круг</option>
+            <option value="2">× 2 круга</option>
+            <option value="3">× 3 круга</option>
+            <option value="4">× 4 круга</option>
+          </select>
+        </label>
+        <label class="fld">Кругов Блок 2
+          <select id="rBlock2" onchange="rebuildTiming()">
+            <option value="1" selected>× 1 круг</option>
+            <option value="2">× 2 круга</option>
+            <option value="3">× 3 круга</option>
+            <option value="4">× 4 круга</option>
+          </select>
+        </label>
+        <label class="fld">Кругов Блок 3
+          <select id="rBlock3" onchange="rebuildTiming()">
+            <option value="1" selected>× 1 круг</option>
+            <option value="2">× 2 круга</option>
+            <option value="3">× 3 круга</option>
+            <option value="4">× 4 круга</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid2" style="margin-bottom:8px;">
+        <label class="chk"><input type="checkbox" id="knees" checked /> Беречь колени</label>
+        <label class="chk"><input type="checkbox" id="back" checked /> Беречь поясницу</label>
+        <label class="chk"><input type="checkbox" id="wrists" checked /> Беречь кисти</label>
+        <label class="chk"><input type="checkbox" id="lowImpact" checked /> Без прыжков</label>
+      </div>
+      <div class="grid3" style="margin-bottom:10px;">
+        <label class="chk"><input type="checkbox" class="eq" value="none" checked /> Без веса</label>
+        <label class="chk"><input type="checkbox" class="eq" value="dumbbells" checked /> Гантели</label>
+        <label class="chk"><input type="checkbox" class="eq" value="bodybar" checked /> Бодибар</label>
+        <label class="chk"><input type="checkbox" class="eq" value="band" checked /> Резинка</label>
+        <label class="chk"><input type="checkbox" class="eq" value="step" checked /> Степ</label>
+        <label class="chk"><input type="checkbox" class="eq" value="kettlebell" checked /> Гиря</label>
+        <label class="chk"><input type="checkbox" class="eq" value="medball" checked /> Медбол</label>
+        <label class="chk"><input type="checkbox" class="eq" value="mat" checked /> Коврик</label>
+        <label class="chk"><input type="checkbox" id="history" checked /> Анти-повтор</label>
+      </div>
+      <div class="row">
+        <button type="button" onclick="buildPlan()">Собрать тренировку</button>
+        <button class="sec" type="button" onclick="copyMarkdown()">Копировать .MD</button>
+      </div>
+      <div class="status" id="buildStatus">Готово.</div>
+    </div>
+    <div id="builderOut"></div>
+  </section>
+
+  <section class="view" id="view-time">
+    <div class="card">
+      <div class="grid2" style="margin-bottom:8px;">
+        <label class="fld">Режим тайминга
+          <select id="calcMode" onchange="rebuildTiming()">
+            <option value="auto" selected>Авторасчёт (блоки × круги)</option>
+            <option value="manual">Ручной (фикс. раундов)</option>
+          </select>
+        </label>
+        <label class="fld">Раундов (для ручного режима)
+          <input id="cfgRounds" type="number" min="1" max="60" value="12" onchange="rebuildTiming()" />
+        </label>
+      </div>
+      <div class="grid3" style="margin-bottom:8px;">
+        <label class="fld">Работа (сек)<input id="cfgWork" type="number" min="5" value="45" onchange="rebuildTiming()" /></label>
+        <label class="fld">Отдых (сек)<input id="cfgRest" type="number" min="0" value="15" onchange="rebuildTiming()" /></label>
+        <label class="fld">Смена (сек)<input id="cfgGear" type="number" min="0" value="25" onchange="rebuildTiming()" /></label>
+      </div>
+      <div class="grid2" style="margin-bottom:8px;">
+        <label class="fld">Разминка (сек)<input id="cfgWarm" type="number" min="0" value="300" onchange="rebuildTiming()" /></label>
+        <label class="fld">Заминка (сек)<input id="cfgCool" type="number" min="0" value="300" onchange="rebuildTiming()" /></label>
+      </div>
+      <div class="grid2" style="margin-bottom:10px;">
+        <label class="fld">Смена в ручном режиме (каждые N)<input id="cfgGearEvery" type="number" min="0" value="4" onchange="rebuildTiming()" /></label>
+        <label class="fld">Подсказка смены<input id="cfgGearHint" value="Убрать вес, взять резинку / коврик" onchange="rebuildTiming()" /></label>
+      </div>
+      <div class="row" style="margin-bottom:10px;">
+        <input id="tgLink" placeholder="Ссылка на канал/пост Telegram (https://t.me/...)" />
+        <button class="sec mini" type="button" onclick="copyShareLink()">Копировать ссылку</button>
+      </div>
+      <div id="stepList"></div>
+    </div>
+  </section>
+
+<script>
+const WARMUP_SEC = 300;
+const COOLDOWN_SEC = 300;
+
+const SEEDS = [
+  // Ягодицы и ЗПБ
+  { zone:"glutes", eq:"dumbbells", k:1, b:1, w:1, li:1, base:"Ягодичный мост с гантелью" },
+  { zone:"glutes", eq:"bodybar", k:1, b:1, w:1, li:1, base:"Мост с бодибаром (пауза 3с)" },
+  { zone:"glutes", eq:"band", k:1, b:1, w:1, li:1, base:"Мост с разведением резинки" },
+  { zone:"glutes", eq:"none", k:1, b:1, w:1, li:1, base:"Одноногий ягодичный мост" },
+  { zone:"hamstrings", eq:"bodybar", k:0, b:1, w:1, li:1, base:"Румынская тяга с бодибаром" },
+  { zone:"hamstrings", eq:"dumbbells", k:1, b:1, w:1, li:1, base:"B-stance румынская тяга" },
+  { zone:"glutes", eq:"band", k:1, b:1, w:1, li:1, base:"«Ракушка» с резинкой лёжа" },
+  { zone:"glutes", eq:"band", k:0, b:1, w:1, li:1, base:"Приставные шаги с резинкой" },
+  // Ноги
+  { zone:"legs", eq:"dumbbells", k:0, b:1, w:1, li:1, base:"Гоблет-присед с гантелью" },
+  { zone:"legs", eq:"none", k:0, b:1, w:1, li:1, base:"Присед у стены (изометрия)" },
+  { zone:"legs", eq:"dumbbells", k:0, b:1, w:1, li:1, base:"Обратные выпады с гантелями" },
+  { zone:"legs", eq:"step", k:0, b:1, w:1, li:1, base:"Зашагивание на низкий степ" },
+  // Спина
+  { zone:"back", eq:"dumbbells", k:1, b:0, w:1, li:1, base:"Тяга гантелей в наклоне" },
+  { zone:"back", eq:"band", k:1, b:1, w:1, li:1, base:"Разведение резинки на груди" },
+  { zone:"back", eq:"mat", k:1, b:1, w:1, li:1, base:"«Супермен» с паузой 2с" },
+  { zone:"back", eq:"kettlebell", k:1, b:0, w:1, li:1, base:"Тяга гири одной рукой" },
+  // Грудь
+  { zone:"chest", eq:"dumbbells", k:1, b:1, w:1, li:1, base:"Жим гантелей лёжа на полу" },
+  { zone:"chest", eq:"band", k:1, b:1, w:1, li:1, base:"Жим резинки от груди стоя" },
+  { zone:"chest", eq:"none", k:1, b:1, w:0, li:1, base:"Отжимания с колен" },
+  // Плечи
+  { zone:"shoulders", eq:"dumbbells", k:1, b:1, w:1, li:1, base:"Жим гантелей сидя/стоя" },
+  { zone:"shoulders", eq:"dumbbells", k:1, b:1, w:1, li:1, base:"Махи гантелями в стороны" },
+  { zone:"shoulders", eq:"band", k:1, b:1, w:1, li:1, base:"Жим резинки вверх" },
+  // Руки
+  { zone:"arms", eq:"dumbbells", k:1, b:1, w:1, li:1, base:"Сгибания на бицепс с гантелями" },
+  { zone:"arms", eq:"dumbbells", k:1, b:1, w:1, li:1, base:"Французский жим с гантелями" },
+  { zone:"arms", eq:"band", k:1, b:1, w:1, li:1, base:"Разгибания на трицепс с резинкой" },
+  // Пресс и кардио
+  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, base:"«Мёртвый жук»" },
+  { zone:"core", eq:"mat", k:1, b:1, w:0, li:1, base:"Планка на предплечьях" },
+  { zone:"core", eq:"medball", k:1, b:1, w:1, li:1, base:"Русский твист с медболом" },
+  { zone:"cardio", eq:"none", k:1, b:1, w:1, li:1, base:"Шаг-«конькобежец» без прыжка" },
+  { zone:"cardio", eq:"kettlebell", k:0, b:0, w:1, li:1, base:"Мах гирей (свинг)" }
+];
+const VARS = [
+  ["база","Контроль корпуса и дыхания."],
+  ["пауза 2с","Фиксация в пике без рывка."],
+  ["темп 3-1-1-0","Плавный возврат в старт."],
+  ["с опорой","Чистая техника с опорой."],
+  ["унилатерально","Работа по очереди на стороны."],
+  ["изометрия","Удержание с контролем таза."],
+  ["до счёта 10","Ровный темп без прогиба."],
+  ["с резинкой","Лёгкое натяжение в амплитуде."]
+];
+const CATALOG = Array.from({ length: 240 }, (_, i) => {
+  const s = SEEDS[i % SEEDS.length], v = VARS[Math.floor(i / SEEDS.length) % VARS.length];
+  return { id: i + 1, name: i < SEEDS.length ? s.base : `${s.base} (${v[0]})`, zone: s.zone, eq: s.eq, k: !!s.k, b: !!s.b, w: !!s.w, li: !!s.li, cue: v[1] };
+});
+
+const BUILTIN_TPLS = [
+  { name:"Всё тело 4×2", format:"all_body", n1:4, n2:4, n3:4, r1:2, r2:2, r3:2, work:45, rest:15, gear:25 },
+  { name:"Glutes + ЗПБ", format:"glutes", n1:4, n2:4, n3:5, r1:2, r2:2, r3:2, work:45, rest:15, gear:25 },
+  { name:"Верх фокус", format:"upper", n1:5, n2:4, n3:4, r1:2, r2:1, r3:2, work:40, rest:15, gear:20 }
+];
+const TPL_KEY = "sunfit_templates_v12";
+let customTpls = [];
+try { customTpls = JSON.parse(localStorage.getItem(TPL_KEY) || "[]"); } catch {}
+
+let steps = [], curIdx = 0, left = 0, running = false, tickId = null, beatId = null, audioCtx = null;
+let sessions = [], lastHist = new Set(), lastMd = "", lastAnnouncedIdx = -1, fadeTimer = null;
+
+function switchTab(name) {
+  ["live","build","time"].forEach(t => {
+    document.getElementById("tab-" + t).classList.toggle("active", t === name);
+    document.getElementById("view-" + t).classList.toggle("active", t === name);
+  });
+}
+function num(id, d) { const v = parseInt(document.getElementById(id).value, 10); return Number.isFinite(v) ? Math.max(0, v) : d; }
+function fmt(s) { const n = Math.max(0, Math.floor(s)); return `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`; }
+
+function renderTemplates() {
+  const all = BUILTIN_TPLS.map((t, i) => ({ ...t, builtin: true, idx: i })).concat(customTpls.map((t, i) => ({ ...t, builtin: false, idx: i })));
+  document.getElementById("tplList").innerHTML = all.map(t => `
+    <span class="tpl-chip">
+      <button type="button" onclick="applyTemplate(${t.builtin ? 'true' : 'false'}, ${t.idx})">${t.name}</button>
+      ${t.builtin ? "" : `<button type="button" onclick="deleteTemplate(${t.idx})">✕</button>`}
+    </span>
+  `).join("");
+}
+function applyTemplate(builtin, idx) {
+  const t = builtin ? BUILTIN_TPLS[idx] : customTpls[idx];
+  if (!t) return;
+  document.getElementById("format").value = t.format || "all_body";
+  document.getElementById("nBlock1").value = t.n1 ?? 4;
+  document.getElementById("nBlock2").value = t.n2 ?? 4;
+  document.getElementById("nBlock3").value = t.n3 ?? 4;
+  document.getElementById("rBlock1").value = t.r1 ?? 1;
+  document.getElementById("rBlock2").value = t.r2 ?? 1;
+  document.getElementById("rBlock3").value = t.r3 ?? 1;
+  document.getElementById("cfgWork").value = t.work ?? 45;
+  document.getElementById("cfgRest").value = t.rest ?? 15;
+  document.getElementById("cfgGear").value = t.gear ?? 25;
+  buildPlan();
+}
+function saveTemplate() {
+  const name = (document.getElementById("tplName").value || "").trim();
+  if (!name) return;
+  customTpls.push({
+    name, format: document.getElementById("format").value,
+    n1: num("nBlock1", 4), n2: num("nBlock2", 4), n3: num("nBlock3", 4),
+    r1: num("rBlock1", 1), r2: num("rBlock2", 1), r3: num("rBlock3", 1),
+    work: num("cfgWork", 45), rest: num("cfgRest", 15), gear: num("cfgGear", 25)
+  });
+  try { localStorage.setItem(TPL_KEY, JSON.stringify(customTpls)); } catch {}
+  document.getElementById("tplName").value = "";
+  renderTemplates();
+}
+function deleteTemplate(idx) {
+  customTpls.splice(idx, 1);
+  try { localStorage.setItem(TPL_KEY, JSON.stringify(customTpls)); } catch {}
+  renderTemplates();
+}
+
+function buildSteps() {
+  const work = Math.max(5, num("cfgWork", 45));
+  const rest = num("cfgRest", 15);
+  const gear = num("cfgGear", 25);
+  const warm = num("cfgWarm", WARMUP_SEC);
+  const cool = num("cfgCool", COOLDOWN_SEC);
+  const gearHint = (document.getElementById("cfgGearHint").value || "Смена инвентаря").trim();
+  const mode = document.getElementById("calcMode").value;
+  const s = sessions[0];
+  const arr = [];
+
+  if (warm > 0) arr.push({ title:"Разминка", type:"rest", sec:warm, hint:"Суставы и дыхание" });
+
+  if (mode === "auto" && s) {
+    const reps = [num("rBlock1", 1), num("rBlock2", 1), num("rBlock3", 1)];
+    s.blocks.forEach((b, bIdx) => {
+      const k = Math.max(1, reps[bIdx] || 1);
+      for (let lap = 1; lap <= k; lap++) {
+        b.items.forEach((ex, eIdx) => {
+          arr.push({ title: ex.name, type:"work", sec:work, hint:`${b.title} • Круг ${lap}/${k} (${eIdx+1}/${b.items.length})` });
+          if (rest > 0 && !(bIdx === s.blocks.length - 1 && lap === k && eIdx === b.items.length - 1)) {
+            arr.push({ title:"Отдых", type:"rest", sec:rest, hint:"Восстановление" });
+          }
+        });
+      }
+      if (bIdx < s.blocks.length - 1 && gear > 0) {
+        arr.push({ title:"Смена инвентаря", type:"gear", sec:gear, hint:gearHint });
+      }
+    });
+  } else {
+    const rounds = Math.max(1, num("cfgRounds", 12));
+    const gearEvery = num("cfgGearEvery", 4);
+    const flat = s ? s.blocks.flatMap(b => b.items) : [];
+    for (let r = 1; r <= rounds; r++) {
+      const ex = flat.length ? flat[(r - 1) % flat.length] : null;
+      arr.push({ title: ex ? ex.name : `Раунд ${r}`, type:"work", sec:work, hint: ex ? ex.cue : "Работа" });
+      if (r < rounds && rest > 0) arr.push({ title:"Отдых", type:"rest", sec:rest, hint:"Восстановление" });
+      if (gearEvery > 0 && gear > 0 && r < rounds && r % gearEvery === 0) arr.push({ title:"Смена инвентаря", type:"gear", sec:gear, hint:gearHint });
+    }
+  }
+
+  if (cool > 0) arr.push({ title:"Заминка", type:"rest", sec:cool, hint:"Растяжка и восстановление" });
+  return arr;
+}
+
+function rebuildTiming() {
+  stopRun();
+  steps = buildSteps();
+  curIdx = 0; lastAnnouncedIdx = -1;
+  left = steps[0]?.sec || 0;
+  renderLive(false);
+}
+
+function ensureAudio() {
+  if (!document.getElementById("soundOn").checked) return null;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  if (!audioCtx) audioCtx = new Ctx();
+  if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+function beep(times = 2, freq = 880) {
+  const ctx = ensureAudio(); if (!ctx) return;
+  let i = 0;
+  const one = () => {
+    if (i >= times) return;
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = "triangle"; osc.frequency.value = freq;
+    g.gain.setValueAtTime(0.001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.24);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.26);
+    i++; if (i < times) setTimeout(one, 320);
+  };
+  one();
+}
+function signalStep(st) {
+  if (!st) return;
+  if (st.type === "gear") beep(3, 1046);
+  else if (st.type === "work") beep(2, 880);
+  else beep(1, 587);
+}
+function stopBeat() { if (beatId) { clearInterval(beatId); beatId = null; } }
+function startBeat() {
+  stopBeat();
+  const bpm = parseInt(document.getElementById("bpmSelect").value, 10) || 128;
+  beatId = setInterval(() => {
+    if (!running) return;
+    const ctx = ensureAudio(); if (!ctx) return;
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = "sine"; osc.frequency.value = 110;
+    g.gain.setValueAtTime(0.06, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.09);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.1);
+  }, Math.round(60000 / bpm));
+}
+function applyMusicMode() {
+  const m = document.getElementById("musicMode").value;
+  const p = document.getElementById("player");
+  document.getElementById("fileRow").style.display = m === "track" ? "flex" : "none";
+  stopBeat(); p.pause();
+  if (m === "beat" && running) startBeat();
+  if (m === "track" && document.getElementById("trackSelect").value) { p.src = document.getElementById("trackSelect").value; if (running) p.play().catch(() => {}); }
+}
+function updateBpm() { if (document.getElementById("musicMode").value === "beat" && running) startBeat(); }
+function loadAudioFiles(e) {
+  const files = Array.from(e.target.files || []); if (!files.length) return;
+  const sel = document.getElementById("trackSelect");
+  sel.innerHTML = files.map((f, i) => `<option value="${URL.createObjectURL(f)}">${i+1}. ${f.name}</option>`).join("");
+  applyMusicMode();
+}
+function openTelegram() {
+  const raw = (document.getElementById("tgLink").value || "https://t.me/").trim();
+  window.open(raw.startsWith("http") ? raw : "https://t.me/", "_blank", "noopener");
+}
+
+function renderLive(animateCue = true) {
+  const st = steps[curIdx] || { title:"Пусто", sec:0, hint:"", type:"work" };
+  const next = steps[curIdx + 1];
+  const total = steps.reduce((a, b) => a + b.sec, 0);
+  const rem = left + steps.slice(curIdx + 1).reduce((a, b) => a + b.sec, 0);
+  const card = document.getElementById("liveCard");
+  card.className = "card live-card " + (st.type === "rest" ? "rest" : st.type === "gear" ? "gear" : "");
+  const label = st.type === "gear" ? "СМЕНА ИНВЕНТАРЯ" : st.type === "rest" ? "ОТДЫХ" : "РАБОТА";
+  document.getElementById("phasePill").textContent = `${label} • ШАГ ${curIdx + 1}/${steps.length}`;
+  document.getElementById("clockMeta").textContent = `Итого ${fmt(total)} • Осталось ${fmt(rem)}`;
+  document.getElementById("liveClock").textContent = fmt(left);
+
+  const nextText = next ? `Далее: ${next.title} · ${fmt(next.sec)}` : (st.hint || "Финал");
+  const cueEl = document.getElementById("cueStage");
+  const applyCue = () => {
+    document.getElementById("liveTitle").textContent = st.title;
+    document.getElementById("liveNext").textContent = nextText;
+  };
+  if (animateCue && lastAnnouncedIdx !== curIdx) {
+    lastAnnouncedIdx = curIdx;
+    cueEl.classList.add("is-switching");
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(() => { applyCue(); cueEl.classList.remove("is-switching"); }, 140);
+  } else {
+    lastAnnouncedIdx = curIdx;
+    applyCue();
+  }
+
+  document.getElementById("liveBar").style.width = `${st.sec ? ((st.sec - left) / st.sec) * 100 : 0}%`;
+  document.getElementById("summaryLine").textContent = `240 упражнений • ${document.getElementById("calcMode").value === "auto" ? "Авто" : "Ручной"} • ${fmt(total)}`;
+
+  document.getElementById("stepList").innerHTML = steps.map((s, i) => `
+    <div class="item ${i === curIdx ? "active" : ""}">
+      <div><b>${i+1}. ${s.title}</b><div class="small">${s.hint || s.type}</div></div>
+      <div class="row" style="gap:4px;">
+        <input type="number" min="1" value="${s.sec}" style="width:66px; padding:5px 7px; font-size:12px;" onchange="steps[${i}].sec=Math.max(1,parseInt(this.value,10)||1); if(${i}===curIdx) left=steps[${i}].sec; renderLive(false);" />
+        <button class="sec mini" type="button" onclick="jumpStep(${i})">▶</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function shiftSec(d) { left = Math.max(1, left + d); renderLive(false); }
+function jumpStep(i) { curIdx = i; left = steps[i].sec; signalStep(steps[i]); renderLive(true); }
+function nextStep() { if (curIdx < steps.length - 1) jumpStep(curIdx + 1); else { stopRun(); beep(3, 1046); } }
+function prevStep() { if (curIdx > 0) jumpStep(curIdx - 1); }
+function toggleRun() {
+  if (running) { stopRun(); return; }
+  ensureAudio(); running = true; document.getElementById("runBtn").textContent = "Пауза";
+  signalStep(steps[curIdx]); applyMusicMode();
+  tickId = setInterval(() => {
+    if (left > 1) { left--; renderLive(false); }
+    else if (curIdx < steps.length - 1) { curIdx++; left = steps[curIdx].sec; signalStep(steps[curIdx]); renderLive(true); }
+    else { left = 0; renderLive(false); stopRun(); beep(3, 1046); }
+  }, 1000);
+}
+function stopRun() { running = false; clearInterval(tickId); tickId = null; stopBeat(); document.getElementById("player").pause(); document.getElementById("runBtn").textContent = "Старт"; }
+function resetRun() { stopRun(); curIdx = 0; lastAnnouncedIdx = -1; left = steps[0]?.sec || 0; renderLive(false); }
+
+function pick(zones, n, opts, hist, used) {
+  let pool = CATALOG.filter(e => zones.includes(e.zone) && opts.eq.has(e.eq) && (!opts.knees || e.k) && (!opts.back || e.b) && (!opts.wrists || e.w) && (!opts.lowImpact || e.li));
+  if (pool.length < n) pool = CATALOG.filter(e => zones.includes(e.zone));
+  const fresh = pool.filter(e => !used.has(e.id) && !hist.has(e.id)).sort(() => Math.random() - 0.5);
+  const extra = pool.filter(e => !used.has(e.id) && !fresh.some(x => x.id === e.id)).sort(() => Math.random() - 0.5);
+  const out = fresh.concat(extra).slice(0, n);
+  out.forEach(e => used.add(e.id));
+  return out;
+}
+function buildPlan() {
+  const eq = new Set(Array.from(document.querySelectorAll(".eq:checked")).map(el => el.value));
+  if (!eq.size) eq.add("none");
+  const opts = {
+    format: document.getElementById("format").value,
+    count: parseInt(document.getElementById("count").value, 10) || 1,
+    n1: num("nBlock1", 4), n2: num("nBlock2", 4), n3: num("nBlock3", 4),
+    r1: num("rBlock1", 1), r2: num("rBlock2", 1), r3: num("rBlock3", 1),
+    knees: document.getElementById("knees").checked, back: document.getElementById("back").checked,
+    wrists: document.getElementById("wrists").checked, lowImpact: document.getElementById("lowImpact").checked,
+    useHist: document.getElementById("history").checked, eq
+  };
+  let hist = opts.useHist ? lastHist : new Set();
+  sessions = [];
+  for (let i = 1; i <= opts.count; i++) {
+    const u = new Set();
+    const z1 = opts.format === "upper" ? ["back","chest","shoulders"] : opts.format === "legs" ? ["legs","hamstrings"] : opts.format === "glutes" ? ["glutes","hamstrings"] : ["glutes","legs","back","chest"];
+    const z2 = ["cardio","core"];
+    const z3 = opts.format === "upper" ? ["arms","shoulders","chest"] : opts.format === "glutes" ? ["glutes","hamstrings","core"] : ["glutes","arms","back"];
+    const blocks = [
+      { title:"Блок 1 — Силовой", reps: opts.r1, items: pick(z1, opts.n1, opts, hist, u) },
+      { title:"Блок 2 — Кардио + пресс", reps: opts.r2, items: pick(z2, opts.n2, opts, hist, u) },
+      { title:"Блок 3 — Пампинг", reps: opts.r3, items: pick(z3, opts.n3, opts, hist, u) }
+    ];
+    sessions.push({ title:`Тренировка #${i}`, blocks });
+    hist = new Set(blocks.flatMap(b => b.items.map(e => e.id)));
+  }
+  if (opts.useHist) lastHist = hist;
+  drawPlans();
+  rebuildTiming();
+  document.getElementById("buildStatus").textContent = `Собрано: ${sessions.length} • Блоки: ${opts.n1}/${opts.n2}/${opts.n3} упр.`;
+}
+function replaceEx(sIdx, bIdx, eIdx) {
+  const cur = sessions[sIdx].blocks[bIdx].items[eIdx];
+  const cand = CATALOG.filter(e => e.zone === cur.zone && e.id !== cur.id);
+  if (cand.length) { sessions[sIdx].blocks[bIdx].items[eIdx] = cand[Math.floor(Math.random() * cand.length)]; drawPlans(); rebuildTiming(); }
+}
+function drawPlans() {
+  const html = sessions.map((s, sIdx) => `
+    <div class="card">
+      <b>${s.title}</b>
+      <div class="small" style="margin-top:4px;">0. Разминка (5 мин) → 3 блока → Финал. Заминка (5 мин)</div>
+      ${s.blocks.map((b, bIdx) => `
+        <div class="small" style="margin:8px 0 4px; text-transform:uppercase;">${b.title} • ×${b.reps} круг(а)</div>
+        <ol>${b.items.map((e, eIdx) => `<li><div class="li-row"><div><b>${e.name}</b><span class="small"> (${e.zone})</span><div class="small">${e.cue}</div></div><button class="sec mini" type="button" onclick="replaceEx(${sIdx},${bIdx},${eIdx})">↻</button></div></li>`).join("")}</ol>
+      `).join("")}
+    </div>
+  `).join("");
+  document.getElementById("builderOut").innerHTML = html;
+  document.getElementById("livePlanOut").innerHTML = html;
+  lastMd = sessions.map(s => `# ${s.title}\n- Разминка (5 мин)\n` + s.blocks.map(b => `## ${b.title} (×${b.reps})\n` + b.items.map((e, i) => `${i+1}. ${e.name}`).join("\n")).join("\n") + "\n- Заминка (5 мин)").join("\n\n");
+}
+function copyMarkdown() { if (lastMd) navigator.clipboard?.writeText(lastMd).then(() => { document.getElementById("buildStatus").textContent = "Конспект .MD скопирован."; }); }
+function copyShareLink() {
+  const payload = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({ steps, tg: document.getElementById("tgLink").value })))));
+  navigator.clipboard?.writeText(`${location.origin}${location.pathname}#plan=${payload}`);
+}
+
+(function init() {
+  document.getElementById("cfgWarm").value = WARMUP_SEC;
+  document.getElementById("cfgCool").value = COOLDOWN_SEC;
+  renderTemplates();
+  try {
+    const m = (location.hash || "").match(/#plan=(.+)/);
+    if (m) {
+      const data = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
+      if (Array.isArray(data.steps) && data.steps.length) { steps = data.steps; curIdx = 0; left = steps[0].sec; }
+      if (data.tg) document.getElementById("tgLink").value = data.tg;
+    }
+  } catch {}
+  buildPlan();
+})();
+</script>
+</body>
+</html>
