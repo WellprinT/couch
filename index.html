@@ -132,7 +132,7 @@
       <div class="sun-badge">SF</div>
       <div>
         <h1>SUN FIT COACH</h1>
-        <div class="sub" id="summaryLine">v16 • связки 1–12 • без повторов</div>
+        <div class="sub" id="summaryLine">v16 • связки 1–12 • низ→верх</div>
       </div>
     </div>
     <div class="row" style="gap:6px;">
@@ -172,7 +172,7 @@
       </div>
 
       <div class="block-box">
-        <div class="block-title">Блок 1</div>
+        <div class="block-title">Блок 1 (низ → верх)</div>
         <div class="grid3">
           <label class="fld">Тип
             <select id="tBlock1" onchange="buildPlan()">
@@ -196,7 +196,7 @@
       </div>
 
       <div class="block-box">
-        <div class="block-title">Блок 2</div>
+        <div class="block-title">Блок 2 (низ → верх)</div>
         <div class="grid3">
           <label class="fld">Тип
             <select id="tBlock2" onchange="buildPlan()">
@@ -220,7 +220,7 @@
       </div>
 
       <div class="block-box">
-        <div class="block-title">Блок 3</div>
+        <div class="block-title">Блок 3 (свободный: пресс / резина / добивка)</div>
         <div class="grid3">
           <label class="fld">Тип
             <select id="tBlock3" onchange="buildPlan()">
@@ -347,7 +347,7 @@
       <details style="margin-top:6px;">
         <summary>Звук, отсчёт 3-2-1 и голос</summary>
         <div class="row" style="margin-top:8px;">
-          <button class="sec mini" type="button" onclick="beepShort(880)">Тест пип</button>
+          <button class="sec mini" type="button" onclick="beepShort(960)">Тест пип</button>
           <label class="chk" style="padding:5px 9px;"><input type="checkbox" id="soundOn" checked /> Сигналы</label>
           <label class="chk" style="padding:5px 9px;"><input type="checkbox" id="voiceOn" checked /> Голос (Пауза/Смена/Работаем)</label>
           <select id="voiceSelect" style="width:auto; padding:6px 9px; font-size:12px;"></select>
@@ -420,6 +420,8 @@ const BLOCK_LABELS = {
   pump: "Пампинг",
   mobility: "Мобилизация"
 };
+
+const LOWER_ZONES = new Set(["glutes", "hamstrings", "legs"]);
 
 const SEEDS = [
   { zone:"glutes", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Ягодичный мост с гантелью" },
@@ -534,19 +536,9 @@ const NOTEBOOK_SEEDS = [
 ];
 
 const VARS = [
-  ["база","Контроль корпуса и дыхания."],
-  ["пауза 2с","Фиксация в пике без рывка."],
-  ["темп 3-1-1-0","Плавный возврат в старт."],
-  ["с опорой","Чистая техника с опорой."],
-  ["по очереди","Ровная работа на обе стороны."],
-  ["изометрия","Удержание с контролем таза."],
-  ["левая сторона","Акцент на левую сторону."],
-  ["правая сторона","Акцент на правую сторону."],
-  ["пульс 1.5","Короткий дожим в нижней точке."],
-  ["медленно","Плавный контроль без инерции."],
-  ["табата-темп","Ровный активный ритм."],
-  ["анти-ротация","Таз и рёбра неподвижны."],
-  ["дыхание 4-4","Глубокий вдох и долгий выдох."]
+  ["база",""], ["пауза 2с",""], ["темп 3-1-1-0",""], ["с опорой",""], ["по очереди",""],
+  ["изометрия",""], ["левая сторона",""], ["правая сторона",""], ["пульс 1.5",""],
+  ["медленно",""], ["табата-темп",""], ["анти-ротация",""], ["дыхание 4-4",""]
 ];
 
 const CATALOG = [];
@@ -559,8 +551,7 @@ SEEDS.forEach((s, idx) => {
       name: vi === 0 ? s.base : `${s.base} · ${v[0]}`,
       zone: s.zone, eq: s.eq, k: !!s.k, b: !!s.b, w: !!s.w, li: !!s.li,
       st: !!(s.st || vi === 1 || vi === 5 || vi === 9),
-      isCombo: false, splitTiming: false, route: s.eq, adapt: "Базовый темп",
-      cue: v[1]
+      isCombo: false, splitTiming: false, route: s.eq, adapt: "Базовый темп"
     });
   });
 });
@@ -572,16 +563,20 @@ NOTEBOOK_SEEDS.forEach((s, idx) => {
     name: s.base,
     zone: s.zone, eq: s.eq, k: !!s.k, b: !!s.b, w: !!s.w, li: !!s.li, st: !!s.st,
     isCombo: !!s.isCombo, splitTiming: !!s.splitTiming, route: s.route || s.eq,
-    adapt: s.adapt || "Свой темп",
-    cue: ""
+    adapt: s.adapt || "Свой темп"
   });
 });
+
+function isLowerFocus(item) {
+  if (item.isCombo) return true; // связки «низ + верх» учитываем как низ
+  return LOWER_ZONES.has(item.zone);
+}
 
 let customTpls = [];
 try { customTpls = JSON.parse(localStorage.getItem(TPL_KEY) || "[]"); } catch {}
 let showAdapt = true;
 let steps = [], curIdx = 0, left = 0, running = false, tickId = null, beatId = null, audioCtx = null, wakeLock = null;
-let sessions = [], lastHistory = new Set(), uploadedTracks = [];
+let sessions = [], lastHistory = new Set(), uploadedTracks = [], beepedSec = -1;
 
 function fmt(sec) {
   const s = Math.max(0, Math.round(sec));
@@ -632,24 +627,6 @@ function filterPool(zones, eqs, knees, back, wrists, lowImpact, moreStatic) {
   }
   return pool;
 }
-function pickFromPool(pool, count, usedBases, antiRepeat) {
-  const sorted = shuffle(pool).sort((a, b) => (a.route || a.eq).localeCompare(b.route || b.eq));
-  const picked = [];
-  for (const item of sorted) {
-    if (picked.length >= count) break;
-    if (usedBases.has(item.baseName)) continue;
-    if (antiRepeat && lastHistory.has(item.baseName) && sorted.length > count * 2) continue;
-    picked.push(item);
-    usedBases.add(item.baseName);
-  }
-  if (picked.length < count) {
-    for (const item of shuffle(pool)) {
-      if (picked.length >= count) break;
-      if (!picked.some(p => p.id === item.id)) picked.push(item);
-    }
-  }
-  return picked;
-}
 function blockZones(type, format) {
   if (format === "glutes") return type === "cardio" ? ["core","cardio"] : ["glutes","hamstrings"];
   if (format === "legs") return type === "cardio" ? ["core","cardio"] : ["legs","glutes","hamstrings"];
@@ -659,6 +636,35 @@ function blockZones(type, format) {
   if (type === "cardio") return ["cardio","core"];
   if (type === "pump") return ["arms","chest","shoulders","glutes"];
   return ["mobility","core"];
+}
+function pickAlternatingBlock(blockNum, type, format, count, eqs, knees, back, wrists, lowImpact, moreStatic, usedBases, antiRepeat) {
+  const enforceAlt = blockNum === 1 || blockNum === 2;
+  let primaryPool = filterPool(blockZones(type, format), eqs, knees, back, wrists, lowImpact, moreStatic);
+  if (primaryPool.length < count * 2) primaryPool = filterPool(null, eqs, false, false, false, false, false);
+
+  const lowerPool = shuffle(primaryPool.filter(isLowerFocus));
+  const upperPool = shuffle(primaryPool.filter(x => !isLowerFocus(x)));
+  const fallbackLower = shuffle(CATALOG.filter(isLowerFocus));
+  const fallbackUpper = shuffle(CATALOG.filter(x => !isLowerFocus(x)));
+
+  const picked = [];
+  for (let i = 0; i < count; i++) {
+    const needLower = !enforceAlt || (i % 2 === 0);
+    const source = needLower
+      ? (lowerPool.length ? lowerPool : fallbackLower)
+      : (upperPool.length ? upperPool : fallbackUpper);
+
+    let candidate = source.find(it => !usedBases.has(it.baseName) && (!antiRepeat || !lastHistory.has(it.baseName)));
+    if (!candidate) candidate = source.find(it => !usedBases.has(it.baseName));
+    if (!candidate) candidate = source[i % source.length];
+
+    picked.push(candidate);
+    usedBases.add(candidate.baseName);
+  }
+  return picked.sort((a, b) => {
+    if (enforceAlt) return 0;
+    return (a.route || a.eq).localeCompare(b.route || b.eq);
+  });
 }
 function buildPlan() {
   const format = document.getElementById("format").value;
@@ -682,16 +688,16 @@ function buildPlan() {
   for (let s = 0; s < count; s++) {
     const used = new Set();
     const blocks = bCfg.map((cfg, idx) => {
-      let pool = filterPool(blockZones(cfg.type, format), eqs, knees, back, wrists, lowImpact, moreStatic);
-      if (pool.length < cfg.n) pool = filterPool(null, eqs, false, false, false, false, false);
-      const items = pickFromPool(pool, cfg.n, used, antiRepeat);
+      const items = pickAlternatingBlock(
+        idx + 1, cfg.type, format, cfg.n, eqs, knees, back, wrists, lowImpact, moreStatic, used, antiRepeat
+      );
       items.forEach(it => nextHist.add(it.baseName));
       return { num: idx + 1, type: cfg.type, rounds: cfg.r, items };
     });
     sessions.push({ title: `Тренировка ${s + 1}`, blocks });
   }
   if (antiRepeat) lastHistory = nextHist;
-  document.getElementById("buildStatus").textContent = `Собрано: ${count} (каталог: ${CATALOG.length} связок).`;
+  document.getElementById("buildStatus").textContent = `Собрано: ${count} (каталог: ${CATALOG.length}, Блоки 1–2: низ→верх).`;
   renderBuilder();
   rebuildTiming();
   renderLivePlan();
@@ -714,7 +720,7 @@ function renderBuilder() {
                 <div class="li-row">
                   <div>
                     <b>${it.shortName}</b>
-                    <span class="small"> · ${it.eq}${it.splitTiming ? " · сплит" : ""}</span>
+                    <span class="small"> · ${isLowerFocus(it) ? "низ" : "верх"} · ${it.eq}${it.splitTiming ? " · сплит" : ""}</span>
                     ${showAdapt && it.adapt ? `<div class="small">${it.adapt}</div>` : ""}
                   </div>
                   <button class="sec mini" type="button" onclick="replaceItem(${sIdx},${b.num-1},${iIdx})">Замена</button>
@@ -732,7 +738,14 @@ function replaceItem(sIdx, bIdx, iIdx) {
   if (!ses) return;
   const blk = ses.blocks[bIdx];
   const eqs = selectedEq();
+  const enforceAlt = bIdx === 0 || bIdx === 1;
+  const wantLower = enforceAlt ? (iIdx % 2 === 0) : null;
+
   let pool = filterPool(blockZones(blk.type, document.getElementById("format").value), eqs, false, false, false, false, false);
+  if (wantLower !== null) {
+    const filtered = pool.filter(x => isLowerFocus(x) === wantLower);
+    pool = filtered.length ? filtered : CATALOG.filter(x => isLowerFocus(x) === wantLower);
+  }
   if (!pool.length) pool = CATALOG;
   const used = new Set(blk.items.map(x => x.baseName));
   const cand = shuffle(pool).find(x => !used.has(x.baseName)) || pool[0];
@@ -803,6 +816,7 @@ function rebuildTiming() {
   steps = nextSteps;
   curIdx = 0;
   left = steps[0] ? steps[0].sec : 0;
+  beepedSec = -1;
   renderStepsList();
   renderClock();
 }
@@ -861,20 +875,22 @@ function ensureAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
 }
-function beepShort(freq = 880) {
+function beepShort(freq = 960, dur = 0.18, gainVal = 0.16) {
   if (!document.getElementById("soundOn").checked) return;
   try {
     ensureAudio();
+    const now = audioCtx.currentTime;
     const o = audioCtx.createOscillator();
     const g = audioCtx.createGain();
-    o.frequency.value = freq;
-    g.gain.value = 0.08;
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(); o.stop(audioCtx.currentTime + 0.14);
+    o.type = "sine";
+    o.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(gainVal, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    o.connect(g);
+    g.connect(audioCtx.destination);
+    o.start(now);
+    o.stop(now + dur + 0.02);
   } catch {}
-}
-function beep3() {
-  [0, 0.22, 0.44].forEach(d => setTimeout(() => beepShort(960), d * 1000));
 }
 function speak(text) {
   if (!document.getElementById("voiceOn").checked || !("speechSynthesis" in window)) return;
@@ -892,6 +908,7 @@ async function requestWake() {
   try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch {}
 }
 function toggleRun() {
+  ensureAudio();
   if (running) {
     running = false;
     clearInterval(tickId);
@@ -905,15 +922,20 @@ function toggleRun() {
   requestWake();
   speak(steps[curIdx]?.cue || "работаем");
   applyMusicMode();
+  clearInterval(tickId);
   tickId = setInterval(() => {
     if (!running) return;
-    if (left === 4) beep3();
+    if (left <= 4 && left >= 2 && beepedSec !== left) {
+      beepedSec = left;
+      beepShort(960, 0.18, 0.18);
+    }
     if (left <= 1) {
+      beepedSec = -1;
       if (curIdx < steps.length - 1) {
         curIdx += 1;
         left = steps[curIdx].sec;
-        beepShort(1040);
-        speak(steps[curIdx].cue);
+        beepShort(1120, 0.22, 0.2);
+        setTimeout(() => speak(steps[curIdx].cue), 180);
         renderStepsList();
       } else {
         running = false;
@@ -928,10 +950,10 @@ function toggleRun() {
   }, 1000);
   renderClock();
 }
-function shiftSec(d) { left = Math.max(0, left + d); renderClock(); }
-function prevStep() { if (curIdx > 0) { curIdx -= 1; left = steps[curIdx].sec; renderStepsList(); renderClock(); } }
-function nextStep() { if (curIdx < steps.length - 1) { curIdx += 1; left = steps[curIdx].sec; renderStepsList(); renderClock(); } }
-function resetRun() { running = false; clearInterval(tickId); stopBeat(); curIdx = 0; left = steps[0]?.sec || 0; renderStepsList(); renderClock(); }
+function shiftSec(d) { left = Math.max(0, left + d); beepedSec = -1; renderClock(); }
+function prevStep() { if (curIdx > 0) { curIdx -= 1; left = steps[curIdx].sec; beepedSec = -1; renderStepsList(); renderClock(); } }
+function nextStep() { if (curIdx < steps.length - 1) { curIdx += 1; left = steps[curIdx].sec; beepedSec = -1; renderStepsList(); renderClock(); } }
+function resetRun() { running = false; clearInterval(tickId); stopBeat(); curIdx = 0; left = steps[0]?.sec || 0; beepedSec = -1; renderStepsList(); renderClock(); }
 function openFullscreen() { document.getElementById("fsOverlay").classList.add("open"); renderClock(); }
 function closeFullscreen() { document.getElementById("fsOverlay").classList.remove("open"); }
 function openTelegram() {
@@ -968,7 +990,7 @@ function applyMusicMode() {
   const player = document.getElementById("player");
   if (mode === "beat" && running) {
     const bpm = Number(document.getElementById("bpmSelect").value || 128);
-    beatId = setInterval(() => beepShort(220), (60 / bpm) * 1000);
+    beatId = setInterval(() => beepShort(220, 0.08, 0.08), (60 / bpm) * 1000);
   } else if (mode === "track" && uploadedTracks.length) {
     const idx = Number(document.getElementById("trackSelect").value || 0);
     player.src = URL.createObjectURL(uploadedTracks[idx]);
