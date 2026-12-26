@@ -1,491 +1,1029 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="ru" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>SUN FIT Coach v16</title>
   <style>
     :root {
-      --bg: #f6f7f9;
-      --card: #ffffff;
-      --ink: #14171c;
-      --muted: #5c6573;
-      --line: #e2e6ec;
-      --accent: #1f6feb;
-      --accent-soft: #eaf2ff;
+      --bg: #141210;
+      --bg-glow: rgba(255, 159, 28, 0.14);
+      --surface: #1f1b17;
+      --surface-2: #2b2520;
+      --text: #fff8ee;
+      --muted: #b8aa99;
+      --sun: #ff9f1c;
+      --sun-soft: rgba(255, 159, 28, 0.16);
+      --work: #ffb703;
+      --rest: #2ec4b6;
+      --gear: #ff595e;
+      --border: #3d352e;
+      --shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
     }
-    * { box-sizing: border-box; }
+    [data-theme="light"] {
+      --bg: #f6f2eb;
+      --bg-glow: rgba(255, 159, 28, 0.18);
+      --surface: #ffffff;
+      --surface-2: #f1ebe1;
+      --text: #1c1814;
+      --muted: #6e6256;
+      --sun: #f08c00;
+      --sun-soft: rgba(240, 140, 0, 0.14);
+      --work: #f08c00;
+      --rest: #0ca678;
+      --gear: #e03131;
+      --border: #e2d9cb;
+      --shadow: 0 8px 22px rgba(28, 24, 20, 0.06);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.45;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+      background: radial-gradient(circle at top right, var(--bg-glow), transparent 45%), var(--bg);
+      color: var(--text);
+      padding: 16px 14px 86px;
+      transition: background .25s ease, color .25s ease;
     }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-      padding: 12px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .sun-badge {
+      width: 40px; height: 40px; border-radius: 13px;
+      background: linear-gradient(135deg, #ffd166, #ff9f1c);
+      color: #141210; font-weight: 900; display: grid; place-items: center; font-size: 16px;
+      box-shadow: 0 4px 12px rgba(255, 159, 28, 0.35);
     }
-    .brand { font-weight: 700; font-size: 16px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    button, select, input[type="number"] {
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    button.primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-    main { max-width: 1020px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .card h2, .card h3 { margin: 0 0 8px; font-size: 15px; }
-    .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .pill {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-weight: 600;
-      font-size: 11px;
-    }
-    .item {
-      border-top: 1px solid var(--line);
-      padding: 8px 0;
-      display: grid;
-      gap: 4px;
-    }
-    .item:first-of-type { border-top: 0; }
-    .item-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-    .voice-tag { font-weight: 600; font-size: 14px; }
-    .adapt { font-size: 12px; color: var(--muted); }
-    .hidden { display: none !important; }
+    h1 { margin: 0; font-size: 19px; letter-spacing: 0.02em; }
+    .sub { color: var(--muted); font-size: 11.5px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--surface); padding: 5px; border-radius: 15px; border: 1px solid var(--border); margin-bottom: 12px; box-shadow: var(--shadow); }
+    .tab { border: none; background: transparent; color: var(--muted); padding: 10px 8px; border-radius: 11px; font-weight: 700; font-size: 13px; cursor: pointer; transition: all .2s ease; }
+    .tab.active { background: var(--sun); color: #141210; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .live-card { border-width: 2px; border-color: var(--work); transition: border-color .35s ease; }
+    .live-card.rest { border-color: var(--rest); }
+    .live-card.gear { border-color: var(--gear); }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--sun-soft); color: var(--sun); }
+    .clock { font-size: 56px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.05; margin: 10px 0 8px; }
+    .cue-stage { transition: opacity .26s ease, transform .26s ease; opacity: 1; transform: translateY(0); }
+    .cue-stage.is-switching { opacity: 0; transform: translateY(6px); }
+    .ex-now { font-size: 22px; font-weight: 800; margin: 0 0 4px; }
+    .ex-next { font-size: 13.5px; color: var(--muted); }
+    .bar { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 14px 0; }
+    .bar > div { height: 100%; width: 0%; background: linear-gradient(90deg, #ffd166, #ff9f1c); transition: width .25s linear; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .block-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin-bottom: 8px; }
+    .block-title { font-size: 12px; font-weight: 800; color: var(--sun); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.03em; }
+    label.fld { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--muted); }
+    label.chk { display: flex; gap: 6px; align-items: center; font-size: 12.5px; background: var(--surface-2); padding: 8px 10px; border-radius: 10px; }
+    input, select, button { border-radius: 12px; padding: 10px 12px; font-size: 13.5px; border: 1px solid var(--border); font-weight: 700; }
+    input, select { background: var(--surface-2); color: var(--text); width: 100%; }
+    button { background: var(--sun); color: #141210; border-color: transparent; cursor: pointer; flex: 1; min-width: 90px; }
+    button.sec { background: var(--surface-2); color: var(--text); border-color: var(--border); flex: 0 1 auto; }
+    button.mini { padding: 7px 10px; font-size: 12px; min-width: 0; flex: 0 0 auto; border-radius: 10px; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; margin-bottom: 7px; font-size: 13px; }
+    .item.active { border-color: var(--sun); }
+    .small { font-size: 11.5px; color: var(--muted); }
+    ol { margin: 0; padding-left: 18px; }
+    li { margin-bottom: 8px; font-size: 13.5px; }
+    .li-row { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .status { font-size: 12px; color: var(--rest); min-height: 18px; margin-top: 8px; font-weight: 600; }
+    .tpl-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 700; }
+    .tpl-chip button { padding: 0; min-width: 0; background: transparent; color: var(--sun); font-size: 12px; }
+    details summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--muted); }
 
-    /* Полноэкранный таймер без лишних рамок */
-    .stage {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: #0d1015;
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 24px;
-      gap: 16px;
+    .fs-overlay {
+      position: fixed; inset: 0; z-index: 999;
+      background: radial-gradient(circle at 50% 18%, rgba(255, 183, 3, 0.16), transparent 55%), var(--bg);
+      display: none; flex-direction: column; justify-content: space-between;
+      padding: 20px 18px 28px; text-align: center;
+      border: none;
+      transition: background .3s ease;
     }
-    .stage-phase { font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
-    .stage-label { font-size: clamp(28px, 6vw, 56px); font-weight: 700; max-width: 18ch; }
-    .stage-clock { font-size: clamp(64px, 16vw, 140px); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
-    .stage-actions { display: flex; gap: 10px; margin-top: 12px; }
-    .stage button { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.22); }
+    .fs-overlay.rest { background: radial-gradient(circle at 50% 18%, rgba(46, 196, 182, 0.16), transparent 55%), var(--bg); }
+    .fs-overlay.gear { background: radial-gradient(circle at 50% 18%, rgba(255, 89, 94, 0.16), transparent 55%), var(--bg); }
+    .fs-overlay.open { display: flex; }
+    .fs-top-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+    .fs-hero { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 12px; }
+    .fs-clock { font-size: clamp(104px, 31vw, 220px); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 0.94; }
+    .fs-stage { font-size: clamp(24px, 5.5vw, 38px); font-weight: 800; color: var(--sun); letter-spacing: 0.03em; }
+    .fs-overlay.rest .fs-stage { color: var(--rest); }
+    .fs-overlay.gear .fs-stage { color: var(--gear); }
+    .fs-bar { width: 100%; max-width: 560px; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .fs-bar > div { height: 100%; width: 0%; background: var(--work); transition: width .25s linear; }
+    .fs-overlay.rest .fs-bar > div { background: var(--rest); }
+    .fs-overlay.gear .fs-bar > div { background: var(--gear); }
+    .fs-mid { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: auto 0; padding: 12px 0; }
+    .fs-title {
+      font-size: clamp(38px, 9.8vw, 76px); font-weight: 900; line-height: 1.06;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .fs-next { font-size: 16px; color: var(--muted); }
+    .fs-controls { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">SUN FIT Coach · v16</div>
-    <div class="controls">
-      <label class="meta" style="margin:0">
-        Вариантов в блоке:
-        <select id="variantsCountSelect">
-          <option value="4" selected>4</option>
-          <option value="5">5</option>
-        </select>
-      </label>
-      <label class="meta" style="margin:0">
-        Пауза между блоками (сек):
-        <input id="blockBreakInput" type="number" min="0" max="300" value="60" style="width:78px" />
-      </label>
-      <label class="meta" style="margin:0">
-        Работа (сек):
-        <input id="workInput" type="number" min="15" max="120" value="45" style="width:70px" />
-      </label>
-      <label class="meta" style="margin:0">
-        Отдых (сек):
-        <input id="restInput" type="number" min="5" max="60" value="15" style="width:70px" />
-      </label>
-      <button id="toggleAdaptBtn">Адаптации: ВКЛ</button>
-      <button id="regenBtn" class="primary">Собрать план</button>
-      <button id="startTimerBtn">Таймер</button>
+  <div class="topbar">
+    <div class="brand">
+      <div class="sun-badge">SF</div>
+      <div>
+        <h1>SUN FIT COACH</h1>
+        <div class="sub" id="summaryLine">v16 • связки 1–12 • без повторов</div>
+      </div>
     </div>
-  </header>
-
-  <main>
-    <section class="card">
-      <h2>Каркас тренировки</h2>
-      <div class="meta" id="summaryMeta"></div>
-    </section>
-
-    <section class="grid-3" id="blocksGrid"></section>
-
-    <section class="card">
-      <h2>Степ-окно / кардио-вставка</h2>
-      <div id="stepList"></div>
-    </section>
-  </main>
-
-  <div id="stage" class="stage hidden">
-    <div class="stage-phase" id="stagePhase">РАБОТАЕМ</div>
-    <div class="stage-label" id="stageLabel">Приседания и жим</div>
-    <div class="stage-clock" id="stageClock">00:45</div>
-    <div class="stage-actions">
-      <button id="pauseBtn">Пауза</button>
-      <button id="skipBtn">Смена</button>
-      <button id="exitStageBtn">Закрыть</button>
+    <div class="row" style="gap:6px;">
+      <button class="sec mini" type="button" id="themeBtn" onclick="toggleTheme()" title="Сменить тему">☀️</button>
+      <button class="sec mini" type="button" onclick="openTelegram()">TG Музыка</button>
     </div>
   </div>
 
-  <script>
-    // Полный каталог связок из Тренировок 1–12 (без описания техники).
-    const CATALOG = [
-      // Блок 1 — базовые, комплексные, стоя/наклон/степ-опора
-      { id: "sq_press", block: 1, voiceLabel: "Приседания и жим", gear: "т. г.", route: "стоя", splitTiming: false, adapt: "Убрать жим или снизить темп" },
-      { id: "rdl_row", block: 1, voiceLabel: "Румынская и тяга", gear: "т. г.", route: "наклон", splitTiming: false, adapt: "Меньший вес или 2 тяги" },
-      { id: "sq_press_l", block: 1, voiceLabel: "Присед и жим левой", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Снизить темп или убрать жим" },
-      { id: "sq_press_r", block: 1, voiceLabel: "Присед и жим правой", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Снизить темп или убрать жим" },
-      { id: "row_one_l", block: 1, voiceLabel: "Тяга к поясу левой", gear: "т. г.", route: "наклон", splitTiming: true, adapt: "Опора на бедро" },
-      { id: "row_one_r", block: 1, voiceLabel: "Тяга к поясу правой", gear: "т. г.", route: "наклон", splitTiming: true, adapt: "Опора на бедро" },
-      { id: "sq_lunge_bar", block: 1, voiceLabel: "Присед и выпад с баром", gear: "т. б.", route: "стоя", splitTiming: true, adapt: "Свой темп" },
-      { id: "plank_taps_bar", block: 1, voiceLabel: "Планка и касание плеч", gear: "л. б.", route: "пол", splitTiming: false, adapt: "4 касания и встать" },
-      { id: "kneel_press_bar", block: 1, voiceLabel: "Жим бара с колен", gear: "л. б.", route: "колени", splitTiming: false, adapt: "Меньший вес" },
-      { id: "sq_twist_r", block: 1, voiceLabel: "Присед и скрутка вправо", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Без скрутки" },
-      { id: "sq_twist_l", block: 1, voiceLabel: "Присед и скрутка влево", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Без скрутки" },
-      { id: "rdl_rear_curl", block: 1, voiceLabel: "Румынская, дельта и бицепс", gear: "т. г.", route: "наклон", splitTiming: false, adapt: "Без бицепса" },
-      { id: "bear_pass", block: 1, voiceLabel: "Медведь с гантелью", gear: "л. г.", route: "пол", splitTiming: true, adapt: "Обычная планка" },
-      { id: "sit_punch_4", block: 1, voiceLabel: "Подъём и 4 удара", gear: "л. г.", route: "коврик", splitTiming: false, adapt: "Без ударов" },
-      { id: "sq_halo", block: 1, voiceLabel: "Присед и круг гантелью", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Без вращения" },
-      { id: "lunge_rot_alt", block: 1, voiceLabel: "Выпады и разворот", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Меньшая амплитуда" },
-      { id: "pull_swing", block: 1, voiceLabel: "Протяжка и мах", gear: "л. г.", route: "стоя", splitTiming: false, adapt: "Только протяжка" },
-      { id: "plank_climb_jack", block: 1, voiceLabel: "Планка, скалолаз и джек", gear: "пол", route: "пол", splitTiming: false, adapt: "Без прыжка" },
-      { id: "plank_pass_cross", block: 1, voiceLabel: "Планка, гантель и касания", gear: "л. г.", route: "пол", splitTiming: true, adapt: "Обычная планка" },
-      { id: "kneel_arnold", block: 1, voiceLabel: "Жим Арнольда с колен", gear: "л. г.", route: "колени", splitTiming: false, adapt: "Лёгкий вес" },
-      { id: "sq_spring_bar", block: 1, voiceLabel: "Присед с пружиной", gear: "т. б.", route: "стоя", splitTiming: false, adapt: "Без пружины" },
-      { id: "rdl_single_r", block: 1, voiceLabel: "Румынская на правой", gear: "т. б.", route: "стоя", splitTiming: true, adapt: "Опора носком" },
-      { id: "rdl_single_l", block: 1, voiceLabel: "Румынская на левой", gear: "т. б.", route: "стоя", splitTiming: true, adapt: "Опора носком" },
-      { id: "sq_step_side", block: 1, voiceLabel: "Присед и 2 пружины с махом", gear: "т. г.", route: "степ-опора", splitTiming: true, adapt: "Без пружин" },
-      { id: "step_press_diag", block: 1, voiceLabel: "Шаг и жим по диагонали", gear: "л. г.", route: "стоя", splitTiming: true, adapt: "Своя амплитуда" },
-      { id: "climb_shoulder", block: 1, voiceLabel: "Скалолаз и плечи", gear: "пол", route: "пол", splitTiming: false, adapt: "Медленный темп" },
-      { id: "rdl_row_curl", block: 1, voiceLabel: "Румынская, тяга и бицепс", gear: "т. г.", route: "наклон", splitTiming: false, adapt: "Без бицепса" },
-      { id: "sq_step_side_alt", block: 1, voiceLabel: "Присед и шаг в сторону", gear: "т. б.", route: "стоя", splitTiming: true, adapt: "Узкий шаг" },
-      { id: "rdl_lift_bent", block: 1, voiceLabel: "Румынская и мах в наклоне", gear: "л. б.", route: "наклон", splitTiming: false, adapt: "Меньший вес" },
-      { id: "bulgarian_r", block: 1, voiceLabel: "Болгарский выпад правая", gear: "т. б.", route: "степ-опора", splitTiming: true, adapt: "Выпад назад с пола" },
-      { id: "bulgarian_l", block: 1, voiceLabel: "Болгарский выпад левая", gear: "т. б.", route: "степ-опора", splitTiming: true, adapt: "Выпад назад с пола" },
-      { id: "bar_burpee_plank", block: 1, voiceLabel: "Планка и бар на степе", gear: "т. б.", route: "степ-бар", splitTiming: false, adapt: "Шаг вместо прыжка" },
-      { id: "sq_twist_alt", block: 1, voiceLabel: "Присед и скрутка", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Без скрутки" },
-      { id: "row_alt_both", block: 1, voiceLabel: "Румынская и тяга 1/1 + 2", gear: "т. г.", route: "наклон", splitTiming: false, adapt: "Одной рукой" },
-      { id: "push_tri_knees", block: 1, voiceLabel: "Отжимания и трицепс", gear: "л. г.", route: "пол", splitTiming: true, adapt: "Без разгибания" },
-      { id: "side_lunge_reach", block: 1, voiceLabel: "Боковые выпады и тяга", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Без наклона к стопе" },
+  <div class="tabs">
+    <button class="tab active" id="tab-build" type="button" onclick="switchTab('build')">1. Конструктор</button>
+    <button class="tab" id="tab-time" type="button" onclick="switchTab('time')">2. Тайминг</button>
+    <button class="tab" id="tab-live" type="button" onclick="switchTab('live')">3. Класс</button>
+  </div>
 
-      // Блок 2 — ноги, спина, бицепс, мосты, функционал
-      { id: "lunge_spring_alt", block: 2, voiceLabel: "Выпады назад и пружины", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Без пружин" },
-      { id: "burpee_worm", block: 2, voiceLabel: "Бёрпи или червяк", gear: "пол", route: "пол", splitTiming: false, adapt: "Червяк без прыжка" },
-      { id: "lunge_r_spring", block: 2, voiceLabel: "Выпад правая и пружины", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Без пружин" },
-      { id: "lunge_l_spring", block: 2, voiceLabel: "Выпад левая и пружины", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Без пружин" },
-      { id: "plie_calf", block: 2, voiceLabel: "Плие и носки", gear: "л. б.", route: "стоя", splitTiming: false, adapt: "Без подъёма на носки" },
-      { id: "pull_curl_bar", block: 2, voiceLabel: "Протяжка и бицепс", gear: "л. б.", route: "стоя", splitTiming: false, adapt: "Разделить движения" },
-      { id: "hip_bridge_bar", block: 2, voiceLabel: "Ягодичный мост с баром", gear: "т. б.", route: "коврик", splitTiming: false, adapt: "Без бара" },
-      { id: "chest_press_bar", block: 2, voiceLabel: "Жим на грудь", gear: "л. б.", route: "коврик", splitTiming: false, adapt: "Меньший вес" },
-      { id: "french_press_bar", block: 2, voiceLabel: "Французский жим", gear: "л. б.", route: "коврик", splitTiming: false, adapt: "Одним локтем" },
-      { id: "side_lunge_halo_r", block: 2, voiceLabel: "Боковой выпад и круг правая", gear: "л. г.", route: "стоя", splitTiming: true, adapt: "Без вращения" },
-      { id: "side_lunge_halo_l", block: 2, voiceLabel: "Боковой выпад и круг левая", gear: "л. г.", route: "стоя", splitTiming: true, adapt: "Без вращения" },
-      { id: "push_step_20", block: 2, voiceLabel: "Отжимания на степе", gear: "пол", route: "степ-опора", splitTiming: true, adapt: "С колен" },
-      { id: "sq_kick_alt", block: 2, voiceLabel: "Присед и махи ногами", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Низкий мах" },
-      { id: "row_lean_l", block: 2, voiceLabel: "Тяга левая, опора правая", gear: "т. г.", route: "наклон", splitTiming: true, adapt: "Опора на бедро" },
-      { id: "curl_rev_press", block: 2, voiceLabel: "Бицепс и жим обратным", gear: "т. г.", route: "стоя", splitTiming: false, adapt: "Только бицепс" },
-      { id: "row_lean_r", block: 2, voiceLabel: "Тяга правая, опора левая", gear: "т. г.", route: "наклон", splitTiming: true, adapt: "Опора на бедро" },
-      { id: "hip_bridge_db", block: 2, voiceLabel: "Ягодичный мост с гантелью", gear: "т. г.", route: "коврик", splitTiming: false, adapt: "Без веса" },
-      { id: "worm_slow", block: 2, voiceLabel: "Червяк в планку", gear: "пол", route: "пол", splitTiming: false, adapt: "Короче шаг" },
-      { id: "sumo_curl_bar", block: 2, voiceLabel: "Сумо и бицепс", gear: "т. б.", route: "стоя", splitTiming: false, adapt: "Без бицепса" },
-      { id: "bent_row_bar", block: 2, voiceLabel: "Тяга в наклоне", gear: "т. б.", route: "наклон", splitTiming: false, adapt: "Меньший вес" },
-      { id: "burpee_bar_jump", block: 2, voiceLabel: "Бёрпи и прыжок через бар", gear: "т. б.", route: "пол", splitTiming: false, adapt: "Перешагнуть" },
-      { id: "kb_swing", block: 2, voiceLabel: "Махи гири", gear: "т. г.", route: "стоя", splitTiming: false, adapt: "Меньший вес" },
-      { id: "lunge_knee_r", block: 2, voiceLabel: "Выпад и колено правая", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Без подъёма колена" },
-      { id: "side_2_rear_2", block: 2, voiceLabel: "2 маха и 2 разводки", gear: "л. г.", route: "наклон", splitTiming: false, adapt: "Одной рукой" },
-      { id: "lunge_knee_l", block: 2, voiceLabel: "Выпад и колено левая", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Без подъёма колена" },
-      { id: "push_side_plank", block: 2, voiceLabel: "Отжимания и боковая планка", gear: "пол", route: "степ-опора", splitTiming: true, adapt: "С колен" },
-      { id: "sumo_pull_bar", block: 2, voiceLabel: "Сумо и протяжка бара", gear: "т. б.", route: "стоя", splitTiming: false, adapt: "Без протяжки" },
-      { id: "plie_jump_calf", block: 2, voiceLabel: "Плие и прыжок", gear: "л. б.", route: "стоя", splitTiming: false, adapt: "Подъём на носки" },
-      { id: "steer_db", block: 2, voiceLabel: "Подъём и руль гантелью", gear: "л. г.", route: "стоя", splitTiming: true, adapt: "Меньший вес" },
-      { id: "plank_foot_tap", block: 2, voiceLabel: "Планка и касание стоп", gear: "пол", route: "пол", splitTiming: true, adapt: "Касание колен" },
-      { id: "lunge_curl_alt", block: 2, voiceLabel: "Выпады и бицепс", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Без бицепса" },
-      { id: "sq_toss_db", block: 2, voiceLabel: "Присед и перекидывание", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Без переброса" },
-      { id: "lat_circles_db", block: 2, voiceLabel: "Круги гантелями", gear: "л. г.", route: "стоя", splitTiming: false, adapt: "Меньше амплитуда" },
-      { id: "single_bridge_db", block: 2, voiceLabel: "Мост на одной ноге", gear: "т. г.", route: "коврик", splitTiming: true, adapt: "Обе стопы на полу" },
-      { id: "fly_chest_db", block: 2, voiceLabel: "Махи и сведение перед лицом", gear: "л. г.", route: "стоя", splitTiming: false, adapt: "Лёгкий вес" },
+  <!-- [1] КОНСТРУКТОР -->
+  <section class="view active" id="view-build">
+    <div class="card">
+      <div class="grid2" style="margin-bottom:10px;">
+        <label class="fld">Фокус / зона
+          <select id="format">
+            <option value="all_body" selected>Всё тело (баланс зон)</option>
+            <option value="glutes">Ягодицы и ЗПБ</option>
+            <option value="legs">Ноги (квадрицепс + ЗПБ)</option>
+            <option value="upper">Верх (грудь, спина, плечи, руки)</option>
+            <option value="hiit">Кардио / Кроссфит / Табата</option>
+          </select>
+        </label>
+        <label class="fld">Количество тренировок
+          <select id="count">
+            <option value="1" selected>1 тренировка</option>
+            <option value="2">2 тренировки</option>
+            <option value="3">3 тренировки</option>
+            <option value="4">4 тренировки</option>
+            <option value="5">5 тренировок</option>
+          </select>
+        </label>
+      </div>
 
-      // Блок 3 — пресс, резина, добивка, руки на коврике
-      { id: "sq_kick_combo", block: 3, voiceLabel: "Приседы и махи в стороны", gear: "т. г.", route: "стоя", splitTiming: true, adapt: "Низкий мах" },
-      { id: "arms_8_set", block: 3, voiceLabel: "Махи, бицепс и трицепс", gear: "л. г.", route: "стоя", splitTiming: false, adapt: "Меньше повторов" },
-      { id: "sit_db_up", block: 3, voiceLabel: "Подъём корпуса с гантелью", gear: "л. г.", route: "коврик", splitTiming: false, adapt: "Без гантели" },
-      { id: "rus_twist_fold", block: 3, voiceLabel: "Русские скручивания и складка", gear: "коврик", route: "коврик", splitTiming: false, adapt: "Стопы на полу" },
-      { id: "crunch_leg_ext", block: 3, voiceLabel: "Скрутка и разгибание ног", gear: "л. г.", route: "коврик", splitTiming: true, adapt: "Колени согнуты" },
-      { id: "crunch_burn", block: 3, voiceLabel: "Классическая скрутка", gear: "коврик", route: "коврик", splitTiming: false, adapt: "Меньшая амплитуда" },
-      { id: "step_sit_row", block: 3, voiceLabel: "Присед на край степа", gear: "коврик", route: "степ-опора", splitTiming: false, adapt: "Без разведения рук" },
-      { id: "step_fold_crunch", block: 3, voiceLabel: "Складка и скручивания", gear: "коврик", route: "степ-опора", splitTiming: false, adapt: "Только скрутки" },
-      { id: "dead_bug", block: 3, voiceLabel: "Мёртвый жук", gear: "коврик", route: "коврик", splitTiming: true, adapt: "Касание пяткой" },
-      { id: "band_abd_sit", block: 3, voiceLabel: "Отведение сидя с резинкой", gear: "резина", route: "коврик", splitTiming: true, adapt: "Снять резинку" },
-      { id: "diag_crunch_sit", block: 3, voiceLabel: "Диагональные скручивания", gear: "коврик", route: "коврик", splitTiming: true, adapt: "Отрыв лопаток" },
-      { id: "diag_crunch_alt", block: 3, voiceLabel: "Диагонали и скрутка", gear: "коврик", route: "коврик", splitTiming: true, adapt: "Без отрыва ног" },
-      { id: "leg_lower_db", block: 3, voiceLabel: "Опускание ног с гантелью", gear: "л. г.", route: "коврик", splitTiming: true, adapt: "Небольшой угол" },
-      { id: "side_twist_db", block: 3, voiceLabel: "Подъём и боковые скрутки", gear: "л. г.", route: "коврик", splitTiming: true, adapt: "Без веса" },
-      { id: "prone_fly_lift", block: 3, voiceLabel: "Сведение рук на животе", gear: "коврик", route: "коврик", splitTiming: false, adapt: "Меньше повторов" },
-      { id: "heel_tap_crunch", block: 3, voiceLabel: "Касание пяток лёжа", gear: "коврик", route: "коврик", splitTiming: true, adapt: "Руки вдоль корпуса" },
-      { id: "bridge_step_bar", block: 3, voiceLabel: "Мост, ноги на степе", gear: "т. б.", route: "степ-опора", splitTiming: false, adapt: "Без бара" },
-      { id: "band_kick_back", block: 3, voiceLabel: "Отведение назад с резинкой", gear: "резина", route: "коврик", splitTiming: true, adapt: "Снять резинку" },
-      { id: "sit_bar_up", block: 3, voiceLabel: "Подъём корпуса с баром", gear: "л. б.", route: "коврик", splitTiming: false, adapt: "Без бара" },
-      { id: "crab_band", block: 3, voiceLabel: "Крабик с резинкой", gear: "резина", route: "стоя", splitTiming: false, adapt: "Без резинки" },
-      { id: "single_rdl_step", block: 3, voiceLabel: "Румынская, шаг и тяга", gear: "резина", route: "стоя", splitTiming: true, adapt: "Без резинки" },
-      { id: "step_fly_chest", block: 3, voiceLabel: "Сведение на степе", gear: "л. г.", route: "степ-опора", splitTiming: false, adapt: "На полу" },
-      { id: "step_leg_crunch", block: 3, voiceLabel: "Скрутки и ноги на степе", gear: "коврик", route: "степ-опора", splitTiming: true, adapt: "Колени согнуты" },
-      { id: "tri_dip_step", block: 3, voiceLabel: "Трицепс с упором на степ", gear: "пол", route: "степ-опора", splitTiming: true, adapt: "20/20 сек" },
-      { id: "bridge_band_abd", block: 3, voiceLabel: "Разведение в мосту", gear: "резина", route: "коврик", splitTiming: false, adapt: "Снять резинку" },
-      { id: "band_back_side_r", block: 3, voiceLabel: "Назад и в сторону правая", gear: "резина", route: "коврик", splitTiming: true, adapt: "Снять резинку" },
-      { id: "band_back_side_l", block: 3, voiceLabel: "Назад и в сторону левая", gear: "резина", route: "коврик", splitTiming: true, adapt: "Снять резинку" },
-      { id: "bar_twist_legs", block: 3, voiceLabel: "Скрутка с баром и ноги", gear: "л. б.", route: "коврик", splitTiming: true, adapt: "Колени согнуты" },
-      { id: "bar_diag_crunch", block: 3, voiceLabel: "Диагонали с баром", gear: "л. б.", route: "коврик", splitTiming: true, adapt: "Без бара" },
-      { id: "fold_db_head", block: 3, voiceLabel: "Складка с гантелью", gear: "л. г.", route: "коврик", splitTiming: false, adapt: "Без гантели" }
-    ];
+      <div class="block-box">
+        <div class="block-title">Блок 1</div>
+        <div class="grid3">
+          <label class="fld">Тип
+            <select id="tBlock1" onchange="buildPlan()">
+              <option value="strength" selected>Силовой</option>
+              <option value="cardio">Кардио + пресс</option>
+              <option value="pump">Пампинг</option>
+              <option value="mobility">Мобилизация</option>
+            </select>
+          </label>
+          <label class="fld">Упражнений
+            <select id="nBlock1" onchange="buildPlan()">
+              <option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option>
+            </select>
+          </label>
+          <label class="fld">Кругов
+            <select id="rBlock1" onchange="rebuildTiming()">
+              <option value="1" selected>× 1 круг</option><option value="2">× 2 круга</option><option value="3">× 3 круга</option><option value="4">× 4 круга</option>
+            </select>
+          </label>
+        </div>
+      </div>
 
-    const STEP_WINDOWS = [
-      { id: "step_basic_v_jack", mode: "cardio", intensity: "base", voiceLabel: "Бейсик, V-степ и джек", adapt: "Лёгкий джек" },
-      { id: "step_diag_clap", mode: "window", intensity: "base", voiceLabel: "Диагональ и хлопок", adapt: "Без прыжка" },
-      { id: "step_knee_1", mode: "window", intensity: "mid", voiceLabel: "Колено по диагонали", adapt: "Темп ниже" },
-      { id: "step_knee_3", mode: "window", intensity: "mid", voiceLabel: "Три колена подряд", adapt: "По 1 колену" },
-      { id: "step_kick_up_back", mode: "window", intensity: "mid", voiceLabel: "Мах вверх и назад", adapt: "Низкий мах" },
-      { id: "step_v_side_reach", mode: "cardio", intensity: "high", voiceLabel: "Ви-степ и шаг в сторону", adapt: "Без наклона" },
-      { id: "step_v_jack_alt", mode: "cardio", intensity: "high", voiceLabel: "Ви-степ и джек 4", adapt: "Лёгкий джек" }
-    ];
+      <div class="block-box">
+        <div class="block-title">Блок 2</div>
+        <div class="grid3">
+          <label class="fld">Тип
+            <select id="tBlock2" onchange="buildPlan()">
+              <option value="strength">Силовой</option>
+              <option value="cardio" selected>Кардио + пресс</option>
+              <option value="pump">Пампинг</option>
+              <option value="mobility">Мобилизация</option>
+            </select>
+          </label>
+          <label class="fld">Упражнений
+            <select id="nBlock2" onchange="buildPlan()">
+              <option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option>
+            </select>
+          </label>
+          <label class="fld">Кругов
+            <select id="rBlock2" onchange="rebuildTiming()">
+              <option value="1" selected>× 1 круг</option><option value="2">× 2 круга</option><option value="3">× 3 круга</option><option value="4">× 4 круга</option>
+            </select>
+          </label>
+        </div>
+      </div>
 
-    let state = {
-      showAdapt: true,
-      blocks: [[], [], []],
-      stepPick: [],
-      queue: [],
-      idx: 0,
-      remaining: 0,
-      running: false,
-      paused: false,
-      timerId: null
-    };
+      <div class="block-box">
+        <div class="block-title">Блок 3</div>
+        <div class="grid3">
+          <label class="fld">Тип
+            <select id="tBlock3" onchange="buildPlan()">
+              <option value="strength">Силовой</option>
+              <option value="cardio">Кардио + пресс</option>
+              <option value="pump" selected>Пампинг</option>
+              <option value="mobility">Мобилизация</option>
+            </select>
+          </label>
+          <label class="fld">Упражнений
+            <select id="nBlock3" onchange="buildPlan()">
+              <option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option>
+            </select>
+          </label>
+          <label class="fld">Кругов
+            <select id="rBlock3" onchange="rebuildTiming()">
+              <option value="1" selected>× 1 круг</option><option value="2">× 2 круга</option><option value="3">× 3 круга</option><option value="4">× 4 круга</option>
+            </select>
+          </label>
+        </div>
+      </div>
 
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
+      <div class="grid2" style="margin-bottom:8px;">
+        <label class="chk"><input type="checkbox" id="knees" checked /> Беречь колени</label>
+        <label class="chk"><input type="checkbox" id="back" checked /> Беречь поясницу</label>
+        <label class="chk"><input type="checkbox" id="wrists" checked /> Беречь кисти</label>
+        <label class="chk"><input type="checkbox" id="lowImpact" checked /> Без прыжков / ниже ударная нагрузка</label>
+      </div>
+      <div class="grid2" style="margin-bottom:8px;">
+        <label class="chk"><input type="checkbox" id="moreStatic" /> Больше статики и контроля</label>
+        <label class="chk"><input type="checkbox" id="history" checked /> Анти-повтор между днями</label>
+      </div>
+
+      <div class="grid3" style="margin-bottom:10px;">
+        <label class="chk"><input type="checkbox" class="eq" value="none" checked /> Без веса</label>
+        <label class="chk"><input type="checkbox" class="eq" value="dumbbells" checked /> Гантели</label>
+        <label class="chk"><input type="checkbox" class="eq" value="bodybar" checked /> Бодибар</label>
+        <label class="chk"><input type="checkbox" class="eq" value="band" checked /> Резинка</label>
+        <label class="chk"><input type="checkbox" class="eq" value="step" checked /> Степ</label>
+        <label class="chk"><input type="checkbox" class="eq" value="kettlebell" checked /> Гиря</label>
+        <label class="chk"><input type="checkbox" class="eq" value="medball" checked /> Медбол</label>
+        <label class="chk"><input type="checkbox" class="eq" value="mat" checked /> Коврик</label>
+      </div>
+
+      <div class="row" style="margin-bottom:6px;">
+        <button type="button" onclick="buildPlan()">Собрать тренировку</button>
+        <button class="sec mini" type="button" id="adaptToggleBtn" onclick="toggleAdapt()">Адаптации: ВКЛ</button>
+      </div>
+      <div class="row">
+        <button class="sec mini" type="button" onclick="copyTelegram()">Скопировать для Telegram</button>
+        <button class="sec mini" type="button" onclick="copyMarkdown()">Копировать .MD</button>
+      </div>
+      <div class="status" id="buildStatus">Готово.</div>
+    </div>
+    <div id="builderOut"></div>
+  </section>
+
+  <!-- [2] ТАЙМИНГ -->
+  <section class="view" id="view-time">
+    <div class="card">
+      <div class="grid2" style="margin-bottom:8px;">
+        <label class="fld">Режим тайминга
+          <select id="calcMode" onchange="rebuildTiming()">
+            <option value="auto" selected>Авторасчёт (блоки × круги)</option>
+            <option value="manual">Ручной (фикс. раундов)</option>
+          </select>
+        </label>
+        <label class="fld">Раундов (для ручного режима)
+          <input id="cfgRounds" type="number" min="1" max="60" value="12" onchange="rebuildTiming()" />
+        </label>
+      </div>
+      <div class="grid3" style="margin-bottom:8px;">
+        <label class="fld">Работа (сек)<input id="cfgWork" type="number" min="5" value="45" onchange="rebuildTiming()" /></label>
+        <label class="fld">Отдых (сек)<input id="cfgRest" type="number" min="0" value="15" onchange="rebuildTiming()" /></label>
+        <label class="fld">Между блоками (сек)<input id="cfgBlockBreak" type="number" min="0" value="60" onchange="rebuildTiming()" /></label>
+      </div>
+      <div class="grid2" style="margin-bottom:8px;">
+        <label class="fld">Разминка (сек)<input id="cfgWarm" type="number" min="0" value="300" onchange="rebuildTiming()" /></label>
+        <label class="fld">Заминка (сек)<input id="cfgCool" type="number" min="0" value="300" onchange="rebuildTiming()" /></label>
+      </div>
+      <div class="grid2" style="margin-bottom:8px;">
+        <label class="fld">Степ-окно между кругами
+          <select id="stepWindowMode" onchange="rebuildTiming()">
+            <option value="window" selected>Активное окно (степ)</option>
+            <option value="cardio">Кардио-блок (степ)</option>
+            <option value="off">Без степ-вставки</option>
+          </select>
+        </label>
+        <label class="fld">Смена в ручном режиме (каждые N)<input id="cfgGearEvery" type="number" min="0" value="4" onchange="rebuildTiming()" /></label>
+      </div>
+      <div class="row" style="margin-bottom:10px;">
+        <input id="cfgGearHint" value="Смена блока: подготовка инвентаря" onchange="rebuildTiming()" />
+      </div>
+      <div class="row" style="margin-bottom:10px;">
+        <input id="tgLink" placeholder="Ссылка на канал/пост Telegram (https://t.me/...)" />
+        <button class="sec mini" type="button" onclick="copyShareLink()">Копировать ссылку</button>
+      </div>
+      <div id="stepList"></div>
+    </div>
+  </section>
+
+  <!-- [3] КЛАСС -->
+  <section class="view" id="view-live">
+    <div class="card live-card" id="liveCard">
+      <div class="row" style="justify-content:space-between;">
+        <span class="pill" id="phasePill">РАБОТА • ШАГ 1/1</span>
+        <span class="small" id="clockMeta">Итого 00:00 • Осталось 00:00</span>
+      </div>
+      <div class="clock" id="liveClock">05:00</div>
+      <div class="cue-stage" id="cueStage">
+        <div class="ex-now" id="liveTitle">Разминка</div>
+        <div class="ex-next" id="liveNext">Далее: подготовка</div>
+      </div>
+      <div class="bar"><div id="liveBar"></div></div>
+      <div class="row" style="margin-bottom:8px;">
+        <button id="runBtn" type="button" onclick="toggleRun()">Старт</button>
+        <button class="sec mini" type="button" onclick="shiftSec(-5)">-5с</button>
+        <button class="sec mini" type="button" onclick="shiftSec(5)">+5с</button>
+        <button class="sec mini" type="button" onclick="prevStep()">◀</button>
+        <button class="sec mini" type="button" onclick="nextStep()">▶</button>
+        <button class="sec mini" type="button" onclick="openFullscreen()">⛶ Экран</button>
+        <button class="sec mini" type="button" onclick="resetRun()">Сброс</button>
+      </div>
+      <details style="margin-top:6px;">
+        <summary>Звук, отсчёт 3-2-1 и голос</summary>
+        <div class="row" style="margin-top:8px;">
+          <button class="sec mini" type="button" onclick="beepShort(880)">Тест пип</button>
+          <label class="chk" style="padding:5px 9px;"><input type="checkbox" id="soundOn" checked /> Сигналы</label>
+          <label class="chk" style="padding:5px 9px;"><input type="checkbox" id="voiceOn" checked /> Голос (Пауза/Смена/Работаем)</label>
+          <select id="voiceSelect" style="width:auto; padding:6px 9px; font-size:12px;"></select>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <select id="musicMode" style="width:auto; padding:6px 9px; font-size:12px;" onchange="applyMusicMode()">
+            <option value="telegram" selected>Фон: Telegram</option>
+            <option value="beat">Фон: Пульс BPM</option>
+            <option value="track">Фон: Файл</option>
+          </select>
+          <select id="bpmSelect" style="width:auto; padding:6px 9px; font-size:12px;" onchange="updateBpm()">
+            <option value="115">115 BPM</option><option value="126">126 BPM</option><option value="128" selected>128 BPM</option><option value="136">136 BPM</option><option value="140">140 BPM</option>
+          </select>
+        </div>
+        <div class="row" id="fileRow" style="display:none; margin-top:8px;">
+          <input type="file" id="audioFiles" accept="audio/*" multiple onchange="loadAudioFiles(event)" />
+          <select id="trackSelect" onchange="applyMusicMode()"></select>
+        </div>
+        <audio id="player" playsinline loop></audio>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+        <b>Мои шаблоны</b>
+        <div class="row" style="gap:6px;">
+          <input id="tplName" placeholder="Имя шаблона" style="width:130px; padding:6px 9px; font-size:12px;" />
+          <button class="sec mini" type="button" onclick="saveTemplate()">Сохранить</button>
+        </div>
+      </div>
+      <div class="row" id="tplList"></div>
+    </div>
+
+    <div id="livePlanOut"></div>
+  </section>
+
+  <!-- Полноэкранный режим v16: без рамки, чистые метки -->
+  <div class="fs-overlay" id="fsOverlay">
+    <div class="fs-top-bar">
+      <span class="pill" id="fsMeta">ШАГ 1/1</span>
+      <button class="sec mini" type="button" onclick="closeFullscreen()">Закрыть ✕</button>
+    </div>
+    <div class="fs-hero">
+      <div class="fs-clock" id="fsClock">05:00</div>
+      <div class="fs-stage" id="fsStage">Разминка</div>
+      <div class="fs-bar"><div id="fsBar"></div></div>
+    </div>
+    <div class="fs-mid">
+      <div class="fs-title" id="fsTitle"></div>
+      <div class="fs-next" id="fsNext">Далее: подготовка</div>
+    </div>
+    <div class="fs-controls">
+      <div class="row" style="justify-content:center; width:100%; max-width:440px;">
+        <button class="sec" type="button" onclick="shiftSec(-5)">-5с</button>
+        <button id="fsRunBtn" type="button" onclick="toggleRun()">Старт</button>
+        <button class="sec" type="button" onclick="shiftSec(5)">+5с</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const WARMUP_SEC = 300;
+const COOLDOWN_SEC = 300;
+const THEME_KEY = "sunfit_theme_v16";
+const TPL_KEY = "sunfit_templates_v16";
+
+const BLOCK_LABELS = {
+  strength: "Силовой",
+  cardio: "Кардио + пресс",
+  pump: "Пампинг",
+  mobility: "Мобилизация"
+};
+
+const SEEDS = [
+  { zone:"glutes", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Ягодичный мост с гантелью" },
+  { zone:"glutes", eq:"bodybar", k:1, b:1, w:1, li:1, st:1, base:"Мост с бодибаром" },
+  { zone:"glutes", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Мост с разведением резинки" },
+  { zone:"glutes", eq:"none", k:1, b:1, w:1, li:1, st:0, base:"Одноногий ягодичный мост" },
+  { zone:"glutes", eq:"kettlebell", k:1, b:1, w:1, li:1, st:0, base:"Хип-траст с гирей" },
+  { zone:"glutes", eq:"medball", k:1, b:1, w:1, li:1, st:1, base:"Мост со сжатием медбола" },
+  { zone:"glutes", eq:"step", k:1, b:1, w:1, li:1, st:0, base:"Мост со стопами на степе" },
+  { zone:"glutes", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Ракушка с резинкой" },
+  { zone:"glutes", eq:"band", k:0, b:1, w:1, li:1, st:0, base:"Приставные шаги с резинкой" },
+  { zone:"glutes", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Отведение бедра в упоре с резинкой" },
+  { zone:"glutes", eq:"mat", k:1, b:1, w:0, li:1, st:0, base:"Пожарный гидрант на коврике" },
+  { zone:"glutes", eq:"none", k:1, b:1, w:1, li:1, st:1, base:"Удержание моста на одной ноге" },
+  { zone:"hamstrings", eq:"bodybar", k:0, b:1, w:1, li:1, st:0, base:"Румынская тяга с бодибаром" },
+  { zone:"hamstrings", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Румынская тяга" },
+  { zone:"hamstrings", eq:"kettlebell", k:0, b:1, w:1, li:1, st:0, base:"Тяга гири на прямых ногах" },
+  { zone:"hamstrings", eq:"mat", k:1, b:1, w:0, li:1, st:0, base:"Сгибание голени на коврике" },
+  { zone:"hamstrings", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Наклон корпуса с резинкой" },
+  { zone:"hamstrings", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Мёртвая тяга в полуприседе" },
+  { zone:"legs", eq:"dumbbells", k:0, b:1, w:1, li:1, st:0, base:"Гоблет-присед с гантелью" },
+  { zone:"legs", eq:"none", k:0, b:1, w:1, li:1, st:1, base:"Стульчик у стены" },
+  { zone:"legs", eq:"dumbbells", k:0, b:1, w:1, li:1, st:0, base:"Обратные выпады с гантелями" },
+  { zone:"legs", eq:"step", k:0, b:1, w:1, li:1, st:0, base:"Зашагивание на степ" },
+  { zone:"legs", eq:"bodybar", k:0, b:1, w:1, li:1, st:0, base:"Присед с бодибаром на плечах" },
+  { zone:"legs", eq:"kettlebell", k:0, b:1, w:1, li:1, st:0, base:"Сумо-присед с гирей" },
+  { zone:"legs", eq:"band", k:0, b:1, w:1, li:1, st:0, base:"Присед с резинкой над коленями" },
+  { zone:"legs", eq:"none", k:0, b:1, w:1, li:1, st:0, base:"Болгарский сплит-присед с опорой" },
+  { zone:"legs", eq:"dumbbells", k:0, b:1, w:1, li:1, st:0, base:"Боковые выпады с гантелями" },
+  { zone:"legs", eq:"medball", k:0, b:1, w:1, li:1, st:0, base:"Присед с выносом медбола" },
+  { zone:"legs", eq:"step", k:0, b:1, w:1, li:1, st:0, base:"Подъём на носки на степе" },
+  { zone:"legs", eq:"none", k:0, b:1, w:1, li:1, st:1, base:"Полуприсед с фиксацией" },
+  { zone:"back", eq:"dumbbells", k:1, b:0, w:1, li:1, st:0, base:"Тяга гантелей в наклоне" },
+  { zone:"back", eq:"band", k:1, b:1, w:1, li:1, st:1, base:"Разведение резинки на груди" },
+  { zone:"back", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Супермен" },
+  { zone:"back", eq:"kettlebell", k:1, b:0, w:1, li:1, st:0, base:"Тяга гири одной рукой" },
+  { zone:"back", eq:"bodybar", k:1, b:0, w:1, li:1, st:0, base:"Тяга бодибара в наклоне" },
+  { zone:"back", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Тяга резинки к поясу" },
+  { zone:"back", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Крылья ангела лёжа" },
+  { zone:"back", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Шраги с гантелями" },
+  { zone:"chest", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Жим гантелей лёжа" },
+  { zone:"chest", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Жим резинки от груди" },
+  { zone:"chest", eq:"none", k:1, b:1, w:0, li:1, st:0, base:"Отжимания с колен" },
+  { zone:"chest", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Разводка гантелей лёжа" },
+  { zone:"chest", eq:"step", k:1, b:1, w:0, li:1, st:0, base:"Отжимания от степа" },
+  { zone:"chest", eq:"medball", k:1, b:1, w:0, li:1, st:0, base:"Сжатие медбола у груди" },
+  { zone:"shoulders", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Жим гантелей" },
+  { zone:"shoulders", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Махи гантелями в стороны" },
+  { zone:"shoulders", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Жим резинки вверх" },
+  { zone:"shoulders", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Махи гантелями вперёд" },
+  { zone:"shoulders", eq:"kettlebell", k:1, b:1, w:1, li:1, st:0, base:"Жим гири одной рукой" },
+  { zone:"shoulders", eq:"bodybar", k:1, b:1, w:1, li:1, st:0, base:"Армейский жим с бодибаром" },
+  { zone:"arms", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Сгибания на бицепс" },
+  { zone:"arms", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Французский жим" },
+  { zone:"arms", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Разгибания на трицепс" },
+  { zone:"arms", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Молотковые сгибания" },
+  { zone:"arms", eq:"step", k:1, b:1, w:0, li:1, st:0, base:"Обратные отжимания от степа" },
+  { zone:"arms", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Бицепс с резинкой" },
+  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Мёртвый жук" },
+  { zone:"core", eq:"mat", k:1, b:1, w:0, li:1, st:1, base:"Планка на предплечьях" },
+  { zone:"core", eq:"mat", k:1, b:1, w:0, li:1, st:1, base:"Боковая планка с колена" },
+  { zone:"core", eq:"medball", k:1, b:1, w:1, li:1, st:0, base:"Русский твист с медболом" },
+  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Лодочка" },
+  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:0, base:"Скручивания на коврике" },
+  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:0, base:"Велосипед лёжа" },
+  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:0, base:"Касание пяток" },
+  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Сотня в пилатесе" },
+  { zone:"core", eq:"band", k:1, b:1, w:1, li:1, st:1, base:"Паллоф-пресс с резинкой" },
+  { zone:"cardio", eq:"none", k:1, b:1, w:1, li:1, st:0, base:"Конькобежец без прыжка" },
+  { zone:"cardio", eq:"none", k:1, b:1, w:1, li:0, st:0, base:"Джампинг-джек" },
+  { zone:"cardio", eq:"none", k:1, b:1, w:1, li:1, st:0, base:"Шаговый джампинг-джек" },
+  { zone:"cardio", eq:"kettlebell", k:0, b:0, w:1, li:1, st:0, base:"Мах гирей" },
+  { zone:"cardio", eq:"dumbbells", k:0, b:1, w:1, li:1, st:0, base:"Трастеры с гантелями" },
+  { zone:"cardio", eq:"none", k:0, b:0, w:0, li:0, st:0, base:"Бёрпи" },
+  { zone:"cardio", eq:"none", k:1, b:1, w:0, li:1, st:0, base:"Бёрпи шагом" },
+  { zone:"cardio", eq:"mat", k:1, b:1, w:0, li:1, st:0, base:"Скалолаз" },
+  { zone:"cardio", eq:"step", k:0, b:1, w:1, li:1, st:0, base:"Степ-тапы" },
+  { zone:"cardio", eq:"medball", k:1, b:1, w:1, li:1, st:0, base:"Слэм медбола" },
+  { zone:"cardio", eq:"none", k:1, b:1, w:1, li:1, st:0, base:"Боксерская двойка в темпе" },
+  { zone:"cardio", eq:"none", k:1, b:1, w:1, li:1, st:0, base:"Уклон и прямой удар" },
+  { zone:"cardio", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Фермерская проходка на месте" },
+  { zone:"cardio", eq:"step", k:0, b:1, w:1, li:1, st:0, base:"Базовый шаг на степе" },
+  { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Кошка-корова" },
+  { zone:"mobility", eq:"mat", k:1, b:1, w:0, li:1, st:1, base:"Собака мордой вниз" },
+  { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Поза ребёнка" },
+  { zone:"mobility", eq:"mat", k:0, b:1, w:1, li:1, st:1, base:"Выпад с ротацией" },
+  { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Поза голубь" },
+  { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Наклон к прямой ноге" },
+  { zone:"mobility", eq:"none", k:1, b:1, w:1, li:1, st:1, base:"Круги плечами" },
+  { zone:"mobility", eq:"band", k:1, b:1, w:1, li:1, st:1, base:"Провороты с резинкой" },
+  { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Раскрытие грудного отдела лёжа" },
+  { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Мягкая скрутка лёжа" }
+];
+
+const NOTEBOOK_SEEDS = [
+  { zone:"legs", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"стоя", base:"Приседания и жим", adapt:"Убрать жим" },
+  { zone:"hamstrings", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"наклон", base:"Румынская и тяга", adapt:"Меньший вес" },
+  { zone:"legs", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"стоя", base:"Присед и скрутка", adapt:"Без скрутки" },
+  { zone:"shoulders", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, route:"стоя", base:"Жим Арнольда", adapt:"Лёгкий вес" },
+  { zone:"hamstrings", eq:"band", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"наклон", base:"Румынская, шаг и тяга", adapt:"Без резинки" },
+  { zone:"legs", eq:"bodybar", k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"степ-опора", base:"Болгарский выпад", adapt:"Выпад назад с пола" },
+  { zone:"cardio", eq:"bodybar", k:0, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, route:"степ-бар", base:"Планка и бар на степе", adapt:"Шаг вместо прыжка" },
+  { zone:"legs", eq:"bodybar", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"стоя", base:"Сумо и протяжка бара", adapt:"Без протяжки" },
+  { zone:"glutes", eq:"band", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"коврик", base:"Разведение в мосту", adapt:"Снять резинку" },
+  { zone:"glutes", eq:"band", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"коврик", base:"Назад и в сторону", adapt:"Снять резинку" },
+  { zone:"core", eq:"bodybar", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"коврик", base:"Скрутка с баром и ноги", adapt:"Колени согнуты" },
+  { zone:"core", eq:"bodybar", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"коврик", base:"Диагонали с баром", adapt:"Без бара" },
+  { zone:"core", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"коврик", base:"Складка с гантелью", adapt:"Без гантели" },
+  { zone:"cardio", eq:"step", k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, route:"степ-окно", base:"Диагональ и хлопок", adapt:"Без прыжка" },
+  { zone:"cardio", eq:"step", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"степ-окно", base:"Три колена подряд", adapt:"По 1 колену" },
+  { zone:"cardio", eq:"step", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"степ-кардио", base:"Ви-степ и джек", adapt:"Лёгкий джек" }
+];
+
+const VARS = [
+  ["база","Контроль корпуса и дыхания."],
+  ["пауза 2с","Фиксация в пике без рывка."],
+  ["темп 3-1-1-0","Плавный возврат в старт."],
+  ["с опорой","Чистая техника с опорой."],
+  ["по очереди","Ровная работа на обе стороны."],
+  ["изометрия","Удержание с контролем таза."],
+  ["левая сторона","Акцент на левую сторону."],
+  ["правая сторона","Акцент на правую сторону."],
+  ["пульс 1.5","Короткий дожим в нижней точке."],
+  ["медленно","Плавный контроль без инерции."],
+  ["табата-темп","Ровный активный ритм."],
+  ["анти-ротация","Таз и рёбра неподвижны."],
+  ["дыхание 4-4","Глубокий вдох и долгий выдох."]
+];
+
+const CATALOG = [];
+SEEDS.forEach((s, idx) => {
+  VARS.forEach((v, vi) => {
+    CATALOG.push({
+      id: idx * 20 + vi + 1,
+      baseName: s.base,
+      shortName: s.base,
+      name: vi === 0 ? s.base : `${s.base} · ${v[0]}`,
+      zone: s.zone, eq: s.eq, k: !!s.k, b: !!s.b, w: !!s.w, li: !!s.li,
+      st: !!(s.st || vi === 1 || vi === 5 || vi === 9),
+      isCombo: false, splitTiming: false, route: s.eq, adapt: "Базовый темп",
+      cue: v[1]
+    });
+  });
+});
+NOTEBOOK_SEEDS.forEach((s, idx) => {
+  CATALOG.push({
+    id: 5000 + idx + 1,
+    baseName: s.base,
+    shortName: s.base,
+    name: s.base,
+    zone: s.zone, eq: s.eq, k: !!s.k, b: !!s.b, w: !!s.w, li: !!s.li, st: !!s.st,
+    isCombo: !!s.isCombo, splitTiming: !!s.splitTiming, route: s.route || s.eq,
+    adapt: s.adapt || "Свой темп",
+    cue: ""
+  });
+});
+
+let customTpls = [];
+try { customTpls = JSON.parse(localStorage.getItem(TPL_KEY) || "[]"); } catch {}
+let showAdapt = true;
+let steps = [], curIdx = 0, left = 0, running = false, tickId = null, beatId = null, audioCtx = null, wakeLock = null;
+let sessions = [], lastHistory = new Set(), uploadedTracks = [];
+
+function fmt(sec) {
+  const s = Math.max(0, Math.round(sec));
+  return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+}
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function toggleTheme() {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  document.getElementById("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
+  try { localStorage.setItem(THEME_KEY, next); } catch {}
+}
+function toggleAdapt() {
+  showAdapt = !showAdapt;
+  document.getElementById("adaptToggleBtn").textContent = `Адаптации: ${showAdapt ? "ВКЛ" : "ВЫКЛ"}`;
+  renderBuilder();
+  renderLivePlan();
+}
+function switchTab(name) {
+  ["build","time","live"].forEach(t => {
+    document.getElementById(`tab-${t}`).classList.toggle("active", t === name);
+    document.getElementById(`view-${t}`).classList.toggle("active", t === name);
+  });
+}
+function selectedEq() {
+  return [...document.querySelectorAll(".eq:checked")].map(el => el.value);
+}
+function filterPool(zones, eqs, knees, back, wrists, lowImpact, moreStatic) {
+  let pool = CATALOG.filter(item => {
+    if (zones && !zones.includes(item.zone)) return false;
+    if (eqs.length && !eqs.includes(item.eq)) return false;
+    if (knees && !item.k) return false;
+    if (back && !item.b) return false;
+    if (wrists && !item.w) return false;
+    if (lowImpact && !item.li) return false;
+    return true;
+  });
+  if (moreStatic && pool.some(x => x.st)) {
+    const stPool = pool.filter(x => x.st);
+    if (stPool.length >= 6) pool = stPool;
+  }
+  return pool;
+}
+function pickFromPool(pool, count, usedBases, antiRepeat) {
+  const sorted = shuffle(pool).sort((a, b) => (a.route || a.eq).localeCompare(b.route || b.eq));
+  const picked = [];
+  for (const item of sorted) {
+    if (picked.length >= count) break;
+    if (usedBases.has(item.baseName)) continue;
+    if (antiRepeat && lastHistory.has(item.baseName) && sorted.length > count * 2) continue;
+    picked.push(item);
+    usedBases.add(item.baseName);
+  }
+  if (picked.length < count) {
+    for (const item of shuffle(pool)) {
+      if (picked.length >= count) break;
+      if (!picked.some(p => p.id === item.id)) picked.push(item);
     }
+  }
+  return picked;
+}
+function blockZones(type, format) {
+  if (format === "glutes") return type === "cardio" ? ["core","cardio"] : ["glutes","hamstrings"];
+  if (format === "legs") return type === "cardio" ? ["core","cardio"] : ["legs","glutes","hamstrings"];
+  if (format === "upper") return type === "cardio" ? ["core","cardio"] : ["back","chest","shoulders","arms"];
+  if (format === "hiit") return ["cardio","core","legs"];
+  if (type === "strength") return ["glutes","hamstrings","legs","back","shoulders"];
+  if (type === "cardio") return ["cardio","core"];
+  if (type === "pump") return ["arms","chest","shoulders","glutes"];
+  return ["mobility","core"];
+}
+function buildPlan() {
+  const format = document.getElementById("format").value;
+  const count = Number(document.getElementById("count").value || 1);
+  const knees = document.getElementById("knees").checked;
+  const back = document.getElementById("back").checked;
+  const wrists = document.getElementById("wrists").checked;
+  const lowImpact = document.getElementById("lowImpact").checked;
+  const moreStatic = document.getElementById("moreStatic").checked;
+  const antiRepeat = document.getElementById("history").checked;
+  const eqs = selectedEq();
 
-    function pickBlockVariants(blockNum, count, usedIds) {
-      const pool = shuffle(CATALOG.filter(x => x.block === blockNum && !usedIds.has(x.id)));
-      pool.sort((a, b) => a.route.localeCompare(b.route));
-      const chosen = [];
-      const gearCount = new Map();
+  const bCfg = [1,2,3].map(i => ({
+    type: document.getElementById(`tBlock${i}`).value,
+    n: Number(document.getElementById(`nBlock${i}`).value || 4),
+    r: Number(document.getElementById(`rBlock${i}`).value || 1)
+  }));
 
-      for (const item of pool) {
-        if (chosen.length >= count) break;
-        const g = gearCount.get(item.gear) || 0;
-        if (g < 2 || chosen.length >= count - 1) {
-          chosen.push(item);
-          usedIds.add(item.id);
-          gearCount.set(item.gear, g + 1);
+  sessions = [];
+  const nextHist = new Set();
+  for (let s = 0; s < count; s++) {
+    const used = new Set();
+    const blocks = bCfg.map((cfg, idx) => {
+      let pool = filterPool(blockZones(cfg.type, format), eqs, knees, back, wrists, lowImpact, moreStatic);
+      if (pool.length < cfg.n) pool = filterPool(null, eqs, false, false, false, false, false);
+      const items = pickFromPool(pool, cfg.n, used, antiRepeat);
+      items.forEach(it => nextHist.add(it.baseName));
+      return { num: idx + 1, type: cfg.type, rounds: cfg.r, items };
+    });
+    sessions.push({ title: `Тренировка ${s + 1}`, blocks });
+  }
+  if (antiRepeat) lastHistory = nextHist;
+  document.getElementById("buildStatus").textContent = `Собрано: ${count} (каталог: ${CATALOG.length} связок).`;
+  renderBuilder();
+  rebuildTiming();
+  renderLivePlan();
+}
+function renderBuilder() {
+  const out = document.getElementById("builderOut");
+  if (!sessions.length) { out.innerHTML = ""; return; }
+  out.innerHTML = sessions.map((ses, sIdx) => `
+    <div class="card">
+      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+        <b>${ses.title}</b>
+        <button class="sec mini" type="button" onclick="loadSessionToLive(${sIdx})">В класс ▶</button>
+      </div>
+      ${ses.blocks.map(b => `
+        <div class="block-box">
+          <div class="block-title">Блок ${b.num} • ${BLOCK_LABELS[b.type]} × ${b.rounds}</div>
+          <ol>
+            ${b.items.map((it, iIdx) => `
+              <li>
+                <div class="li-row">
+                  <div>
+                    <b>${it.shortName}</b>
+                    <span class="small"> · ${it.eq}${it.splitTiming ? " · сплит" : ""}</span>
+                    ${showAdapt && it.adapt ? `<div class="small">${it.adapt}</div>` : ""}
+                  </div>
+                  <button class="sec mini" type="button" onclick="replaceItem(${sIdx},${b.num-1},${iIdx})">Замена</button>
+                </div>
+              </li>
+            `).join("")}
+          </ol>
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+}
+function replaceItem(sIdx, bIdx, iIdx) {
+  const ses = sessions[sIdx];
+  if (!ses) return;
+  const blk = ses.blocks[bIdx];
+  const eqs = selectedEq();
+  let pool = filterPool(blockZones(blk.type, document.getElementById("format").value), eqs, false, false, false, false, false);
+  if (!pool.length) pool = CATALOG;
+  const used = new Set(blk.items.map(x => x.baseName));
+  const cand = shuffle(pool).find(x => !used.has(x.baseName)) || pool[0];
+  blk.items[iIdx] = cand;
+  renderBuilder();
+  rebuildTiming();
+  renderLivePlan();
+}
+function loadSessionToLive(sIdx) {
+  if (!sessions[sIdx]) return;
+  const target = sessions[0];
+  sessions[0] = sessions[sIdx];
+  sessions[sIdx] = target;
+  rebuildTiming();
+  renderLivePlan();
+  switchTab("live");
+}
+function rebuildTiming() {
+  const ses = sessions[0];
+  if (!ses) return;
+  const mode = document.getElementById("calcMode").value;
+  const work = Math.max(5, Number(document.getElementById("cfgWork").value || 45));
+  const rest = Math.max(0, Number(document.getElementById("cfgRest").value || 15));
+  const blockBreak = Math.max(0, Number(document.getElementById("cfgBlockBreak").value || 60));
+  const warm = Math.max(0, Number(document.getElementById("cfgWarm").value || 300));
+  const cool = Math.max(0, Number(document.getElementById("cfgCool").value || 300));
+  const stepMode = document.getElementById("stepWindowMode").value;
+  const gearHint = document.getElementById("cfgGearHint").value || "Смена блока";
+  const manualRounds = Math.max(1, Number(document.getElementById("cfgRounds").value || 12));
+  const gearEvery = Math.max(0, Number(document.getElementById("cfgGearEvery").value || 4));
+
+  const nextSteps = [];
+  if (warm > 0) nextSteps.push({ type:"warm", label:"Разминка", cue:"работаем", sec:warm });
+
+  if (mode === "manual") {
+    const flat = ses.blocks.flatMap(b => b.items);
+    for (let r = 0; r < manualRounds; r++) {
+      const it = flat[r % flat.length] || { shortName:"Работа" };
+      nextSteps.push({ type:"work", label:it.shortName, cue:"работаем", sec:work });
+      if (rest > 0) nextSteps.push({ type:"rest", label:"Пауза", cue:"пауза", sec:rest });
+      if (gearEvery > 0 && (r + 1) % gearEvery === 0 && r < manualRounds - 1) {
+        nextSteps.push({ type:"gear", label:gearHint, cue:"смена", sec:blockBreak });
+      }
+    }
+  } else {
+    ses.blocks.forEach((b, bIdx) => {
+      for (let r = 0; r < b.rounds; r++) {
+        b.items.forEach(it => {
+          nextSteps.push({ type:"work", label:it.shortName, cue:"работаем", sec:work });
+          if (rest > 0) nextSteps.push({ type:"rest", label:"Пауза", cue:"пауза", sec:rest });
+        });
+        if (stepMode !== "off" && r < b.rounds - 1) {
+          nextSteps.push({
+            type:"gear",
+            label: stepMode === "cardio" ? "Степ · кардио-блок" : "Степ · окно",
+            cue:"смена",
+            sec: Math.min(45, Math.max(20, blockBreak))
+          });
         }
       }
-      return chosen;
-    }
-
-    function generatePlan() {
-      const count = Number(document.getElementById("variantsCountSelect").value || 4);
-      const usedIds = new Set();
-      state.blocks = [
-        pickBlockVariants(1, count, usedIds),
-        pickBlockVariants(2, count, usedIds),
-        pickBlockVariants(3, count, usedIds)
-      ];
-      state.stepPick = shuffle(STEP_WINDOWS).slice(0, 4);
-      renderPlan();
-    }
-
-    function renderPlan() {
-      const breakSec = Number(document.getElementById("blockBreakInput").value || 60);
-      const workSec = Number(document.getElementById("workInput").value || 45);
-      const restSec = Number(document.getElementById("restInput").value || 15);
-
-      document.getElementById("summaryMeta").innerHTML = `
-        <span class="pill">Каталог: ${CATALOG.length} связок</span>
-        <span class="pill">Степ: ${STEP_WINDOWS.length} связок</span>
-        <span class="pill">Пауза между блоками: ${breakSec} сек</span>
-        <span class="pill">Интервал: ${workSec}/${restSec}</span>
-      `;
-
-      const grid = document.getElementById("blocksGrid");
-      grid.innerHTML = state.blocks.map((items, i) => `
-        <div class="card">
-          <h3>Блок ${i + 1}</h3>
-          <div class="meta"><span>Вариантов: ${items.length}</span><span>·</span><span>Переход: ${breakSec} сек</span></div>
-          ${items.map(it => `
-            <div class="item">
-              <div class="item-top">
-                <span class="voice-tag">${it.voiceLabel}</span>
-                <span class="pill">${it.gear}</span>
-              </div>
-              <div class="meta" style="margin:0">
-                <span>${it.route}</span>
-                ${it.splitTiming ? "<span>· сплит</span>" : ""}
-              </div>
-              <div class="adapt ${state.showAdapt ? "" : "hidden"}">${it.adapt}</div>
-            </div>
-          `).join("")}
-        </div>
-      `).join("");
-
-      document.getElementById("stepList").innerHTML = state.stepPick.map(s => `
-        <div class="item">
-          <div class="item-top">
-            <span class="voice-tag">${s.voiceLabel}</span>
-            <span class="pill">${s.mode === "cardio" ? "кардио-блок" : "окно"}</span>
-          </div>
-          <div class="adapt ${state.showAdapt ? "" : "hidden"}">${s.adapt}</div>
-        </div>
-      `).join("");
-    }
-
-    function speakCue(text) {
-      if (!("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "ru-RU";
-        window.speechSynthesis.speak(u);
-      } catch (_) {}
-    }
-
-    function beep3() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        [0, 0.22, 0.44].forEach(offset => {
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.frequency.value = 880;
-          g.gain.value = 0.08;
-          osc.connect(g);
-          g.connect(ctx.destination);
-          osc.start(ctx.currentTime + offset);
-          osc.stop(ctx.currentTime + offset + 0.12);
-        });
-      } catch (_) {}
-    }
-
-    function buildQueue() {
-      const workSec = Number(document.getElementById("workInput").value || 45);
-      const restSec = Number(document.getElementById("restInput").value || 15);
-      const breakSec = Number(document.getElementById("blockBreakInput").value || 60);
-      const q = [];
-
-      state.blocks.forEach((items, bIdx) => {
-        items.forEach(it => {
-          q.push({ phase: "РАБОТАЕМ", cue: "работаем", label: it.voiceLabel, sec: workSec });
-          q.push({ phase: "ПАУЗА", cue: "пауза", label: "Отдых", sec: restSec });
-        });
-        if (bIdx < state.blocks.length - 1 && breakSec > 0) {
-          q.push({ phase: "СМЕНА БЛОКА", cue: "смена", label: `Блок ${bIdx + 2}`, sec: breakSec });
-        }
-      });
-      return q;
-    }
-
-    function updateStage() {
-      const cur = state.queue[state.idx];
-      if (!cur) { stopTimer(); return; }
-      document.getElementById("stagePhase").textContent = cur.phase;
-      document.getElementById("stageLabel").textContent = cur.label;
-      const m = String(Math.floor(state.remaining / 60)).padStart(2, "0");
-      const s = String(state.remaining % 60).padStart(2, "0");
-      document.getElementById("stageClock").textContent = `${m}:${s}`;
-    }
-
-    function stepTick() {
-      if (state.paused) return;
-      if (state.remaining === 4) beep3();
-      if (state.remaining <= 1) {
-        state.idx += 1;
-        const next = state.queue[state.idx];
-        if (!next) { stopTimer(); return; }
-        state.remaining = next.sec;
-        speakCue(next.cue);
-        updateStage();
-        return;
+      if (bIdx < ses.blocks.length - 1 && blockBreak > 0) {
+        nextSteps.push({ type:"gear", label:gearHint, cue:"смена", sec:blockBreak });
       }
-      state.remaining -= 1;
-      updateStage();
-    }
-
-    function startTimer() {
-      state.queue = buildQueue();
-      state.idx = 0;
-      state.remaining = state.queue[0]?.sec || 45;
-      state.running = true;
-      state.paused = false;
-      document.getElementById("stage").classList.remove("hidden");
-      speakCue("работаем");
-      updateStage();
-      clearInterval(state.timerId);
-      state.timerId = setInterval(stepTick, 1000);
-    }
-
-    function stopTimer() {
-      clearInterval(state.timerId);
-      state.running = false;
-      state.paused = false;
-      document.getElementById("stage").classList.add("hidden");
-    }
-
-    document.getElementById("regenBtn").addEventListener("click", generatePlan);
-    document.getElementById("variantsCountSelect").addEventListener("change", generatePlan);
-    document.getElementById("toggleAdaptBtn").addEventListener("click", (e) => {
-      state.showAdapt = !state.showAdapt;
-      e.target.textContent = `Адаптации: ${state.showAdapt ? "ВКЛ" : "ВЫКЛ"}`;
-      renderPlan();
     });
-    document.getElementById("blockBreakInput").addEventListener("change", renderPlan);
-    document.getElementById("startTimerBtn").addEventListener("click", startTimer);
-    document.getElementById("pauseBtn").addEventListener("click", (e) => {
-      state.paused = !state.paused;
-      e.target.textContent = state.paused ? "Продолжить" : "Пауза";
-      if (state.paused) speakCue("пауза");
-    });
-    document.getElementById("skipBtn").addEventListener("click", () => {
-      state.remaining = 1;
-      stepTick();
-    });
-    document.getElementById("exitStageBtn").addEventListener("click", stopTimer);
+  }
+  if (cool > 0) nextSteps.push({ type:"cool", label:"Заминка", cue:"пауза", sec:cool });
 
-    generatePlan();
-  </script>
+  steps = nextSteps;
+  curIdx = 0;
+  left = steps[0] ? steps[0].sec : 0;
+  renderStepsList();
+  renderClock();
+}
+function renderStepsList() {
+  const box = document.getElementById("stepList");
+  const total = steps.reduce((a, b) => a + b.sec, 0);
+  box.innerHTML = `<div class="small" style="margin-bottom:8px;">Шагов: ${steps.length} • Длительность: ${fmt(total)}</div>` +
+    steps.map((s, i) => `
+      <div class="item ${i === curIdx ? "active" : ""}">
+        <div><b>${i+1}. ${s.label}</b> <span class="small">(${s.cue})</span></div>
+        <span class="pill">${fmt(s.sec)}</span>
+      </div>
+    `).join("");
+}
+function renderLivePlan() {
+  const ses = sessions[0];
+  const box = document.getElementById("livePlanOut");
+  if (!ses) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="card"><b>${ses.title}</b>` + ses.blocks.map(b => `
+    <div class="block-box" style="margin-top:8px;">
+      <div class="block-title">Блок ${b.num} × ${b.rounds}</div>
+      ${b.items.map(it => `<div class="small">• ${it.shortName}${showAdapt && it.adapt ? ` — ${it.adapt}` : ""}</div>`).join("")}
+    </div>
+  `).join("") + `</div>`;
+}
+function renderClock() {
+  const cur = steps[curIdx] || { type:"work", label:"Готово", cue:"работаем", sec:0 };
+  const nxt = steps[curIdx + 1];
+  const total = steps.reduce((a, b) => a + b.sec, 0);
+  const rem = left + steps.slice(curIdx + 1).reduce((a, b) => a + b.sec, 0);
+  const pct = cur.sec ? Math.max(0, Math.min(100, ((cur.sec - left) / cur.sec) * 100)) : 0;
+
+  const cls = cur.type === "rest" ? "rest" : cur.type === "gear" ? "gear" : "";
+  const liveCard = document.getElementById("liveCard");
+  liveCard.className = `card live-card ${cls}`;
+  document.getElementById("phasePill").textContent = `${cur.cue.toUpperCase()} • ШАГ ${curIdx+1}/${steps.length || 1}`;
+  document.getElementById("clockMeta").textContent = `Итого ${fmt(total)} • Осталось ${fmt(rem)}`;
+  document.getElementById("liveClock").textContent = fmt(left);
+  document.getElementById("liveTitle").textContent = cur.label;
+  document.getElementById("liveNext").textContent = nxt ? `Далее: ${nxt.label}` : "Финал тренировки";
+  document.getElementById("liveBar").style.width = `${pct}%`;
+
+  const fs = document.getElementById("fsOverlay");
+  fs.className = `fs-overlay ${cls} ${fs.classList.contains("open") ? "open" : ""}`;
+  document.getElementById("fsMeta").textContent = `ШАГ ${curIdx+1}/${steps.length || 1}`;
+  document.getElementById("fsClock").textContent = fmt(left);
+  document.getElementById("fsStage").textContent = cur.cue.toUpperCase();
+  document.getElementById("fsTitle").textContent = cur.label;
+  document.getElementById("fsNext").textContent = nxt ? `Далее: ${nxt.label}` : "Финал";
+  document.getElementById("fsBar").style.width = `${pct}%`;
+  const btnLabel = running ? "Пауза" : "Старт";
+  document.getElementById("runBtn").textContent = btnLabel;
+  document.getElementById("fsRunBtn").textContent = btnLabel;
+}
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+}
+function beepShort(freq = 880) {
+  if (!document.getElementById("soundOn").checked) return;
+  try {
+    ensureAudio();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.frequency.value = freq;
+    g.gain.value = 0.08;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + 0.14);
+  } catch {}
+}
+function beep3() {
+  [0, 0.22, 0.44].forEach(d => setTimeout(() => beepShort(960), d * 1000));
+}
+function speak(text) {
+  if (!document.getElementById("voiceOn").checked || !("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ru-RU";
+    const sel = document.getElementById("voiceSelect").value;
+    const v = window.speechSynthesis.getVoices().find(x => x.name === sel);
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  } catch {}
+}
+async function requestWake() {
+  try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch {}
+}
+function toggleRun() {
+  if (running) {
+    running = false;
+    clearInterval(tickId);
+    stopBeat();
+    speak("пауза");
+    renderClock();
+    return;
+  }
+  if (!steps.length) rebuildTiming();
+  running = true;
+  requestWake();
+  speak(steps[curIdx]?.cue || "работаем");
+  applyMusicMode();
+  tickId = setInterval(() => {
+    if (!running) return;
+    if (left === 4) beep3();
+    if (left <= 1) {
+      if (curIdx < steps.length - 1) {
+        curIdx += 1;
+        left = steps[curIdx].sec;
+        beepShort(1040);
+        speak(steps[curIdx].cue);
+        renderStepsList();
+      } else {
+        running = false;
+        clearInterval(tickId);
+        stopBeat();
+        left = 0;
+      }
+    } else {
+      left -= 1;
+    }
+    renderClock();
+  }, 1000);
+  renderClock();
+}
+function shiftSec(d) { left = Math.max(0, left + d); renderClock(); }
+function prevStep() { if (curIdx > 0) { curIdx -= 1; left = steps[curIdx].sec; renderStepsList(); renderClock(); } }
+function nextStep() { if (curIdx < steps.length - 1) { curIdx += 1; left = steps[curIdx].sec; renderStepsList(); renderClock(); } }
+function resetRun() { running = false; clearInterval(tickId); stopBeat(); curIdx = 0; left = steps[0]?.sec || 0; renderStepsList(); renderClock(); }
+function openFullscreen() { document.getElementById("fsOverlay").classList.add("open"); renderClock(); }
+function closeFullscreen() { document.getElementById("fsOverlay").classList.remove("open"); }
+function openTelegram() {
+  const url = document.getElementById("tgLink").value.trim() || "https://t.me/";
+  window.open(url, "_blank", "noopener");
+}
+function copyTelegram() {
+  const lines = sessions.flatMap(s => [s.title, ...s.blocks.flatMap(b => [`Блок ${b.num} × ${b.rounds}:`, ...b.items.map(i => `- ${i.shortName}`) ])]);
+  navigator.clipboard?.writeText(lines.join("\n"));
+  document.getElementById("buildStatus").textContent = "Скопировано для Telegram.";
+}
+function copyMarkdown() {
+  const lines = sessions.flatMap(s => [`## ${s.title}`, ...s.blocks.flatMap(b => [`### Блок ${b.num} × ${b.rounds}`, ...b.items.map(i => `1. ${i.shortName}`) ])]);
+  navigator.clipboard?.writeText(lines.join("\n"));
+  document.getElementById("buildStatus").textContent = "Скопировано в Markdown.";
+}
+function copyShareLink() {
+  const url = document.getElementById("tgLink").value.trim() || location.href;
+  navigator.clipboard?.writeText(url);
+  document.getElementById("buildStatus").textContent = "Ссылка скопирована.";
+}
+function stopBeat() { clearInterval(beatId); beatId = null; }
+function updateBpm() { if (document.getElementById("musicMode").value === "beat" && running) applyMusicMode(); }
+function loadAudioFiles(e) {
+  uploadedTracks = [...e.target.files];
+  const sel = document.getElementById("trackSelect");
+  sel.innerHTML = uploadedTracks.map((f, i) => `<option value="${i}">${f.name}</option>`).join("");
+  applyMusicMode();
+}
+function applyMusicMode() {
+  const mode = document.getElementById("musicMode").value;
+  document.getElementById("fileRow").style.display = mode === "track" ? "flex" : "none";
+  stopBeat();
+  const player = document.getElementById("player");
+  if (mode === "beat" && running) {
+    const bpm = Number(document.getElementById("bpmSelect").value || 128);
+    beatId = setInterval(() => beepShort(220), (60 / bpm) * 1000);
+  } else if (mode === "track" && uploadedTracks.length) {
+    const idx = Number(document.getElementById("trackSelect").value || 0);
+    player.src = URL.createObjectURL(uploadedTracks[idx]);
+    if (running) player.play().catch(() => {});
+  } else {
+    player.pause();
+  }
+}
+function saveTemplate() {
+  const name = document.getElementById("tplName").value.trim() || `Шаблон ${customTpls.length + 1}`;
+  customTpls.push({ name, cfg: {
+    t1: tBlock1.value, n1: nBlock1.value, r1: rBlock1.value,
+    t2: tBlock2.value, n2: nBlock2.value, r2: rBlock2.value,
+    t3: tBlock3.value, n3: nBlock3.value, r3: rBlock3.value
+  }});
+  try { localStorage.setItem(TPL_KEY, JSON.stringify(customTpls)); } catch {}
+  renderTemplates();
+}
+function applyTemplate(i) {
+  const c = customTpls[i]?.cfg;
+  if (!c) return;
+  tBlock1.value = c.t1; nBlock1.value = c.n1; rBlock1.value = c.r1;
+  tBlock2.value = c.t2; nBlock2.value = c.n2; rBlock2.value = c.r2;
+  tBlock3.value = c.t3; nBlock3.value = c.n3; rBlock3.value = c.r3;
+  buildPlan();
+}
+function renderTemplates() {
+  const box = document.getElementById("tplList");
+  box.innerHTML = customTpls.map((t, i) => `
+    <span class="tpl-chip">${t.name} <button type="button" onclick="applyTemplate(${i})">▶</button></span>
+  `).join("") || `<span class="small">Пока нет сохранённых шаблонов.</span>`;
+}
+function initVoices() {
+  if (!("speechSynthesis" in window)) return;
+  const fill = () => {
+    const ru = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().includes("ru"));
+    const list = ru.length ? ru : window.speechSynthesis.getVoices();
+    document.getElementById("voiceSelect").innerHTML = list.map(v => `<option value="${v.name}">${v.name}</option>`).join("");
+  };
+  fill();
+  window.speechSynthesis.onvoiceschanged = fill;
+}
+
+(function init() {
+  try {
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme) {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      document.getElementById("themeBtn").textContent = savedTheme === "dark" ? "☀️" : "🌙";
+    }
+  } catch {}
+  initVoices();
+  renderTemplates();
+  buildPlan();
+})();
+</script>
 </body>
 </html>
