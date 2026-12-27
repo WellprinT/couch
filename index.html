@@ -67,8 +67,6 @@
     .live-card.gear { border-color: var(--gear); }
     .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--sun-soft); color: var(--sun); }
     .clock { font-size: 56px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.05; margin: 10px 0 8px; }
-    .cue-stage { transition: opacity .26s ease, transform .26s ease; opacity: 1; transform: translateY(0); }
-    .cue-stage.is-switching { opacity: 0; transform: translateY(6px); }
     .ex-now { font-size: 22px; font-weight: 800; margin: 0 0 4px; }
     .ex-next { font-size: 13.5px; color: var(--muted); }
     .bar { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 14px 0; }
@@ -132,7 +130,7 @@
       <div class="sun-badge">SF</div>
       <div>
         <h1>SUN FIT COACH</h1>
-        <div class="sub" id="summaryLine">v16 • связки 1–12 + 3 новых • низ→верх</div>
+        <div class="sub" id="summaryLine">v16 • полная база • низ→верх / фазы</div>
       </div>
     </div>
     <div class="row" style="gap:6px;">
@@ -183,7 +181,7 @@
           </label>
           <label class="fld">Упражнений
             <select id="nBlock1" onchange="buildPlan()">
-              <option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option>
+              <option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option>
             </select>
           </label>
           <label class="fld">Кругов
@@ -207,7 +205,7 @@
           </label>
           <label class="fld">Упражнений
             <select id="nBlock2" onchange="buildPlan()">
-              <option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option>
+              <option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option>
             </select>
           </label>
           <label class="fld">Кругов
@@ -330,10 +328,8 @@
         <span class="small" id="clockMeta">Итого 00:00 • Осталось 00:00</span>
       </div>
       <div class="clock" id="liveClock">05:00</div>
-      <div class="cue-stage" id="cueStage">
-        <div class="ex-now" id="liveTitle">Разминка</div>
-        <div class="ex-next" id="liveNext">Далее: подготовка</div>
-      </div>
+      <div class="ex-now" id="liveTitle">Разминка</div>
+      <div class="ex-next" id="liveNext">Далее: подготовка</div>
       <div class="bar"><div id="liveBar"></div></div>
       <div class="row" style="margin-bottom:8px;">
         <button id="runBtn" type="button" onclick="toggleRun()">Старт</button>
@@ -420,190 +416,220 @@ const BLOCK_LABELS = {
 };
 
 const LOWER_ZONES = new Set(["lower", "glutes", "hamstrings", "legs"]);
+const PHASE_RANK = { compound: 1, hinge: 2, iso: 3, combo: 1, flow: 2 };
 
-// Базовый каталог (ягодицы, ЗПБ и ноги объединены в единый низ)
-const SEEDS = [
-  { zone:"lower", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Ягодичный мост с гантелью" },
-  { zone:"lower", eq:"bodybar", k:1, b:1, w:1, li:1, st:1, base:"Мост с бодибаром" },
-  { zone:"lower", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Мост с разведением резинки" },
-  { zone:"lower", eq:"none", k:1, b:1, w:1, li:1, st:0, base:"Одноногий ягодичный мост" },
-  { zone:"lower", eq:"kettlebell", k:1, b:1, w:1, li:1, st:0, base:"Хип-траст с гирей" },
-  { zone:"lower", eq:"medball", k:1, b:1, w:1, li:1, st:1, base:"Мост со сжатием медбола" },
-  { zone:"lower", eq:"step", k:1, b:1, w:1, li:1, st:0, base:"Мост со стопами на степе" },
-  { zone:"lower", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Ракушка с резинкой" },
-  { zone:"lower", eq:"band", k:0, b:1, w:1, li:1, st:0, base:"Приставные шаги с резинкой" },
-  { zone:"lower", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Отведение бедра в упоре с резинкой" },
-  { zone:"lower", eq:"mat", k:1, b:1, w:0, li:1, st:0, base:"Пожарный гидрант на коврике" },
-  { zone:"lower", eq:"none", k:1, b:1, w:1, li:1, st:1, base:"Удержание моста на одной ноге" },
-  { zone:"lower", eq:"bodybar", k:0, b:1, w:1, li:1, st:0, base:"Румынская тяга с бодибаром" },
-  { zone:"lower", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Румынская тяга" },
-  { zone:"lower", eq:"kettlebell", k:0, b:1, w:1, li:1, st:0, base:"Тяга гири на прямых ногах" },
-  { zone:"lower", eq:"mat", k:1, b:1, w:0, li:1, st:0, base:"Сгибание голени на коврике" },
-  { zone:"lower", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Наклон корпуса с резинкой" },
-  { zone:"lower", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Мёртвая тяга в полуприседе" },
-  { zone:"lower", eq:"dumbbells", k:0, b:1, w:1, li:1, st:0, base:"Гоблет-присед с гантелью" },
-  { zone:"lower", eq:"none", k:0, b:1, w:1, li:1, st:1, base:"Стульчик у стены" },
-  { zone:"lower", eq:"dumbbells", k:0, b:1, w:1, li:1, st:0, base:"Обратные выпады с гантелями" },
-  { zone:"lower", eq:"step", k:0, b:1, w:1, li:1, st:0, base:"Зашагивание на степ" },
-  { zone:"lower", eq:"bodybar", k:0, b:1, w:1, li:1, st:0, base:"Присед с бодибаром на плечах" },
-  { zone:"lower", eq:"kettlebell", k:0, b:1, w:1, li:1, st:0, base:"Сумо-присед с гирей" },
-  { zone:"lower", eq:"band", k:0, b:1, w:1, li:1, st:0, base:"Присед с резинкой над коленями" },
-  { zone:"lower", eq:"none", k:0, b:1, w:1, li:1, st:0, base:"Болгарский сплит-присед с опорой" },
-  { zone:"lower", eq:"dumbbells", k:0, b:1, w:1, li:1, st:0, base:"Боковые выпады с гантелями" },
-  { zone:"lower", eq:"medball", k:0, b:1, w:1, li:1, st:0, base:"Присед с выносом медбола" },
-  { zone:"lower", eq:"step", k:0, b:1, w:1, li:1, st:0, base:"Подъём на носки на степе" },
-  { zone:"lower", eq:"none", k:0, b:1, w:1, li:1, st:1, base:"Полуприсед с фиксацией" },
-  // Верх
-  { zone:"back", eq:"dumbbells", k:1, b:0, w:1, li:1, st:0, base:"Тяга гантелей в наклоне" },
-  { zone:"back", eq:"band", k:1, b:1, w:1, li:1, st:1, base:"Разведение резинки на груди" },
-  { zone:"back", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Супермен" },
-  { zone:"back", eq:"kettlebell", k:1, b:0, w:1, li:1, st:0, base:"Тяга гири одной рукой" },
-  { zone:"back", eq:"bodybar", k:1, b:0, w:1, li:1, st:0, base:"Тяга бодибара в наклоне" },
-  { zone:"back", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Тяга резинки к поясу" },
-  { zone:"back", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Крылья ангела лёжа" },
-  { zone:"back", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Шраги с гантелями" },
-  { zone:"chest", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Жим гантелей лёжа" },
-  { zone:"chest", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Жим резинки от груди" },
-  { zone:"chest", eq:"none", k:1, b:1, w:0, li:1, st:0, base:"Отжимания с колен" },
-  { zone:"chest", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Разводка гантелей лёжа" },
-  { zone:"chest", eq:"step", k:1, b:1, w:0, li:1, st:0, base:"Отжимания от степа" },
-  { zone:"chest", eq:"medball", k:1, b:1, w:0, li:1, st:0, base:"Сжатие медбола у груди" },
-  { zone:"shoulders", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Жим гантелей" },
-  { zone:"shoulders", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Махи гантелями в стороны" },
-  { zone:"shoulders", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Жим резинки вверх" },
-  { zone:"shoulders", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Махи гантелями вперёд" },
-  { zone:"shoulders", eq:"kettlebell", k:1, b:1, w:1, li:1, st:0, base:"Жим гири одной рукой" },
-  { zone:"shoulders", eq:"bodybar", k:1, b:1, w:1, li:1, st:0, base:"Армейский жим с бодибаром" },
-  { zone:"arms", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Сгибания на бицепс" },
-  { zone:"arms", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Французский жим" },
-  { zone:"arms", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Разгибания на трицепс" },
-  { zone:"arms", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Молотковые сгибания" },
-  { zone:"arms", eq:"step", k:1, b:1, w:0, li:1, st:0, base:"Обратные отжимания от степа" },
-  { zone:"arms", eq:"band", k:1, b:1, w:1, li:1, st:0, base:"Бицепс с резинкой" },
-  // Кор / кардио / мобильность
-  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Мёртвый жук" },
-  { zone:"core", eq:"mat", k:1, b:1, w:0, li:1, st:1, base:"Планка на предплечьях" },
-  { zone:"core", eq:"mat", k:1, b:1, w:0, li:1, st:1, base:"Боковая планка с колена" },
-  { zone:"core", eq:"medball", k:1, b:1, w:1, li:1, st:0, base:"Русский твист с медболом" },
-  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Лодочка" },
-  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:0, base:"Скручивания на коврике" },
-  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:0, base:"Велосипед лёжа" },
-  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:0, base:"Касание пяток" },
-  { zone:"core", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Сотня в пилатесе" },
-  { zone:"core", eq:"band", k:1, b:1, w:1, li:1, st:1, base:"Паллоф-пресс с резинкой" },
-  { zone:"cardio", eq:"none", k:1, b:1, w:1, li:1, st:0, base:"Конькобежец без прыжка" },
-  { zone:"cardio", eq:"none", k:1, b:1, w:1, li:0, st:0, base:"Джампинг-джек" },
-  { zone:"cardio", eq:"none", k:1, b:1, w:1, li:1, st:0, base:"Шаговый джампинг-джек" },
-  { zone:"cardio", eq:"kettlebell", k:0, b:0, w:1, li:1, st:0, base:"Мах гирей" },
-  { zone:"cardio", eq:"dumbbells", k:0, b:1, w:1, li:1, st:0, base:"Трастеры с гантелями" },
-  { zone:"cardio", eq:"none", k:0, b:0, w:0, li:0, st:0, base:"Бёрпи" },
-  { zone:"cardio", eq:"none", k:1, b:1, w:0, li:1, st:0, base:"Бёрпи шагом" },
-  { zone:"cardio", eq:"mat", k:1, b:1, w:0, li:1, st:0, base:"Скалолаз" },
-  { zone:"cardio", eq:"step", k:0, b:1, w:1, li:1, st:0, base:"Степ-тапы" },
-  { zone:"cardio", eq:"medball", k:1, b:1, w:1, li:1, st:0, base:"Слэм медбола" },
-  { zone:"cardio", eq:"none", k:1, b:1, w:1, li:1, st:0, base:"Боксерская двойка в темпе" },
-  { zone:"cardio", eq:"none", k:1, b:1, w:1, li:1, st:0, base:"Уклон и прямой удар" },
-  { zone:"cardio", eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, base:"Фермерская проходка на месте" },
-  { zone:"cardio", eq:"step", k:0, b:1, w:1, li:1, st:0, base:"Базовый шаг на степе" },
-  { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Кошка-корова" },
-  { zone:"mobility", eq:"mat", k:1, b:1, w:0, li:1, st:1, base:"Собака мордой вниз" },
-  { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Поза ребёнка" },
-  { zone:"mobility", eq:"mat", k:0, b:1, w:1, li:1, st:1, base:"Выпад с ротацией" },
-  { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Поза голубь" },
-  { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Наклон к прямой ноге" },
-  { zone:"mobility", eq:"none", k:1, b:1, w:1, li:1, st:1, base:"Круги плечами" },
-  { zone:"mobility", eq:"band", k:1, b:1, w:1, li:1, st:1, base:"Провороты с резинкой" },
-  { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Раскрытие грудного отдела лёжа" },
-  { zone:"mobility", eq:"mat", k:1, b:1, w:1, li:1, st:1, base:"Мягкая скрутка лёжа" }
+// Полная база упражнений и связок из всех обсуждений (единый низ + верх + кор + кардио + степ + мобильность)
+const FULL_BANK = [
+  // Единый низ: многосуставные и связки (compound / combo)
+  { zone:"lower", phase:"compound", pairId:null, blockHint:1, eq:["dumbbells","none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Приседания + выпад вперёд", adapt:"Чередуем ноги, без веса" },
+  { zone:"lower", phase:"compound", pairId:"lunge_place", blockHint:1, eq:["none"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Выпады на месте (20с правая)", adapt:"Уменьшить амплитуду" },
+  { zone:"lower", phase:"compound", pairId:"lunge_place", blockHint:1, eq:["none"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Выпады на месте (20с левая)", adapt:"Уменьшить амплитуду" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Приседания и жим", adapt:"Убрать жим" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["none","dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Присед и мах ногой", adapt:"Низкий мах" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["band","none"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Присед, шаг вправо/влево", adapt:"Узкий шаг" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["bodybar"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Сумо-присед и протяжка бара", adapt:"Без протяжки" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["kettlebell","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Сумо-присед, пульс и носки", adapt:"Без подъёма на носки" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["medball"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Присед с медболом и жим", adapt:"Лёгкий медбол" },
+  { zone:"lower", phase:"compound", pairId:null, blockHint:1, eq:["none","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Выпады вперёд в шаге", adapt:"Без веса" },
+  { zone:"lower", phase:"combo", pairId:"rev_lunge", blockHint:1, eq:["none"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Выпады назад + колено правая", adapt:"Без подъёма колена" },
+  { zone:"lower", phase:"combo", pairId:"rev_lunge", blockHint:1, eq:["none"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Выпады назад + колено левая", adapt:"Без подъёма колена" },
+  { zone:"lower", phase:"compound", pairId:"split_step", blockHint:1, eq:["step","dumbbells"], k:0, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Сплит-присед на степе правая", adapt:"С пола без степа" },
+  { zone:"lower", phase:"compound", pairId:"split_step", blockHint:1, eq:["step","dumbbells"], k:0, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Сплит-присед на степе левая", adapt:"С пола без степа" },
+  { zone:"lower", phase:"compound", pairId:"curtsy", blockHint:1, eq:["none","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Реверанс-выпад правая", adapt:"Узкий шаг" },
+  { zone:"lower", phase:"compound", pairId:"curtsy", blockHint:1, eq:["none","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Реверанс-выпад левая", adapt:"Узкий шаг" },
+  { zone:"lower", phase:"compound", pairId:"bulgarian", blockHint:1, eq:["step","bodybar"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Болгарский выпад правая", adapt:"Выпад назад с пола" },
+  { zone:"lower", phase:"compound", pairId:"bulgarian", blockHint:1, eq:["step","bodybar"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Болгарский выпад левая", adapt:"Выпад назад с пола" },
+  { zone:"lower", phase:"compound", pairId:"side_lunge", blockHint:1, eq:["dumbbells","none"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Боковой выпад правая", adapt:"Узкий шаг" },
+  { zone:"lower", phase:"compound", pairId:"side_lunge", blockHint:1, eq:["dumbbells","none"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Боковой выпад левая", adapt:"Узкий шаг" },
+  { zone:"lower", phase:"combo", pairId:"step_kick", blockHint:1, eq:["step"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Зашагивание + мах правая", adapt:"Низкий степ" },
+  { zone:"lower", phase:"combo", pairId:"step_kick", blockHint:1, eq:["step"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Зашагивание + мах левая", adapt:"Низкий степ" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["step","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Зашагивание и жим", adapt:"Без гантелей" },
+  { zone:"lower", phase:"compound", pairId:null, blockHint:1, eq:["bodybar","none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Приседания сумо широко", adapt:"Без веса" },
+  { zone:"lower", phase:"compound", pairId:null, blockHint:1, eq:["none","dumbbells"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Присед с узкой постановкой", adapt:"Без пульса" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["kettlebell","dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Присед плие и носки", adapt:"Без подъёма" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["band"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Присед с резинкой и шаги", adapt:"Без шагов" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:2, eq:["band"], k:0, b:1, w:1, li:0, st:0, isCombo:true, splitTiming:false, base:"Присед с прыжком с резинкой", adapt:"Без прыжка" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Присед с броском гантели", adapt:"Без броска" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Боковые выпады с перекидыванием", adapt:"Без переброса" },
+  { zone:"lower", phase:"combo", pairId:"v_step", blockHint:2, eq:["step","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Ви-степ с резинкой правая", adapt:"Без резинки" },
+  { zone:"lower", phase:"combo", pairId:"v_step", blockHint:2, eq:["step","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Ви-степ с резинкой левая", adapt:"Без резинки" },
+  { zone:"lower", phase:"compound", pairId:null, blockHint:2, eq:["none"], k:0, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Стульчик у стены + пятки", adapt:"Статика" },
+  { zone:"lower", phase:"compound", pairId:null, blockHint:2, eq:["step"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Лесенка на степе", adapt:"Медленный темп" },
+
+  // Анти-повторные пары «верх + низ» (учитываются как низ при чередовании)
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Гоблет-присед и жим груди", adapt:"Лёгкий вес" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells","bodybar"], k:1, b:1, w:1, li:1, st:1, isCombo:true, splitTiming:false, base:"Румынская и тяга с паузой", adapt:"Меньший вес" },
+  { zone:"lower", phase:"combo", pairId:"lunge_press", blockHint:1, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Выпад назад и жим правая", adapt:"Без веса" },
+  { zone:"lower", phase:"combo", pairId:"lunge_press", blockHint:1, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Выпад назад и жим левая", adapt:"Без веса" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["band","kettlebell"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Сумо и разведение резинки", adapt:"Без резинки" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["step","band"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Зашагивание и тяга резинки", adapt:"Без тяги" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Мост и жим лёжа", adapt:"Меньший вес" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Присед и молотки", adapt:"Без веса" },
+  { zone:"lower", phase:"combo", pairId:"side_row", blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Боковой выпад и тяга правая", adapt:"Узкий шаг" },
+  { zone:"lower", phase:"combo", pairId:"side_row", blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Боковой выпад и тяга левая", adapt:"Узкий шаг" },
+
+  // Единый низ: тяги и шарниры (hinge)
+  { zone:"lower", phase:"hinge", pairId:"rdl_rot", blockHint:1, eq:["dumbbells","none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Румынская правая + ротация", adapt:"С гантелью или без" },
+  { zone:"lower", phase:"hinge", pairId:"rdl_rot", blockHint:1, eq:["dumbbells","none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Румынская левая + ротация", adapt:"С гантелью или без" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells","bodybar"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Румынская и тяга к поясу", adapt:"Меньший вес" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Румынская и разведение рук", adapt:"Без веса" },
+  { zone:"lower", phase:"hinge", pairId:"b_stance", blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Румынская B-stance правая", adapt:"Две стопы" },
+  { zone:"lower", phase:"hinge", pairId:"b_stance", blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Румынская B-stance левая", adapt:"Две стопы" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["bodybar"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Гуд монинг + пауза 2с", adapt:"Меньшая амплитуда" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Гуд монинг с резинкой", adapt:"Без резинки" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Гуд монинг с гантелью", adapt:"Без веса" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["band","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Гуд монинг на коленях", adapt:"Без резинки" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["kettlebell","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Становая тяга с пола", adapt:"От степа" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["bodybar"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Мёртвая тяга с бодибаром", adapt:"Меньший вес" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["kettlebell"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Тяга сумо с гирей", adapt:"Узкий хват" },
+  { zone:"lower", phase:"hinge", pairId:"sl_hinge", blockHint:1, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Наклон на 1 ноге правая", adapt:"Опора носком" },
+  { zone:"lower", phase:"hinge", pairId:"sl_hinge", blockHint:1, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Наклон на 1 ноге левая", adapt:"Опора носком" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:false, base:"Сгибание голени лёжа", adapt:"Без резинки" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:3, eq:["mat"], k:1, b:1, w:0, li:1, st:0, isCombo:false, splitTiming:false, base:"Сгибание голени с фитболом", adapt:"Меньше повторов" },
+
+  // Единый низ: изоляция, мосты и добивка (iso / combo)
+  { zone:"lower", phase:"iso", pairId:null, blockHint:1, eq:["mat","dumbbells"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Ягодичный мост + пауза 3с", adapt:"Без веса" },
+  { zone:"lower", phase:"iso", pairId:"bridge_1", blockHint:1, eq:["mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Мост на 1 ноге правая 20с", adapt:"Две стопы" },
+  { zone:"lower", phase:"iso", pairId:"bridge_1", blockHint:1, eq:["mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Мост на 1 ноге левая 20с", adapt:"Две стопы" },
+  { zone:"lower", phase:"iso", pairId:"ht_1", blockHint:1, eq:["step","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Хип-траст 1 нога правая", adapt:"Две стопы" },
+  { zone:"lower", phase:"iso", pairId:"ht_1", blockHint:1, eq:["step","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Хип-траст 1 нога левая", adapt:"Две стопы" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:1, eq:["step","band"], k:1, b:1, w:1, li:1, st:1, isCombo:true, splitTiming:false, base:"Хип-траст + изометрия резинки", adapt:"Без резинки" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Мост + 3 разведения", adapt:"Снять резинку" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Мост + изометрия 25с", adapt:"Меньше время" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Пульс в верхних 20% моста", adapt:"Классический мост" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Лягушка (frog pump) пульс", adapt:"Без резинки" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:3, eq:["step","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Мост на степе + шаги", adapt:"Без шагов" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Подъём таза с резиной", adapt:"Снять резинку" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["step","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Обратная гиперэкстензия", adapt:"Уменьшить амплитуду" },
+  { zone:"lower", phase:"combo", pairId:"abd_back_side", blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Отведение назад/вбок правая", adapt:"Снять резинку" },
+  { zone:"lower", phase:"combo", pairId:"abd_back_side", blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Отведение назад/вбок левая", adapt:"Снять резинку" },
+  { zone:"lower", phase:"combo", pairId:"quad_pulse", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, base:"Отведение + 2 пружины правая", adapt:"Без пружин" },
+  { zone:"lower", phase:"combo", pairId:"quad_pulse", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, base:"Отведение + 2 пружины левая", adapt:"Без пружин" },
+  { zone:"lower", phase:"combo", pairId:"fire_ext", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, base:"Гидрант + выпрямление правая", adapt:"Только гидрант" },
+  { zone:"lower", phase:"combo", pairId:"fire_ext", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, base:"Гидрант + выпрямление левая", adapt:"Только гидрант" },
+  { zone:"lower", phase:"iso", pairId:"clam_side", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:true, base:"Ракушка в боковой планке прав", adapt:"С колена" },
+  { zone:"lower", phase:"iso", pairId:"clam_side", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:true, base:"Ракушка в боковой планке лев", adapt:"С колена" },
+  { zone:"lower", phase:"iso", pairId:"prone_ext", blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Разгибание бедра лёжа правая", adapt:"Без резинки" },
+  { zone:"lower", phase:"iso", pairId:"prone_ext", blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Разгибание бедра лёжа левая", adapt:"Без резинки" },
+  { zone:"lower", phase:"iso", pairId:"stand_back", blockHint:3, eq:["none","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Махи назад стоя правая", adapt:"Без резинки" },
+  { zone:"lower", phase:"iso", pairId:"stand_back", blockHint:3, eq:["none","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Махи назад стоя левая", adapt:"Без резинки" },
+  { zone:"lower", phase:"iso", pairId:"stand_side", blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Отведение вбок стоя правая", adapt:"Без резинки" },
+  { zone:"lower", phase:"iso", pairId:"stand_side", blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Отведение вбок стоя левая", adapt:"Без резинки" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Крабик 2 вправо / 2 влево", adapt:"Без резинки" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Монстр-вок с резинкой", adapt:"Узкий шаг" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Боковые шаги в полуприседе", adapt:"Без резинки" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:3, eq:["band"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"3 пульса и 3 разведения", adapt:"Без пульса" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Шаги сидя с резинкой 8/8", adapt:"Снять резинку" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["step"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Подъём на носки на степе", adapt:"С пола" },
+
+  // Верх тела
+  { zone:"upper", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:0, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Тяга и разгибание трицепса", adapt:"Меньший вес" },
+  { zone:"upper", phase:"combo", pairId:"row_rot", blockHint:1, eq:["dumbbells","kettlebell"], k:1, b:0, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Тяга и поворот правая", adapt:"Без поворота" },
+  { zone:"upper", phase:"combo", pairId:"row_rot", blockHint:1, eq:["dumbbells","kettlebell"], k:1, b:0, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Тяга и поворот левая", adapt:"Без поворота" },
+  { zone:"upper", phase:"compound", pairId:null, blockHint:1, eq:["bodybar"], k:1, b:0, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Тяга бодибара обратным хватом", adapt:"Меньший вес" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Тяга резинки и лопатки 2с", adapt:"Лёгкая резинка" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Фейс-пулл с резинкой", adapt:"Без паузы" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Разведение груди и Y вверх", adapt:"Без подъёма" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:1, eq:["mat","none"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Y-T-W разведения лёжа", adapt:"Меньше повторов" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:1, eq:["bodybar","dumbbells"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Шраги + пауза 2с", adapt:"Без паузы" },
+  { zone:"upper", phase:"compound", pairId:null, blockHint:1, eq:["dumbbells","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Жим лёжа и сведение", adapt:"Меньший вес" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells","medball","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Пулловер и жим груди", adapt:"Лёгкий вес" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:1, eq:["dumbbells","mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Разводка лёжа с паузой", adapt:"Меньшая амплитуда" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Сведение резинки и пульс", adapt:"Без пульса" },
+  { zone:"upper", phase:"compound", pairId:null, blockHint:1, eq:["mat","none"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:false, base:"Отжимания с колен негатив 3с", adapt:"От стены/степа" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:3, eq:["mat","none"], k:1, b:1, w:0, li:1, st:0, isCombo:false, splitTiming:false, base:"Пол-отжимания пульс", adapt:"С колен" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Отжимания от степа и планка", adapt:"С колен" },
+  { zone:"upper", phase:"compound", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Жим Арнольда с паузой", adapt:"Лёгкий вес" },
+  { zone:"upper", phase:"compound", pairId:"kb_press", blockHint:1, eq:["kettlebell"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Жим гири 1 рукой правая", adapt:"Меньший вес" },
+  { zone:"upper", phase:"compound", pairId:"kb_press", blockHint:1, eq:["kettlebell"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Жим гири 1 рукой левая", adapt:"Меньший вес" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:1, eq:["bodybar"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Протяжка бара и жим", adapt:"Лёгкий бар" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Махи в стороны и вперёд", adapt:"Меньший вес" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:3, eq:["dumbbells","band"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Задняя дельта + статика", adapt:"Без резинки" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:3, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Удержание гантелей в стороны", adapt:"Меньше время" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["dumbbells","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Бицепс и молотки", adapt:"Лёгкий вес" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:1, isCombo:true, splitTiming:false, base:"Бицепс с резинкой 90°", adapt:"Без паузы" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Французский жим двумя руками", adapt:"Лёгкий вес" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["dumbbells","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Французский и разгибание", adapt:"Без резинки" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["step"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Обратные отжимания и таз", adapt:"Колени согнуты" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["dumbbells","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Пампинг рук суперсет", adapt:"Лёгкий вес" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"3 волны махов плеч", adapt:"Без наклона" },
+
+  // Кор и антиротация
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Планка, плечи и джек", adapt:"Без прыжка" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["mat","band"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Медведь и разведение ног", adapt:"Без резинки" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Медвежья походка", adapt:"Короткий шаг" },
+  { zone:"core", phase:"iso", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:false, base:"Планка и перенос веса", adapt:"Статика" },
+  { zone:"core", phase:"iso", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:true, base:"Планка и отрыв стоп", adapt:"Статика" },
+  { zone:"core", phase:"combo", pairId:"side_plank", blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:true, splitTiming:true, base:"Боковая планка и скрутка прав", adapt:"С колена" },
+  { zone:"core", phase:"combo", pairId:"side_plank", blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:true, splitTiming:true, base:"Боковая планка и скрутка лев", adapt:"С колена" },
+  { zone:"core", phase:"iso", pairId:"side_knee", blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:true, base:"Боковая планка с колена прав", adapt:"Меньше время" },
+  { zone:"core", phase:"iso", pairId:"side_knee", blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:true, base:"Боковая планка с колена лев", adapt:"Меньше время" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Подъём корпуса и скрутки", adapt:"Без гантели" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Гантель вверх и опускание ног", adapt:"Колени согнуты" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["bodybar","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Скрутка с баром и ноги", adapt:"Без бара" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["bodybar","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Диагонали с бодибаром", adapt:"Без бара" },
+  { zone:"core", phase:"iso", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Мёртвый жук с паузой", adapt:"Меньше амплитуда" },
+  { zone:"core", phase:"iso", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Лодочка и покачивания", adapt:"Статика" },
+  { zone:"core", phase:"iso", pairId:null, blockHint:3, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Скручивания с паузой", adapt:"Без паузы" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Велосипед в контроле", adapt:"Медленнее" },
+  { zone:"core", phase:"iso", pairId:null, blockHint:3, eq:["mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Касание пяток лёжа", adapt:"Медленнее" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["medball","dumbbells","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Русский твист", adapt:"Без веса" },
+  { zone:"core", phase:"iso", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Ножницы лёжа", adapt:"Высокий угол" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Паллоф-пресс и выпад", adapt:"Без выпада" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:3, eq:["medball","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Складка с медболом", adapt:"Без медбола" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:3, eq:["mat"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Планка-медведь микро-шаги", adapt:"Статика" },
+
+  // Кардио, кроссфит, табата и степ
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["bodybar"], k:0, b:1, w:0, li:0, st:0, isCombo:true, splitTiming:false, base:"Бёрпи и прыжок через бар", adapt:"Перешагнуть" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Бёрпи шагом и отжимание", adapt:"С колен" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["kettlebell"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Махи гирей и 2 пульса", adapt:"Без пульса" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["kettlebell"], k:0, b:0, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Свинги гирей в темпе", adapt:"Меньший вес" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Трастеры с гантелями", adapt:"Без прыжка" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["medball"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Слэм медбола и шаг", adapt:"Без слэма" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Скалолаз и плечи", adapt:"Медленнее" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Конькобежец и касание", adapt:"Без наклона" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Боксерская двойка и уклон", adapt:"Средний темп" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["dumbbells","kettlebell"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Фермерская проходка", adapt:"Лёгкий вес" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Высокое поднимание колен", adapt:"Марш" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Захлёст голени", adapt:"Шаговый" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Табата: присед-пульс и джек", adapt:"Шаговый джек" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Уклон и прямой удар", adapt:"Средний темп" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:0, li:1, st:0, isCombo:false, splitTiming:true, base:"Диагональ на степе", adapt:"Без прыжка" },
+  { zone:"cardio", phase:"flow", pairId:"k3", blockHint:2, eq:["step"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Три колена на степе правая", adapt:"1 колено" },
+  { zone:"cardio", phase:"flow", pairId:"k3", blockHint:2, eq:["step"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Три колена на степе левая", adapt:"1 колено" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Ви-степ и джек", adapt:"Шаговый" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Маятник вокруг степа", adapt:"Медленнее" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Шаговый твист на степе", adapt:"Низкий пульс" },
+
+  // Мобильность и заминка
+  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Кошка-корова и волна тазом", adapt:"Мягко" },
+  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:false, base:"Собака мордой вниз", adapt:"Колени мягкие" },
+  { zone:"mobility", phase:"flow", pairId:"mob_lunge", blockHint:0, eq:["mat"], k:0, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Выпад и ротация правая", adapt:"Опора колена" },
+  { zone:"mobility", phase:"flow", pairId:"mob_lunge", blockHint:0, eq:["mat"], k:0, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Выпад и ротация левая", adapt:"Опора колена" },
+  { zone:"mobility", phase:"flow", pairId:"pigeon", blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Поза голубь правая", adapt:"На спине" },
+  { zone:"mobility", phase:"flow", pairId:"pigeon", blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Поза голубь левая", adapt:"На спине" },
+  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["band"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Провороты с резинкой", adapt:"Без резинки" },
+  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Мягкая скрутка лёжа", adapt:"Дыхание 4-4" },
+  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Раскрытие грудного лёжа", adapt:"Медленно" },
+  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Наклон к прямой ноге", adapt:"Опора рук" },
+  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["none"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Круги плечами", adapt:"Мягко" }
 ];
 
-// Связки из 12 тренировок + 3 новых тренировок на ягодицы/ЗПБ + похожие по механике вариации.
-// Сплиты сторон хранятся отдельными позициями, как в тетради.
-const NOTEBOOK_SEEDS = [
-  // Блок 1 (база/фундамент + комбо)
-  { zone:"lower", blockHint:1, eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"стоя", base:"Приседания и жим", adapt:"Убрать жим" },
-  { zone:"lower", blockHint:1, eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"наклон", base:"Румынская и тяга", adapt:"Меньший вес" },
-  { zone:"lower", blockHint:1, eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"стоя", base:"Присед и скрутка", adapt:"Без скрутки" },
-  { zone:"lower", blockHint:1, eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"стоя", base:"Присед и мах ногой", adapt:"Низкий мах" },
-  { zone:"lower", blockHint:1, eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"наклон", base:"Румынская правая с ротацией", adapt:"Опора носком" },
-  { zone:"lower", blockHint:1, eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"наклон", base:"Румынская левая с ротацией", adapt:"Опора носком" },
-  { zone:"lower", blockHint:1, eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"стоя", base:"Присед, шаг вправо/влево", adapt:"Узкий шаг" },
-  { zone:"lower", blockHint:1, eq:"bodybar", k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"степ-опора", base:"Болгарский выпад правая", adapt:"Выпад назад с пола" },
-  { zone:"lower", blockHint:1, eq:"bodybar", k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"степ-опора", base:"Болгарский выпад левая", adapt:"Выпад назад с пола" },
-  { zone:"lower", blockHint:1, eq:"bodybar", k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, route:"стоя", base:"Приседания сумо широко", adapt:"Без веса" },
-  { zone:"lower", blockHint:1, eq:"bodybar", k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, route:"наклон", base:"Гуд монинг", adapt:"Меньшая амплитуда" },
-  { zone:"lower", blockHint:1, eq:"band", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"наклон", base:"Гуд монинг с резинкой", adapt:"Без резинки" },
-  { zone:"lower", blockHint:1, eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"стоя", base:"Боковой выпад правая", adapt:"Узкий шаг" },
-  { zone:"lower", blockHint:1, eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"стоя", base:"Боковой выпад левая", adapt:"Узкий шаг" },
-  { zone:"lower", blockHint:1, eq:"none", k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, route:"коврик", base:"Мост на одной ноге 20/20", adapt:"Две стопы на полу" },
-  { zone:"lower", blockHint:1, eq:"dumbbells", k:1, b:1, w:1, li:1, st:1, isCombo:true, splitTiming:false, route:"наклон", base:"Румынская пауза 2с", adapt:"Меньший вес" },
-  { zone:"lower", blockHint:1, eq:"bodybar", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"стоя", base:"Сумо и протяжка бара", adapt:"Без протяжки" },
-  { zone:"shoulders", blockHint:1, eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, route:"стоя", base:"Жим Арнольда", adapt:"Лёгкий вес" },
-
-  // Блок 2 (кардио-низ + тонус + кор/антиротация)
-  { zone:"lower", blockHint:2, eq:"band", k:0, b:1, w:1, li:0, st:0, isCombo:true, splitTiming:false, route:"стоя", base:"Присед с прыжком с резинкой", adapt:"Без прыжка" },
-  { zone:"lower", blockHint:2, eq:"step", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"степ-окно", base:"Ви-степ с резинкой 20/20", adapt:"Без резинки" },
-  { zone:"lower", blockHint:2, eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"стоя", base:"Боковые выпады с перекидыванием", adapt:"Без переброса" },
-  { zone:"lower", blockHint:2, eq:"band", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"коврик", base:"Шаги сидя с резинкой 8/8", adapt:"Снять резинку" },
-  { zone:"cardio", blockHint:2, eq:"kettlebell", k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, route:"стоя", base:"Махи гирей", adapt:"Меньший вес" },
-  { zone:"lower", blockHint:2, eq:"dumbbells", k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"стоя", base:"Присед с броском гантели", adapt:"Без броска" },
-  { zone:"cardio", blockHint:2, eq:"bodybar", k:0, b:1, w:0, li:0, st:0, isCombo:true, splitTiming:false, route:"степ-бар", base:"Бёрпи и прыжок через бар", adapt:"Перешагнуть" },
-  { zone:"core", blockHint:2, eq:"mat", k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, route:"пол", base:"Планка, плечи и джек", adapt:"Без прыжка" },
-  { zone:"core", blockHint:2, eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"коврик", base:"Подъём корпуса с ротацией", adapt:"Без гантели" },
-  { zone:"core", blockHint:2, eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"коврик", base:"Гантель вверх и опускание ног", adapt:"Колени согнуты" },
-  { zone:"cardio", blockHint:2, eq:"step", k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, route:"степ-окно", base:"Диагональ и хлопок", adapt:"Без прыжка" },
-  { zone:"cardio", blockHint:2, eq:"step", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"степ-окно", base:"Три колена подряд", adapt:"По 1 колену" },
-  { zone:"cardio", blockHint:2, eq:"step", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"степ-кардио", base:"Ви-степ и джек", adapt:"Лёгкий джек" },
-  { zone:"cardio", blockHint:2, eq:"step", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"степ-окно", base:"Зашагивание и колено", adapt:"Без подъёма колена" },
-
-  // Блок 3 (добивка / пампинг / резина и коврик)
-  { zone:"lower", blockHint:3, eq:"band", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"стоя", base:"Крабик 2 вправо / 2 влево", adapt:"Без резинки" },
-  { zone:"lower", blockHint:3, eq:"band", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"стоя", base:"Отведение назад стоя 20/20", adapt:"Снять резинку" },
-  { zone:"lower", blockHint:3, eq:"band", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"стоя", base:"3 пульса и 3 разведения", adapt:"Без пульса" },
-  { zone:"lower", blockHint:3, eq:"band", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"коврик", base:"Разведение в мосту", adapt:"Снять резинку" },
-  { zone:"lower", blockHint:3, eq:"band", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"коврик", base:"Назад и в сторону правая", adapt:"Снять резинку" },
-  { zone:"lower", blockHint:3, eq:"band", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"коврик", base:"Назад и в сторону левая", adapt:"Снять резинку" },
-  { zone:"lower", blockHint:3, eq:"band", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"коврик", base:"Медведь и разведение / мост", adapt:"Только мост" },
-  { zone:"lower", blockHint:3, eq:"mat", k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, route:"коврик", base:"Отведение и 2 пружины правая", adapt:"Без пружин" },
-  { zone:"lower", blockHint:3, eq:"mat", k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, route:"коврик", base:"Отведение и 2 пружины левая", adapt:"Без пружин" },
-  { zone:"lower", blockHint:3, eq:"band", k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, route:"коврик", base:"Подъём таза с резиной", adapt:"Снять резинку" },
-  { zone:"lower", blockHint:3, eq:"band", k:1, b:1, w:1, li:1, st:1, isCombo:true, splitTiming:true, route:"коврик", base:"Боковая планка-ракушка 20/20", adapt:"Снять резинку" },
-  { zone:"core", blockHint:3, eq:"bodybar", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"коврик", base:"Скрутка с баром и ноги", adapt:"Колени согнуты" },
-  { zone:"core", blockHint:3, eq:"bodybar", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, route:"коврик", base:"Диагонали с баром", adapt:"Без бара" },
-  { zone:"core", blockHint:3, eq:"dumbbells", k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, route:"коврик", base:"Складка с гантелью", adapt:"Без гантели" }
-];
-
-const VARS = [
-  ["база",""], ["пауза 2с",""], ["темп 3-1-1-0",""], ["с опорой",""], ["по очереди",""],
-  ["изометрия",""], ["левая сторона",""], ["правая сторона",""], ["пульс 1.5",""],
-  ["медленно",""], ["табата-темп",""], ["анти-ротация",""], ["дыхание 4-4",""]
-];
-
-const CATALOG = [];
-SEEDS.forEach((s, idx) => {
-  VARS.forEach((v, vi) => {
-    CATALOG.push({
-      id: idx * 20 + vi + 1,
-      baseName: s.base,
-      shortName: s.base,
-      name: vi === 0 ? s.base : `${s.base} · ${v[0]}`,
-      zone: s.zone, eq: s.eq, k: !!s.k, b: !!s.b, w: !!s.w, li: !!s.li,
-      st: !!(s.st || vi === 1 || vi === 5 || vi === 9),
-      isCombo: false, splitTiming: false, blockHint: 0, route: s.eq, adapt: "Базовый темп"
-    });
-  });
-});
-NOTEBOOK_SEEDS.forEach((s, idx) => {
-  CATALOG.push({
-    id: 5000 + idx + 1,
-    baseName: s.base,
-    shortName: s.base,
-    name: s.base,
-    zone: s.zone, eq: s.eq, k: !!s.k, b: !!s.b, w: !!s.w, li: !!s.li, st: !!s.st,
-    isCombo: !!s.isCombo, splitTiming: !!s.splitTiming, blockHint: s.blockHint || 0,
-    route: s.route || s.eq, adapt: s.adapt || "Свой темп"
-  });
-});
+const CATALOG = FULL_BANK.map((s, idx) => ({
+  id: idx + 1,
+  baseName: s.base,
+  shortName: s.base,
+  zone: s.zone,
+  phase: s.phase,
+  pairId: s.pairId || null,
+  blockHint: s.blockHint || 0,
+  eqList: s.eq,
+  eq: s.eq[0] || "none",
+  k: !!s.k, b: !!s.b, w: !!s.w, li: !!s.li, st: !!s.st,
+  isCombo: !!s.isCombo,
+  splitTiming: !!s.splitTiming,
+  adapt: s.adapt || "Базовый темп"
+}));
 
 function isLowerFocus(item) {
   if (item.isCombo && item.zone === "lower") return true;
@@ -649,7 +675,7 @@ function switchTab(name) {
 function onFormatChange() {
   const f = document.getElementById("format").value;
   if (f === "lower") {
-    document.getElementById("bTitle1").textContent = "Блок 1 (силовой низ: база → шарнир → сплит → мост)";
+    document.getElementById("bTitle1").textContent = "Блок 1 (низ: многосуставные → тяги → изоляция)";
     document.getElementById("bTitle2").textContent = "Блок 2 (кардио-низ + кор/антиротация)";
     document.getElementById("bTitle3").textContent = "Блок 3 (добивка / резина • без отдыха)";
     document.getElementById("block3NoRest").checked = true;
@@ -663,10 +689,14 @@ function onFormatChange() {
 function selectedEq() {
   return [...document.querySelectorAll(".eq:checked")].map(el => el.value);
 }
+function matchesEq(item, eqs) {
+  if (!eqs.length) return true;
+  return item.eqList.some(e => eqs.includes(e));
+}
 function filterPool(zones, eqs, knees, back, wrists, lowImpact, moreStatic) {
   let pool = CATALOG.filter(item => {
     if (zones && !zones.includes(item.zone)) return false;
-    if (eqs.length && !eqs.includes(item.eq)) return false;
+    if (!matchesEq(item, eqs)) return false;
     if (knees && !item.k) return false;
     if (back && !item.b) return false;
     if (wrists && !item.w) return false;
@@ -685,12 +715,28 @@ function blockZones(type, format, blockNum) {
     if (blockNum === 2) return ["lower", "cardio", "core"];
     return ["lower", "core"];
   }
-  if (format === "upper") return type === "cardio" ? ["core","cardio"] : ["back","chest","shoulders","arms"];
+  if (format === "upper") return type === "cardio" ? ["core","cardio"] : ["upper"];
   if (format === "hiit") return ["cardio","core","lower"];
-  if (type === "strength") return ["lower","back","shoulders","chest","arms"];
+  if (type === "strength") return ["lower","upper"];
   if (type === "cardio") return ["cardio","core","lower"];
-  if (type === "pump") return ["arms","chest","shoulders","lower"];
+  if (type === "pump") return ["upper","lower","core"];
   return ["mobility","core"];
+}
+function sortLowerByPhaseWithPairs(items) {
+  const rank = it => PHASE_RANK[it.phase] ?? 2;
+  const groups = new Map();
+  const order = [];
+  for (const it of items) {
+    const key = it.pairId ? `pair:${it.pairId}` : `solo:${it.id}`;
+    if (!groups.has(key)) { groups.set(key, []); order.push(key); }
+    groups.get(key).push(it);
+  }
+  order.sort((a, b) => {
+    const ra = Math.min(...groups.get(a).map(rank));
+    const rb = Math.min(...groups.get(b).map(rank));
+    return ra - rb;
+  });
+  return order.flatMap(k => groups.get(k));
 }
 function pickBlockItems(blockNum, type, format, count, eqs, knees, back, wrists, lowImpact, moreStatic, usedBases, antiRepeat) {
   const isLowerDay = format === "lower";
@@ -698,7 +744,6 @@ function pickBlockItems(blockNum, type, format, count, eqs, knees, back, wrists,
   if (primaryPool.length < count * 2) primaryPool = filterPool(null, eqs, false, false, false, false, false);
 
   if (isLowerDay) {
-    // Тетрадная логика для единого низа: приоритизируем blockHint
     const hinted = shuffle(primaryPool.filter(x => x.blockHint === blockNum));
     const rest = shuffle(primaryPool.filter(x => x.blockHint !== blockNum));
     const pool = [...hinted, ...rest];
@@ -715,10 +760,9 @@ function pickBlockItems(blockNum, type, format, count, eqs, knees, back, wrists,
       picked.push(fb);
       usedBases.add(fb.baseName);
     }
-    return picked;
+    return blockNum === 1 ? sortLowerByPhaseWithPairs(picked) : picked;
   }
 
-  // Жёсткое чередование низ -> верх для Блоков 1 и 2
   const enforceAlt = blockNum === 1 || blockNum === 2;
   const lowerPool = shuffle(primaryPool.filter(isLowerFocus));
   const upperPool = shuffle(primaryPool.filter(x => !isLowerFocus(x)));
@@ -754,7 +798,7 @@ function buildPlan() {
 
   const bCfg = [1,2,3].map(i => ({
     type: document.getElementById(`tBlock${i}`).value,
-    n: Number(document.getElementById(`nBlock${i}`).value || 4),
+    n: Number(document.getElementById(`nBlock${i}`).value || 5),
     r: Number(document.getElementById(`rBlock${i}`).value || 3)
   }));
 
@@ -773,7 +817,7 @@ function buildPlan() {
   }
   if (antiRepeat) lastHistory = nextHist;
   document.getElementById("buildStatus").textContent =
-    `Собрано: ${count} (каталог: ${CATALOG.length}, режим: ${format === "lower" ? "единый низ" : "низ→верх"}).`;
+    `Собрано: ${count} (база: ${CATALOG.length}, режим: ${format === "lower" ? "единый низ + фазы" : "низ→верх"}).`;
   renderBuilder();
   rebuildTiming();
   renderLivePlan();
@@ -796,7 +840,7 @@ function renderBuilder() {
                 <div class="li-row">
                   <div>
                     <b>${it.shortName}</b>
-                    <span class="small"> · ${isLowerFocus(it) ? "низ" : "верх/кор"} · ${it.eq}${it.splitTiming ? " · сплит" : ""}</span>
+                    <span class="small"> · ${isLowerFocus(it) ? "низ" : it.zone} · ${it.phase}${it.splitTiming ? " · сплит" : ""}</span>
                     ${showAdapt && it.adapt ? `<div class="small">${it.adapt}</div>` : ""}
                   </div>
                   <button class="sec mini" type="button" onclick="replaceItem(${sIdx},${b.num-1},${iIdx})">Замена</button>
@@ -813,6 +857,7 @@ function replaceItem(sIdx, bIdx, iIdx) {
   const ses = sessions[sIdx];
   if (!ses) return;
   const blk = ses.blocks[bIdx];
+  const curItem = blk.items[iIdx];
   const format = document.getElementById("format").value;
   const eqs = selectedEq();
   const isLowerDay = format === "lower";
@@ -823,6 +868,10 @@ function replaceItem(sIdx, bIdx, iIdx) {
   if (wantLower !== null) {
     const filtered = pool.filter(x => isLowerFocus(x) === wantLower);
     pool = filtered.length ? filtered : CATALOG.filter(x => isLowerFocus(x) === wantLower);
+  }
+  if (isLowerDay && bIdx === 0 && curItem?.phase) {
+    const samePhase = pool.filter(x => x.phase === curItem.phase);
+    if (samePhase.length) pool = samePhase;
   }
   if (!pool.length) pool = CATALOG;
   const used = new Set(blk.items.map(x => x.baseName));
