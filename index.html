@@ -130,229 +130,229 @@
       <div class="sun-badge">SF</div>
       <div>
         <h1>SUN FIT COACH</h1>
-        <div class="sub" id="summaryLine">v17 вЂў РёСЃРїСЂР°РІР»РµРЅРЅР°СЏ Р»РѕРіРёРєР° вЂў РЅРёР·в†’РІРµСЂС… / С„Р°Р·С‹</div>
+        <div class="sub" id="summaryLine">v17 • исправленная логика • низ→верх / фазы</div>
       </div>
     </div>
     <div class="row" style="gap:6px;">
-      <button class="sec mini" type="button" id="themeBtn" onclick="toggleTheme()" title="РЎРјРµРЅРёС‚СЊ С‚РµРјСѓ">вЂпёЏ</button>
-      <button class="sec mini" type="button" onclick="openTelegram()">TG РњСѓР·С‹РєР°</button>
+      <button class="sec mini" type="button" id="themeBtn" onclick="toggleTheme()" title="Сменить тему">☀️</button>
+      <button class="sec mini" type="button" onclick="openTelegram()">TG Музыка</button>
     </div>
   </div>
 
   <div class="tabs">
-    <button class="tab active" id="tab-build" type="button" onclick="switchTab('build')">1. РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ</button>
-    <button class="tab" id="tab-time" type="button" onclick="switchTab('time')">2. РўР°Р№РјРёРЅРі</button>
-    <button class="tab" id="tab-live" type="button" onclick="switchTab('live')">3. РљР»Р°СЃСЃ</button>
+    <button class="tab active" id="tab-build" type="button" onclick="switchTab('build')">1. Конструктор</button>
+    <button class="tab" id="tab-time" type="button" onclick="switchTab('time')">2. Тайминг</button>
+    <button class="tab" id="tab-live" type="button" onclick="switchTab('live')">3. Класс</button>
   </div>
 
-  <!-- [1] РљРћРќРЎРўР РЈРљРўРћР  -->
+  <!-- [1] КОНСТРУКТОР -->
   <section class="view active" id="view-build">
     <div class="card">
       <div class="grid2" style="margin-bottom:10px;">
-        <label class="fld">Р¤РѕРєСѓСЃ / Р·РѕРЅР°
+        <label class="fld">Фокус / зона
           <select id="format" onchange="onFormatChange()">
-            <option value="all_body" selected>Р’СЃС‘ С‚РµР»Рѕ (Р±Р°Р»Р°РЅСЃ Р·РѕРЅ, РЅРёР·в†’РІРµСЂС…)</option>
-            <option value="lower">РЇРіРѕРґРёС†С‹, Р—РџР‘ Рё РЅРѕРіРё (РµРґРёРЅС‹Р№ РЅРёР·)</option>
-            <option value="upper">Р’РµСЂС… (РіСЂСѓРґСЊ, СЃРїРёРЅР°, РїР»РµС‡Рё, СЂСѓРєРё)</option>
-            <option value="hiit">РљР°СЂРґРёРѕ / РљСЂРѕСЃСЃС„РёС‚ / РўР°Р±Р°С‚Р°</option>
+            <option value="all_body" selected>Всё тело (баланс зон, низ→верх)</option>
+            <option value="lower">Ягодицы, ЗПБ и ноги (единый низ)</option>
+            <option value="upper">Верх (грудь, спина, плечи, руки)</option>
+            <option value="hiit">Кардио / Кроссфит / Табата</option>
           </select>
         </label>
-        <label class="fld">РљРѕР»РёС‡РµСЃС‚РІРѕ С‚СЂРµРЅРёСЂРѕРІРѕРє
+        <label class="fld">Количество тренировок
           <select id="count">
-            <option value="1" selected>1 С‚СЂРµРЅРёСЂРѕРІРєР°</option>
-            <option value="2">2 С‚СЂРµРЅРёСЂРѕРІРєРё</option>
-            <option value="3">3 С‚СЂРµРЅРёСЂРѕРІРєРё</option>
-            <option value="4">4 С‚СЂРµРЅРёСЂРѕРІРєРё</option>
-            <option value="5">5 С‚СЂРµРЅРёСЂРѕРІРѕРє</option>
+            <option value="1" selected>1 тренировка</option>
+            <option value="2">2 тренировки</option>
+            <option value="3">3 тренировки</option>
+            <option value="4">4 тренировки</option>
+            <option value="5">5 тренировок</option>
           </select>
         </label>
       </div>
 
       <div class="block-box">
-        <div class="block-title" id="bTitle1">Р‘Р»РѕРє 1 (РЅРёР· в†’ РІРµСЂС…)</div>
+        <div class="block-title" id="bTitle1">Блок 1 (низ → верх)</div>
         <div class="grid3">
-          <label class="fld">РўРёРї
+          <label class="fld">Тип
             <select id="tBlock1" onchange="buildPlan()">
-              <option value="strength" selected>РЎРёР»РѕРІРѕР№</option>
-              <option value="cardio">РљР°СЂРґРёРѕ + РїСЂРµСЃСЃ</option>
-              <option value="pump">РџР°РјРїРёРЅРі</option>
-              <option value="mobility">РњРѕР±РёР»РёР·Р°С†РёСЏ</option>
+              <option value="strength" selected>Силовой</option>
+              <option value="cardio">Кардио + пресс</option>
+              <option value="pump">Пампинг</option>
+              <option value="mobility">Мобилизация</option>
             </select>
           </label>
-          <label class="fld">РЈРїСЂР°Р¶РЅРµРЅРёР№
+          <label class="fld">Упражнений
             <select id="nBlock1" onchange="buildPlan()">
               <option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option>
             </select>
           </label>
-          <label class="fld">РљСЂСѓРіРѕРІ
+          <label class="fld">Кругов
             <select id="rBlock1" onchange="rebuildTiming()">
-              <option value="1">Г— 1 РєСЂСѓРі</option><option value="2">Г— 2 РєСЂСѓРіР°</option><option value="3" selected>Г— 3 РєСЂСѓРіР°</option><option value="4">Г— 4 РєСЂСѓРіР°</option>
+              <option value="1">× 1 круг</option><option value="2">× 2 круга</option><option value="3" selected>× 3 круга</option><option value="4">× 4 круга</option>
             </select>
           </label>
         </div>
       </div>
 
       <div class="block-box">
-        <div class="block-title" id="bTitle2">Р‘Р»РѕРє 2 (РЅРёР· в†’ РІРµСЂС…)</div>
+        <div class="block-title" id="bTitle2">Блок 2 (низ → верх)</div>
         <div class="grid3">
-          <label class="fld">РўРёРї
+          <label class="fld">Тип
             <select id="tBlock2" onchange="buildPlan()">
-              <option value="strength">РЎРёР»РѕРІРѕР№</option>
-              <option value="cardio" selected>РљР°СЂРґРёРѕ + РїСЂРµСЃСЃ</option>
-              <option value="pump">РџР°РјРїРёРЅРі</option>
-              <option value="mobility">РњРѕР±РёР»РёР·Р°С†РёСЏ</option>
+              <option value="strength">Силовой</option>
+              <option value="cardio" selected>Кардио + пресс</option>
+              <option value="pump">Пампинг</option>
+              <option value="mobility">Мобилизация</option>
             </select>
           </label>
-          <label class="fld">РЈРїСЂР°Р¶РЅРµРЅРёР№
+          <label class="fld">Упражнений
             <select id="nBlock2" onchange="buildPlan()">
               <option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option>
             </select>
           </label>
-          <label class="fld">РљСЂСѓРіРѕРІ
+          <label class="fld">Кругов
             <select id="rBlock2" onchange="rebuildTiming()">
-              <option value="1">Г— 1 РєСЂСѓРі</option><option value="2">Г— 2 РєСЂСѓРіР°</option><option value="3" selected>Г— 3 РєСЂСѓРіР°</option><option value="4">Г— 4 РєСЂСѓРіР°</option>
+              <option value="1">× 1 круг</option><option value="2">× 2 круга</option><option value="3" selected>× 3 круга</option><option value="4">× 4 круга</option>
             </select>
           </label>
         </div>
       </div>
 
       <div class="block-box">
-        <div class="block-title" id="bTitle3">Р‘Р»РѕРє 3 (РґРѕР±РёРІРєР° / РїР°РјРїРёРЅРі вЂў Р±РµР· РѕС‚РґС‹С…Р°)</div>
+        <div class="block-title" id="bTitle3">Блок 3 (добивка / пампинг • без отдыха)</div>
         <div class="grid3">
-          <label class="fld">РўРёРї
+          <label class="fld">Тип
             <select id="tBlock3" onchange="buildPlan()">
-              <option value="strength">РЎРёР»РѕРІРѕР№</option>
-              <option value="cardio">РљР°СЂРґРёРѕ + РїСЂРµСЃСЃ</option>
-              <option value="pump" selected>РџР°РјРїРёРЅРі</option>
-              <option value="mobility">РњРѕР±РёР»РёР·Р°С†РёСЏ</option>
+              <option value="strength">Силовой</option>
+              <option value="cardio">Кардио + пресс</option>
+              <option value="pump" selected>Пампинг</option>
+              <option value="mobility">Мобилизация</option>
             </select>
           </label>
-          <label class="fld">РЈРїСЂР°Р¶РЅРµРЅРёР№
+          <label class="fld">Упражнений
             <select id="nBlock3" onchange="buildPlan()">
               <option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
             </select>
           </label>
-          <label class="fld">РљСЂСѓРіРѕРІ
+          <label class="fld">Кругов
             <select id="rBlock3" onchange="rebuildTiming()">
-              <option value="1">Г— 1 РєСЂСѓРі</option><option value="2">Г— 2 РєСЂСѓРіР°</option><option value="3" selected>Г— 3 РєСЂСѓРіР°</option><option value="4">Г— 4 РєСЂСѓРіР°</option>
+              <option value="1">× 1 круг</option><option value="2">× 2 круга</option><option value="3" selected>× 3 круга</option><option value="4">× 4 круга</option>
             </select>
           </label>
         </div>
       </div>
 
       <div class="grid2" style="margin-bottom:8px;">
-        <label class="chk"><input type="checkbox" id="knees" checked /> Р‘РµСЂРµС‡СЊ РєРѕР»РµРЅРё</label>
-        <label class="chk"><input type="checkbox" id="back" checked /> Р‘РµСЂРµС‡СЊ РїРѕСЏСЃРЅРёС†Сѓ</label>
-        <label class="chk"><input type="checkbox" id="wrists" checked /> Р‘РµСЂРµС‡СЊ РєРёСЃС‚Рё</label>
-        <label class="chk"><input type="checkbox" id="lowImpact" checked /> Р‘РµР· РїСЂС‹Р¶РєРѕРІ / РЅРёР¶Рµ СѓРґР°СЂРЅР°СЏ РЅР°РіСЂСѓР·РєР°</label>
+        <label class="chk"><input type="checkbox" id="knees" checked /> Беречь колени</label>
+        <label class="chk"><input type="checkbox" id="back" checked /> Беречь поясницу</label>
+        <label class="chk"><input type="checkbox" id="wrists" checked /> Беречь кисти</label>
+        <label class="chk"><input type="checkbox" id="lowImpact" checked /> Без прыжков / ниже ударная нагрузка</label>
       </div>
       <div class="grid2" style="margin-bottom:8px;">
-        <label class="chk"><input type="checkbox" id="moreStatic" /> Р‘РѕР»СЊС€Рµ СЃС‚Р°С‚РёРєРё Рё РєРѕРЅС‚СЂРѕР»СЏ</label>
-        <label class="chk"><input type="checkbox" id="history" checked /> РђРЅС‚Рё-РїРѕРІС‚РѕСЂ РјРµР¶РґСѓ РґРЅСЏРјРё</label>
+        <label class="chk"><input type="checkbox" id="moreStatic" /> Больше статики и контроля</label>
+        <label class="chk"><input type="checkbox" id="history" checked /> Анти-повтор между днями</label>
       </div>
 
       <div class="grid3" style="margin-bottom:10px;">
-        <label class="chk"><input type="checkbox" class="eq" value="none" checked /> Р‘РµР· РІРµСЃР°</label>
-        <label class="chk"><input type="checkbox" class="eq" value="dumbbells" checked /> Р“Р°РЅС‚РµР»Рё</label>
-        <label class="chk"><input type="checkbox" class="eq" value="bodybar" checked /> Р‘РѕРґРёР±Р°СЂ</label>
-        <label class="chk"><input type="checkbox" class="eq" value="band" checked /> Р РµР·РёРЅРєР°</label>
-        <label class="chk"><input type="checkbox" class="eq" value="step" checked /> РЎС‚РµРї</label>
-        <label class="chk"><input type="checkbox" class="eq" value="kettlebell" checked /> Р“РёСЂСЏ</label>
-        <label class="chk"><input type="checkbox" class="eq" value="medball" checked /> РњРµРґР±РѕР»</label>
-        <label class="chk"><input type="checkbox" class="eq" value="mat" checked /> РљРѕРІСЂРёРє</label>
+        <label class="chk"><input type="checkbox" class="eq" value="none" checked /> Без веса</label>
+        <label class="chk"><input type="checkbox" class="eq" value="dumbbells" checked /> Гантели</label>
+        <label class="chk"><input type="checkbox" class="eq" value="bodybar" checked /> Бодибар</label>
+        <label class="chk"><input type="checkbox" class="eq" value="band" checked /> Резинка</label>
+        <label class="chk"><input type="checkbox" class="eq" value="step" checked /> Степ</label>
+        <label class="chk"><input type="checkbox" class="eq" value="kettlebell" checked /> Гиря</label>
+        <label class="chk"><input type="checkbox" class="eq" value="medball" checked /> Медбол</label>
+        <label class="chk"><input type="checkbox" class="eq" value="mat" checked /> Коврик</label>
       </div>
 
       <div class="row" style="margin-bottom:6px;">
-        <button type="button" onclick="buildPlan()">РЎРѕР±СЂР°С‚СЊ С‚СЂРµРЅРёСЂРѕРІРєСѓ</button>
-        <button class="sec mini" type="button" id="adaptToggleBtn" onclick="toggleAdapt()">РђРґР°РїС‚Р°С†РёРё: Р’РљР›</button>
+        <button type="button" onclick="buildPlan()">Собрать тренировку</button>
+        <button class="sec mini" type="button" id="adaptToggleBtn" onclick="toggleAdapt()">Адаптации: ВКЛ</button>
       </div>
       <div class="row">
-        <button class="sec mini" type="button" onclick="copyTelegram()">РЎРєРѕРїРёСЂРѕРІР°С‚СЊ РґР»СЏ Telegram</button>
-        <button class="sec mini" type="button" onclick="copyMarkdown()">РљРѕРїРёСЂРѕРІР°С‚СЊ .MD</button>
+        <button class="sec mini" type="button" onclick="copyTelegram()">Скопировать для Telegram</button>
+        <button class="sec mini" type="button" onclick="copyMarkdown()">Копировать .MD</button>
       </div>
-      <div class="status" id="buildStatus">Р“РѕС‚РѕРІРѕ.</div>
+      <div class="status" id="buildStatus">Готово.</div>
     </div>
     <div id="builderOut"></div>
   </section>
 
-  <!-- [2] РўРђР™РњРРќР“ -->
+  <!-- [2] ТАЙМИНГ -->
   <section class="view" id="view-time">
     <div class="card">
       <div class="grid2" style="margin-bottom:8px;">
-        <label class="fld">Р РµР¶РёРј С‚Р°Р№РјРёРЅРіР°
+        <label class="fld">Режим тайминга
           <select id="calcMode" onchange="rebuildTiming()">
-            <option value="auto" selected>РђРІС‚РѕСЂР°СЃС‡С‘С‚ (Р±Р»РѕРєРё Г— РєСЂСѓРіРё)</option>
-            <option value="manual">Р СѓС‡РЅРѕР№ (С„РёРєСЃ. СЂР°СѓРЅРґРѕРІ)</option>
+            <option value="auto" selected>Авторасчёт (блоки × круги)</option>
+            <option value="manual">Ручной (фикс. раундов)</option>
           </select>
         </label>
-        <label class="fld">Р Р°СѓРЅРґРѕРІ (РґР»СЏ СЂСѓС‡РЅРѕРіРѕ СЂРµР¶РёРјР°)
+        <label class="fld">Раундов (для ручного режима)
           <input id="cfgRounds" type="number" min="1" max="60" value="12" onchange="rebuildTiming()" />
         </label>
       </div>
       <div class="grid3" style="margin-bottom:8px;">
-        <label class="fld">Р Р°Р±РѕС‚Р° (СЃРµРє)<input id="cfgWork" type="number" min="5" value="45" onchange="rebuildTiming()" /></label>
-        <label class="fld">РћС‚РґС‹С… (СЃРµРє)<input id="cfgRest" type="number" min="0" value="15" onchange="rebuildTiming()" /></label>
-        <label class="fld">РњРµР¶РґСѓ Р±Р»РѕРєР°РјРё (СЃРµРє)<input id="cfgBlockBreak" type="number" min="0" value="60" onchange="rebuildTiming()" /></label>
+        <label class="fld">Работа (сек)<input id="cfgWork" type="number" min="5" value="45" onchange="rebuildTiming()" /></label>
+        <label class="fld">Отдых (сек)<input id="cfgRest" type="number" min="0" value="15" onchange="rebuildTiming()" /></label>
+        <label class="fld">Между блоками (сек)<input id="cfgBlockBreak" type="number" min="0" value="60" onchange="rebuildTiming()" /></label>
       </div>
       <div class="grid2" style="margin-bottom:8px;">
-        <label class="fld">Р Р°Р·РјРёРЅРєР° (СЃРµРє)<input id="cfgWarm" type="number" min="0" value="300" onchange="rebuildTiming()" /></label>
-        <label class="fld">Р—Р°РјРёРЅРєР° (СЃРµРє)<input id="cfgCool" type="number" min="0" value="300" onchange="rebuildTiming()" /></label>
+        <label class="fld">Разминка (сек)<input id="cfgWarm" type="number" min="0" value="300" onchange="rebuildTiming()" /></label>
+        <label class="fld">Заминка (сек)<input id="cfgCool" type="number" min="0" value="300" onchange="rebuildTiming()" /></label>
       </div>
       <div class="grid2" style="margin-bottom:8px;">
-        <label class="fld">РЎС‚РµРї-РѕРєРЅРѕ РјРµР¶РґСѓ РєСЂСѓРіР°РјРё
+        <label class="fld">Степ-окно между кругами
           <select id="stepWindowMode" onchange="rebuildTiming()">
-            <option value="window" selected>РђРєС‚РёРІРЅРѕРµ РѕРєРЅРѕ (СЃС‚РµРї)</option>
-            <option value="cardio">РљР°СЂРґРёРѕ-Р±Р»РѕРє (СЃС‚РµРї)</option>
-            <option value="off">Р‘РµР· СЃС‚РµРї-РІСЃС‚Р°РІРєРё</option>
+            <option value="window" selected>Активное окно (степ)</option>
+            <option value="cardio">Кардио-блок (степ)</option>
+            <option value="off">Без степ-вставки</option>
           </select>
         </label>
-        <label class="fld">РЎРјРµРЅР° РІ СЂСѓС‡РЅРѕРј СЂРµР¶РёРјРµ (РєР°Р¶РґС‹Рµ N)<input id="cfgGearEvery" type="number" min="0" value="4" onchange="rebuildTiming()" /></label>
+        <label class="fld">Смена в ручном режиме (каждые N)<input id="cfgGearEvery" type="number" min="0" value="4" onchange="rebuildTiming()" /></label>
       </div>
       <div class="grid2" style="margin-bottom:10px;">
-        <label class="chk"><input type="checkbox" id="block3NoRest" checked onchange="rebuildTiming()" /> Р‘Р»РѕРє 3 (РґРѕР±РёРІРєР°): Р±РµР· РѕС‚РґС‹С…Р° РјРµР¶РґСѓ РєСЂСѓРіР°РјРё</label>
-        <input id="cfgGearHint" value="РЎРјРµРЅР° Р±Р»РѕРєР°: РїРѕРґРіРѕС‚РѕРІРєР° РёРЅРІРµРЅС‚Р°СЂСЏ" onchange="rebuildTiming()" />
+        <label class="chk"><input type="checkbox" id="block3NoRest" checked onchange="rebuildTiming()" /> Блок 3 (добивка): без отдыха между кругами</label>
+        <input id="cfgGearHint" value="Смена блока: подготовка инвентаря" onchange="rebuildTiming()" />
       </div>
       <div class="row" style="margin-bottom:10px;">
-        <input id="tgLink" placeholder="РЎСЃС‹Р»РєР° РЅР° РєР°РЅР°Р»/РїРѕСЃС‚ Telegram (https://t.me/...)" />
-        <button class="sec mini" type="button" onclick="copyShareLink()">РљРѕРїРёСЂРѕРІР°С‚СЊ СЃСЃС‹Р»РєСѓ</button>
+        <input id="tgLink" placeholder="Ссылка на канал/пост Telegram (https://t.me/...)" />
+        <button class="sec mini" type="button" onclick="copyShareLink()">Копировать ссылку</button>
       </div>
       <div id="stepList"></div>
     </div>
   </section>
 
-  <!-- [3] РљР›РђРЎРЎ -->
+  <!-- [3] КЛАСС -->
   <section class="view" id="view-live">
     <div class="card live-card" id="liveCard">
       <div class="row" style="justify-content:space-between;">
-        <span class="pill" id="phasePill">Р РђР‘РћРўРђ вЂў РЁРђР“ 1/1</span>
-        <span class="small" id="clockMeta">РС‚РѕРіРѕ 00:00 вЂў РћСЃС‚Р°Р»РѕСЃСЊ 00:00</span>
+        <span class="pill" id="phasePill">РАБОТА • ШАГ 1/1</span>
+        <span class="small" id="clockMeta">Итого 00:00 • Осталось 00:00</span>
       </div>
       <div class="clock" id="liveClock">05:00</div>
-      <div class="ex-now" id="liveTitle">Р Р°Р·РјРёРЅРєР°</div>
-      <div class="ex-next" id="liveNext">Р”Р°Р»РµРµ: РїРѕРґРіРѕС‚РѕРІРєР°</div>
+      <div class="ex-now" id="liveTitle">Разминка</div>
+      <div class="ex-next" id="liveNext">Далее: подготовка</div>
       <div class="bar"><div id="liveBar"></div></div>
       <div class="row" style="margin-bottom:8px;">
-        <button id="runBtn" type="button" onclick="toggleRun()">РЎС‚Р°СЂС‚</button>
-        <button class="sec mini" type="button" onclick="shiftSec(-5)">-5СЃ</button>
-        <button class="sec mini" type="button" onclick="shiftSec(5)">+5СЃ</button>
-        <button class="sec mini" type="button" onclick="prevStep()">в—Ђ</button>
-        <button class="sec mini" type="button" onclick="nextStep()">в–¶</button>
-        <button class="sec mini" type="button" onclick="openFullscreen()">в›¶ Р­РєСЂР°РЅ</button>
-        <button class="sec mini" type="button" onclick="resetRun()">РЎР±СЂРѕСЃ</button>
+        <button id="runBtn" type="button" onclick="toggleRun()">Старт</button>
+        <button class="sec mini" type="button" onclick="shiftSec(-5)">-5с</button>
+        <button class="sec mini" type="button" onclick="shiftSec(5)">+5с</button>
+        <button class="sec mini" type="button" onclick="prevStep()">◀</button>
+        <button class="sec mini" type="button" onclick="nextStep()">▶</button>
+        <button class="sec mini" type="button" onclick="openFullscreen()">⛶ Экран</button>
+        <button class="sec mini" type="button" onclick="resetRun()">Сброс</button>
       </div>
       <details style="margin-top:6px;">
-        <summary>Р—РІСѓРє, РѕС‚СЃС‡С‘С‚ 3-2-1 Рё РіРѕР»РѕСЃ</summary>
+        <summary>Звук, отсчёт 3-2-1 и голос</summary>
         <div class="row" style="margin-top:8px;">
-          <button class="sec mini" type="button" onclick="beepShort(960)">РўРµСЃС‚ РїРёРї</button>
-          <label class="chk" style="padding:5px 9px;"><input type="checkbox" id="soundOn" checked /> РЎРёРіРЅР°Р»С‹</label>
-          <label class="chk" style="padding:5px 9px;"><input type="checkbox" id="voiceOn" checked /> Р“РѕР»РѕСЃ (РџР°СѓР·Р°/РЎРјРµРЅР°/Р Р°Р±РѕС‚Р°РµРј)</label>
+          <button class="sec mini" type="button" onclick="beepShort(960)">Тест пип</button>
+          <label class="chk" style="padding:5px 9px;"><input type="checkbox" id="soundOn" checked /> Сигналы</label>
+          <label class="chk" style="padding:5px 9px;"><input type="checkbox" id="voiceOn" checked /> Голос (Пауза/Смена/Работаем)</label>
           <select id="voiceSelect" style="width:auto; padding:6px 9px; font-size:12px;"></select>
         </div>
         <div class="row" style="margin-top:8px;">
           <select id="musicMode" style="width:auto; padding:6px 9px; font-size:12px;" onchange="applyMusicMode()">
-            <option value="telegram" selected>Telegram (РјСѓР·С‹РєР° РѕС‚РґРµР»СЊРЅРѕ)</option>
-            <option value="beat">Р¤РѕРЅ: РџСѓР»СЊСЃ BPM</option>
-            <option value="track">Р¤РѕРЅ: Р¤Р°Р№Р»</option>
+            <option value="telegram" selected>Telegram (музыка отдельно)</option>
+            <option value="beat">Фон: Пульс BPM</option>
+            <option value="track">Фон: Файл</option>
           </select>
           <select id="bpmSelect" style="width:auto; padding:6px 9px; font-size:12px;" onchange="updateBpm()">
             <option value="115">115 BPM</option><option value="126">126 BPM</option><option value="128" selected>128 BPM</option><option value="136">136 BPM</option><option value="140">140 BPM</option>
@@ -368,10 +368,10 @@
 
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-        <b>РњРѕРё С€Р°Р±Р»РѕРЅС‹</b>
+        <b>Мои шаблоны</b>
         <div class="row" style="gap:6px;">
-          <input id="tplName" placeholder="РРјСЏ С€Р°Р±Р»РѕРЅР°" style="width:130px; padding:6px 9px; font-size:12px;" />
-          <button class="sec mini" type="button" onclick="saveTemplate()">РЎРѕС…СЂР°РЅРёС‚СЊ</button>
+          <input id="tplName" placeholder="Имя шаблона" style="width:130px; padding:6px 9px; font-size:12px;" />
+          <button class="sec mini" type="button" onclick="saveTemplate()">Сохранить</button>
         </div>
       </div>
       <div class="row" id="tplList"></div>
@@ -380,26 +380,26 @@
     <div id="livePlanOut"></div>
   </section>
 
-  <!-- РџРѕР»РЅРѕСЌРєСЂР°РЅРЅС‹Р№ СЂРµР¶РёРј v16 -->
+  <!-- Полноэкранный режим v16 -->
   <div class="fs-overlay" id="fsOverlay">
     <div class="fs-top-bar">
-      <span class="pill" id="fsMeta">РЁРђР“ 1/1</span>
-      <button class="sec mini" type="button" onclick="closeFullscreen()">Р—Р°РєСЂС‹С‚СЊ вњ•</button>
+      <span class="pill" id="fsMeta">ШАГ 1/1</span>
+      <button class="sec mini" type="button" onclick="closeFullscreen()">Закрыть ✕</button>
     </div>
     <div class="fs-hero">
       <div class="fs-clock" id="fsClock">05:00</div>
-      <div class="fs-stage" id="fsStage">Р Р°Р·РјРёРЅРєР°</div>
+      <div class="fs-stage" id="fsStage">Разминка</div>
       <div class="fs-bar"><div id="fsBar"></div></div>
     </div>
     <div class="fs-mid">
       <div class="fs-title" id="fsTitle"></div>
-      <div class="fs-next" id="fsNext">Р”Р°Р»РµРµ: РїРѕРґРіРѕС‚РѕРІРєР°</div>
+      <div class="fs-next" id="fsNext">Далее: подготовка</div>
     </div>
     <div class="fs-controls">
       <div class="row" style="justify-content:center; width:100%; max-width:440px;">
-        <button class="sec" type="button" onclick="shiftSec(-5)">-5СЃ</button>
-        <button id="fsRunBtn" type="button" onclick="toggleRun()">РЎС‚Р°СЂС‚</button>
-        <button class="sec" type="button" onclick="shiftSec(5)">+5СЃ</button>
+        <button class="sec" type="button" onclick="shiftSec(-5)">-5с</button>
+        <button id="fsRunBtn" type="button" onclick="toggleRun()">Старт</button>
+        <button class="sec" type="button" onclick="shiftSec(5)">+5с</button>
       </div>
     </div>
   </div>
@@ -409,210 +409,210 @@ const THEME_KEY = "sunfit_theme_v16";
 const TPL_KEY = "sunfit_templates_v16";
 
 const BLOCK_LABELS = {
-  strength: "РЎРёР»РѕРІРѕР№",
-  cardio: "РљР°СЂРґРёРѕ + РїСЂРµСЃСЃ",
-  pump: "РџР°РјРїРёРЅРі",
-  mobility: "РњРѕР±РёР»РёР·Р°С†РёСЏ"
+  strength: "Силовой",
+  cardio: "Кардио + пресс",
+  pump: "Пампинг",
+  mobility: "Мобилизация"
 };
 
 const LOWER_ZONES = new Set(["lower", "glutes", "hamstrings", "legs"]);
 const PHASE_RANK = { compound: 1, hinge: 2, iso: 3, combo: 1, flow: 2 };
 
-// РџРѕР»РЅР°СЏ Р±Р°Р·Р° СѓРїСЂР°Р¶РЅРµРЅРёР№ Рё СЃРІСЏР·РѕРє РёР· РІСЃРµС… РѕР±СЃСѓР¶РґРµРЅРёР№ (РµРґРёРЅС‹Р№ РЅРёР· + РІРµСЂС… + РєРѕСЂ + РєР°СЂРґРёРѕ + СЃС‚РµРї + РјРѕР±РёР»СЊРЅРѕСЃС‚СЊ)
+// Полная база упражнений и связок из всех обсуждений (единый низ + верх + кор + кардио + степ + мобильность)
 const FULL_BANK = [
-  // Р•РґРёРЅС‹Р№ РЅРёР·: РјРЅРѕРіРѕСЃСѓСЃС‚Р°РІРЅС‹Рµ Рё СЃРІСЏР·РєРё (compound / combo)
-  { zone:"lower", phase:"compound", pairId:null, blockHint:1, eq:["dumbbells","none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"РџСЂРёСЃРµРґР°РЅРёСЏ + РІС‹РїР°Рґ РІРїРµСЂС‘Рґ", adapt:"Р§РµСЂРµРґСѓРµРј РЅРѕРіРё, Р±РµР· РІРµСЃР°" },
-  { zone:"lower", phase:"compound", pairId:"lunge_place", blockHint:1, eq:["none"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Р’С‹РїР°РґС‹ РЅР° РјРµСЃС‚Рµ (20СЃ РїСЂР°РІР°СЏ)", adapt:"РЈРјРµРЅСЊС€РёС‚СЊ Р°РјРїР»РёС‚СѓРґСѓ" },
-  { zone:"lower", phase:"compound", pairId:"lunge_place", blockHint:1, eq:["none"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Р’С‹РїР°РґС‹ РЅР° РјРµСЃС‚Рµ (20СЃ Р»РµРІР°СЏ)", adapt:"РЈРјРµРЅСЊС€РёС‚СЊ Р°РјРїР»РёС‚СѓРґСѓ" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РџСЂРёСЃРµРґР°РЅРёСЏ Рё Р¶РёРј", adapt:"РЈР±СЂР°С‚СЊ Р¶РёРј" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["none","dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"РџСЂРёСЃРµРґ Рё РјР°С… РЅРѕРіРѕР№", adapt:"РќРёР·РєРёР№ РјР°С…" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["band","none"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РџСЂРёСЃРµРґ, С€Р°Рі РІРїСЂР°РІРѕ/РІР»РµРІРѕ", adapt:"РЈР·РєРёР№ С€Р°Рі" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["bodybar"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РЎСѓРјРѕ-РїСЂРёСЃРµРґ Рё РїСЂРѕС‚СЏР¶РєР° Р±Р°СЂР°", adapt:"Р‘РµР· РїСЂРѕС‚СЏР¶РєРё" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["kettlebell","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РЎСѓРјРѕ-РїСЂРёСЃРµРґ, РїСѓР»СЊСЃ Рё РЅРѕСЃРєРё", adapt:"Р‘РµР· РїРѕРґСЉС‘РјР° РЅР° РЅРѕСЃРєРё" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["medball"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РџСЂРёСЃРµРґ СЃ РјРµРґР±РѕР»РѕРј Рё Р¶РёРј", adapt:"Р›С‘РіРєРёР№ РјРµРґР±РѕР»" },
-  { zone:"lower", phase:"compound", pairId:null, blockHint:1, eq:["none","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Р’С‹РїР°РґС‹ РІРїРµСЂС‘Рґ РІ С€Р°РіРµ", adapt:"Р‘РµР· РІРµСЃР°" },
-  { zone:"lower", phase:"combo", pairId:"rev_lunge", blockHint:1, eq:["none"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р’С‹РїР°РґС‹ РЅР°Р·Р°Рґ + РєРѕР»РµРЅРѕ РїСЂР°РІР°СЏ", adapt:"Р‘РµР· РїРѕРґСЉС‘РјР° РєРѕР»РµРЅР°" },
-  { zone:"lower", phase:"combo", pairId:"rev_lunge", blockHint:1, eq:["none"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р’С‹РїР°РґС‹ РЅР°Р·Р°Рґ + РєРѕР»РµРЅРѕ Р»РµРІР°СЏ", adapt:"Р‘РµР· РїРѕРґСЉС‘РјР° РєРѕР»РµРЅР°" },
-  { zone:"lower", phase:"compound", pairId:"split_step", blockHint:1, eq:["step","dumbbells"], k:0, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"РЎРїР»РёС‚-РїСЂРёСЃРµРґ РЅР° СЃС‚РµРїРµ РїСЂР°РІР°СЏ", adapt:"РЎ РїРѕР»Р° Р±РµР· СЃС‚РµРїР°" },
-  { zone:"lower", phase:"compound", pairId:"split_step", blockHint:1, eq:["step","dumbbells"], k:0, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"РЎРїР»РёС‚-РїСЂРёСЃРµРґ РЅР° СЃС‚РµРїРµ Р»РµРІР°СЏ", adapt:"РЎ РїРѕР»Р° Р±РµР· СЃС‚РµРїР°" },
-  { zone:"lower", phase:"compound", pairId:"curtsy", blockHint:1, eq:["none","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Р РµРІРµСЂР°РЅСЃ-РІС‹РїР°Рґ РїСЂР°РІР°СЏ", adapt:"РЈР·РєРёР№ С€Р°Рі" },
-  { zone:"lower", phase:"compound", pairId:"curtsy", blockHint:1, eq:["none","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Р РµРІРµСЂР°РЅСЃ-РІС‹РїР°Рґ Р»РµРІР°СЏ", adapt:"РЈР·РєРёР№ С€Р°Рі" },
-  { zone:"lower", phase:"compound", pairId:"bulgarian", blockHint:1, eq:["step","bodybar"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р‘РѕР»РіР°СЂСЃРєРёР№ РІС‹РїР°Рґ РїСЂР°РІР°СЏ", adapt:"Р’С‹РїР°Рґ РЅР°Р·Р°Рґ СЃ РїРѕР»Р°" },
-  { zone:"lower", phase:"compound", pairId:"bulgarian", blockHint:1, eq:["step","bodybar"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р‘РѕР»РіР°СЂСЃРєРёР№ РІС‹РїР°Рґ Р»РµРІР°СЏ", adapt:"Р’С‹РїР°Рґ РЅР°Р·Р°Рґ СЃ РїРѕР»Р°" },
-  { zone:"lower", phase:"compound", pairId:"side_lunge", blockHint:1, eq:["dumbbells","none"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р‘РѕРєРѕРІРѕР№ РІС‹РїР°Рґ РїСЂР°РІР°СЏ", adapt:"РЈР·РєРёР№ С€Р°Рі" },
-  { zone:"lower", phase:"compound", pairId:"side_lunge", blockHint:1, eq:["dumbbells","none"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р‘РѕРєРѕРІРѕР№ РІС‹РїР°Рґ Р»РµРІР°СЏ", adapt:"РЈР·РєРёР№ С€Р°Рі" },
-  { zone:"lower", phase:"combo", pairId:"step_kick", blockHint:1, eq:["step"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р—Р°С€Р°РіРёРІР°РЅРёРµ + РјР°С… РїСЂР°РІР°СЏ", adapt:"РќРёР·РєРёР№ СЃС‚РµРї" },
-  { zone:"lower", phase:"combo", pairId:"step_kick", blockHint:1, eq:["step"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р—Р°С€Р°РіРёРІР°РЅРёРµ + РјР°С… Р»РµРІР°СЏ", adapt:"РќРёР·РєРёР№ СЃС‚РµРї" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["step","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р—Р°С€Р°РіРёРІР°РЅРёРµ Рё Р¶РёРј", adapt:"Р‘РµР· РіР°РЅС‚РµР»РµР№" },
-  { zone:"lower", phase:"compound", pairId:null, blockHint:1, eq:["bodybar","none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"РџСЂРёСЃРµРґР°РЅРёСЏ СЃСѓРјРѕ С€РёСЂРѕРєРѕ", adapt:"Р‘РµР· РІРµСЃР°" },
-  { zone:"lower", phase:"compound", pairId:null, blockHint:1, eq:["none","dumbbells"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"РџСЂРёСЃРµРґ СЃ СѓР·РєРѕР№ РїРѕСЃС‚Р°РЅРѕРІРєРѕР№", adapt:"Р‘РµР· РїСѓР»СЊСЃР°" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["kettlebell","dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РџСЂРёСЃРµРґ РїР»РёРµ Рё РЅРѕСЃРєРё", adapt:"Р‘РµР· РїРѕРґСЉС‘РјР°" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["band"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РџСЂРёСЃРµРґ СЃ СЂРµР·РёРЅРєРѕР№ Рё С€Р°РіРё", adapt:"Р‘РµР· С€Р°РіРѕРІ" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:2, eq:["band"], k:0, b:1, w:1, li:0, st:0, isCombo:true, splitTiming:false, base:"РџСЂРёСЃРµРґ СЃ РїСЂС‹Р¶РєРѕРј СЃ СЂРµР·РёРЅРєРѕР№", adapt:"Р‘РµР· РїСЂС‹Р¶РєР°" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РџСЂРёСЃРµРґ СЃ Р±СЂРѕСЃРєРѕРј РіР°РЅС‚РµР»Рё", adapt:"Р‘РµР· Р±СЂРѕСЃРєР°" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р‘РѕРєРѕРІС‹Рµ РІС‹РїР°РґС‹ СЃ РїРµСЂРµРєРёРґС‹РІР°РЅРёРµРј", adapt:"Р‘РµР· РїРµСЂРµР±СЂРѕСЃР°" },
-  { zone:"lower", phase:"combo", pairId:"v_step", blockHint:2, eq:["step","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р’Рё-СЃС‚РµРї СЃ СЂРµР·РёРЅРєРѕР№ РїСЂР°РІР°СЏ", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"combo", pairId:"v_step", blockHint:2, eq:["step","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р’Рё-СЃС‚РµРї СЃ СЂРµР·РёРЅРєРѕР№ Р»РµРІР°СЏ", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"compound", pairId:null, blockHint:2, eq:["none"], k:0, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"РЎС‚СѓР»СЊС‡РёРє Сѓ СЃС‚РµРЅС‹ + РїСЏС‚РєРё", adapt:"РЎС‚Р°С‚РёРєР°" },
-  { zone:"lower", phase:"compound", pairId:null, blockHint:2, eq:["step"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Р›РµСЃРµРЅРєР° РЅР° СЃС‚РµРїРµ", adapt:"РњРµРґР»РµРЅРЅС‹Р№ С‚РµРјРї" },
+  // Единый низ: многосуставные и связки (compound / combo)
+  { zone:"lower", phase:"compound", pairId:null, blockHint:1, eq:["dumbbells","none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Приседания + выпад вперёд", adapt:"Чередуем ноги, без веса" },
+  { zone:"lower", phase:"compound", pairId:"lunge_place", blockHint:1, eq:["none"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Выпады на месте (20с правая)", adapt:"Уменьшить амплитуду" },
+  { zone:"lower", phase:"compound", pairId:"lunge_place", blockHint:1, eq:["none"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Выпады на месте (20с левая)", adapt:"Уменьшить амплитуду" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Приседания и жим", adapt:"Убрать жим" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["none","dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Присед и мах ногой", adapt:"Низкий мах" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["band","none"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Присед, шаг вправо/влево", adapt:"Узкий шаг" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["bodybar"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Сумо-присед и протяжка бара", adapt:"Без протяжки" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["kettlebell","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Сумо-присед, пульс и носки", adapt:"Без подъёма на носки" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["medball"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Присед с медболом и жим", adapt:"Лёгкий медбол" },
+  { zone:"lower", phase:"compound", pairId:null, blockHint:1, eq:["none","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Выпады вперёд в шаге", adapt:"Без веса" },
+  { zone:"lower", phase:"combo", pairId:"rev_lunge", blockHint:1, eq:["none"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Выпады назад + колено правая", adapt:"Без подъёма колена" },
+  { zone:"lower", phase:"combo", pairId:"rev_lunge", blockHint:1, eq:["none"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Выпады назад + колено левая", adapt:"Без подъёма колена" },
+  { zone:"lower", phase:"compound", pairId:"split_step", blockHint:1, eq:["step","dumbbells"], k:0, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Сплит-присед на степе правая", adapt:"С пола без степа" },
+  { zone:"lower", phase:"compound", pairId:"split_step", blockHint:1, eq:["step","dumbbells"], k:0, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Сплит-присед на степе левая", adapt:"С пола без степа" },
+  { zone:"lower", phase:"compound", pairId:"curtsy", blockHint:1, eq:["none","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Реверанс-выпад правая", adapt:"Узкий шаг" },
+  { zone:"lower", phase:"compound", pairId:"curtsy", blockHint:1, eq:["none","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Реверанс-выпад левая", adapt:"Узкий шаг" },
+  { zone:"lower", phase:"compound", pairId:"bulgarian", blockHint:1, eq:["step","bodybar"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Болгарский выпад правая", adapt:"Выпад назад с пола" },
+  { zone:"lower", phase:"compound", pairId:"bulgarian", blockHint:1, eq:["step","bodybar"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Болгарский выпад левая", adapt:"Выпад назад с пола" },
+  { zone:"lower", phase:"compound", pairId:"side_lunge", blockHint:1, eq:["dumbbells","none"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Боковой выпад правая", adapt:"Узкий шаг" },
+  { zone:"lower", phase:"compound", pairId:"side_lunge", blockHint:1, eq:["dumbbells","none"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Боковой выпад левая", adapt:"Узкий шаг" },
+  { zone:"lower", phase:"combo", pairId:"step_kick", blockHint:1, eq:["step"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Зашагивание + мах правая", adapt:"Низкий степ" },
+  { zone:"lower", phase:"combo", pairId:"step_kick", blockHint:1, eq:["step"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Зашагивание + мах левая", adapt:"Низкий степ" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["step","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Зашагивание и жим", adapt:"Без гантелей" },
+  { zone:"lower", phase:"compound", pairId:null, blockHint:1, eq:["bodybar","none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Приседания сумо широко", adapt:"Без веса" },
+  { zone:"lower", phase:"compound", pairId:null, blockHint:1, eq:["none","dumbbells"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Присед с узкой постановкой", adapt:"Без пульса" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["kettlebell","dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Присед плие и носки", adapt:"Без подъёма" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["band"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Присед с резинкой и шаги", adapt:"Без шагов" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:2, eq:["band"], k:0, b:1, w:1, li:0, st:0, isCombo:true, splitTiming:false, base:"Присед с прыжком с резинкой", adapt:"Без прыжка" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Присед с броском гантели", adapt:"Без броска" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Боковые выпады с перекидыванием", adapt:"Без переброса" },
+  { zone:"lower", phase:"combo", pairId:"v_step", blockHint:2, eq:["step","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Ви-степ с резинкой правая", adapt:"Без резинки" },
+  { zone:"lower", phase:"combo", pairId:"v_step", blockHint:2, eq:["step","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Ви-степ с резинкой левая", adapt:"Без резинки" },
+  { zone:"lower", phase:"compound", pairId:null, blockHint:2, eq:["none"], k:0, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Стульчик у стены + пятки", adapt:"Статика" },
+  { zone:"lower", phase:"compound", pairId:null, blockHint:2, eq:["step"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Лесенка на степе", adapt:"Медленный темп" },
 
-  // РђРЅС‚Рё-РїРѕРІС‚РѕСЂРЅС‹Рµ РїР°СЂС‹ В«РІРµСЂС… + РЅРёР·В» (СѓС‡РёС‚С‹РІР°СЋС‚СЃСЏ РєР°Рє РЅРёР· РїСЂРё С‡РµСЂРµРґРѕРІР°РЅРёРё)
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Р“РѕР±Р»РµС‚-РїСЂРёСЃРµРґ Рё Р¶РёРј РіСЂСѓРґРё", adapt:"Р›С‘РіРєРёР№ РІРµСЃ" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells","bodybar"], k:1, b:1, w:1, li:1, st:1, isCombo:true, splitTiming:false, base:"Р СѓРјС‹РЅСЃРєР°СЏ Рё С‚СЏРіР° СЃ РїР°СѓР·РѕР№", adapt:"РњРµРЅСЊС€РёР№ РІРµСЃ" },
-  { zone:"lower", phase:"combo", pairId:"lunge_press", blockHint:1, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р’С‹РїР°Рґ РЅР°Р·Р°Рґ Рё Р¶РёРј РїСЂР°РІР°СЏ", adapt:"Р‘РµР· РІРµСЃР°" },
-  { zone:"lower", phase:"combo", pairId:"lunge_press", blockHint:1, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р’С‹РїР°Рґ РЅР°Р·Р°Рґ Рё Р¶РёРј Р»РµРІР°СЏ", adapt:"Р‘РµР· РІРµСЃР°" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["band","kettlebell"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РЎСѓРјРѕ Рё СЂР°Р·РІРµРґРµРЅРёРµ СЂРµР·РёРЅРєРё", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["step","band"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р—Р°С€Р°РіРёРІР°РЅРёРµ Рё С‚СЏРіР° СЂРµР·РёРЅРєРё", adapt:"Р‘РµР· С‚СЏРіРё" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РњРѕСЃС‚ Рё Р¶РёРј Р»С‘Р¶Р°", adapt:"РњРµРЅСЊС€РёР№ РІРµСЃ" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РџСЂРёСЃРµРґ Рё РјРѕР»РѕС‚РєРё", adapt:"Р‘РµР· РІРµСЃР°" },
-  { zone:"lower", phase:"combo", pairId:"side_row", blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р‘РѕРєРѕРІРѕР№ РІС‹РїР°Рґ Рё С‚СЏРіР° РїСЂР°РІР°СЏ", adapt:"РЈР·РєРёР№ С€Р°Рі" },
-  { zone:"lower", phase:"combo", pairId:"side_row", blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р‘РѕРєРѕРІРѕР№ РІС‹РїР°Рґ Рё С‚СЏРіР° Р»РµРІР°СЏ", adapt:"РЈР·РєРёР№ С€Р°Рі" },
+  // Анти-повторные пары «верх + низ» (учитываются как низ при чередовании)
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Гоблет-присед и жим груди", adapt:"Лёгкий вес" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells","bodybar"], k:1, b:1, w:1, li:1, st:1, isCombo:true, splitTiming:false, base:"Румынская и тяга с паузой", adapt:"Меньший вес" },
+  { zone:"lower", phase:"combo", pairId:"lunge_press", blockHint:1, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Выпад назад и жим правая", adapt:"Без веса" },
+  { zone:"lower", phase:"combo", pairId:"lunge_press", blockHint:1, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Выпад назад и жим левая", adapt:"Без веса" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["band","kettlebell"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Сумо и разведение резинки", adapt:"Без резинки" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["step","band"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Зашагивание и тяга резинки", adapt:"Без тяги" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Мост и жим лёжа", adapt:"Меньший вес" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Присед и молотки", adapt:"Без веса" },
+  { zone:"lower", phase:"combo", pairId:"side_row", blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Боковой выпад и тяга правая", adapt:"Узкий шаг" },
+  { zone:"lower", phase:"combo", pairId:"side_row", blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Боковой выпад и тяга левая", adapt:"Узкий шаг" },
 
-  // Р•РґРёРЅС‹Р№ РЅРёР·: С‚СЏРіРё Рё С€Р°СЂРЅРёСЂС‹ (hinge)
-  { zone:"lower", phase:"hinge", pairId:"rdl_rot", blockHint:1, eq:["dumbbells","none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р СѓРјС‹РЅСЃРєР°СЏ РїСЂР°РІР°СЏ + СЂРѕС‚Р°С†РёСЏ", adapt:"РЎ РіР°РЅС‚РµР»СЊСЋ РёР»Рё Р±РµР·" },
-  { zone:"lower", phase:"hinge", pairId:"rdl_rot", blockHint:1, eq:["dumbbells","none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р СѓРјС‹РЅСЃРєР°СЏ Р»РµРІР°СЏ + СЂРѕС‚Р°С†РёСЏ", adapt:"РЎ РіР°РЅС‚РµР»СЊСЋ РёР»Рё Р±РµР·" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells","bodybar"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Р СѓРјС‹РЅСЃРєР°СЏ Рё С‚СЏРіР° Рє РїРѕСЏСЃСѓ", adapt:"РњРµРЅСЊС€РёР№ РІРµСЃ" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Р СѓРјС‹РЅСЃРєР°СЏ Рё СЂР°Р·РІРµРґРµРЅРёРµ СЂСѓРє", adapt:"Р‘РµР· РІРµСЃР°" },
-  { zone:"lower", phase:"hinge", pairId:"b_stance", blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Р СѓРјС‹РЅСЃРєР°СЏ B-stance РїСЂР°РІР°СЏ", adapt:"Р”РІРµ СЃС‚РѕРїС‹" },
-  { zone:"lower", phase:"hinge", pairId:"b_stance", blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Р СѓРјС‹РЅСЃРєР°СЏ B-stance Р»РµРІР°СЏ", adapt:"Р”РІРµ СЃС‚РѕРїС‹" },
-  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["bodybar"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Р“СѓРґ РјРѕРЅРёРЅРі + РїР°СѓР·Р° 2СЃ", adapt:"РњРµРЅСЊС€Р°СЏ Р°РјРїР»РёС‚СѓРґР°" },
-  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Р“СѓРґ РјРѕРЅРёРЅРі СЃ СЂРµР·РёРЅРєРѕР№", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Р“СѓРґ РјРѕРЅРёРЅРі СЃ РіР°РЅС‚РµР»СЊСЋ", adapt:"Р‘РµР· РІРµСЃР°" },
-  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["band","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Р“СѓРґ РјРѕРЅРёРЅРі РЅР° РєРѕР»РµРЅСЏС…", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["kettlebell","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"РЎС‚Р°РЅРѕРІР°СЏ С‚СЏРіР° СЃ РїРѕР»Р°", adapt:"РћС‚ СЃС‚РµРїР°" },
-  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["bodybar"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"РњС‘СЂС‚РІР°СЏ С‚СЏРіР° СЃ Р±РѕРґРёР±Р°СЂРѕРј", adapt:"РњРµРЅСЊС€РёР№ РІРµСЃ" },
-  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["kettlebell"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"РўСЏРіР° СЃСѓРјРѕ СЃ РіРёСЂРµР№", adapt:"РЈР·РєРёР№ С…РІР°С‚" },
-  { zone:"lower", phase:"hinge", pairId:"sl_hinge", blockHint:1, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"РќР°РєР»РѕРЅ РЅР° 1 РЅРѕРіРµ РїСЂР°РІР°СЏ", adapt:"РћРїРѕСЂР° РЅРѕСЃРєРѕРј" },
-  { zone:"lower", phase:"hinge", pairId:"sl_hinge", blockHint:1, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"РќР°РєР»РѕРЅ РЅР° 1 РЅРѕРіРµ Р»РµРІР°СЏ", adapt:"РћРїРѕСЂР° РЅРѕСЃРєРѕРј" },
-  { zone:"lower", phase:"hinge", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:false, base:"РЎРіРёР±Р°РЅРёРµ РіРѕР»РµРЅРё Р»С‘Р¶Р°", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"hinge", pairId:null, blockHint:3, eq:["mat"], k:1, b:1, w:0, li:1, st:0, isCombo:false, splitTiming:false, base:"РЎРіРёР±Р°РЅРёРµ РіРѕР»РµРЅРё СЃ С„РёС‚Р±РѕР»РѕРј", adapt:"РњРµРЅСЊС€Рµ РїРѕРІС‚РѕСЂРѕРІ" },
+  // Единый низ: тяги и шарниры (hinge)
+  { zone:"lower", phase:"hinge", pairId:"rdl_rot", blockHint:1, eq:["dumbbells","none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Румынская правая + ротация", adapt:"С гантелью или без" },
+  { zone:"lower", phase:"hinge", pairId:"rdl_rot", blockHint:1, eq:["dumbbells","none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Румынская левая + ротация", adapt:"С гантелью или без" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells","bodybar"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Румынская и тяга к поясу", adapt:"Меньший вес" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Румынская и разведение рук", adapt:"Без веса" },
+  { zone:"lower", phase:"hinge", pairId:"b_stance", blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Румынская B-stance правая", adapt:"Две стопы" },
+  { zone:"lower", phase:"hinge", pairId:"b_stance", blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Румынская B-stance левая", adapt:"Две стопы" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["bodybar"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Гуд монинг + пауза 2с", adapt:"Меньшая амплитуда" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Гуд монинг с резинкой", adapt:"Без резинки" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Гуд монинг с гантелью", adapt:"Без веса" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["band","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Гуд монинг на коленях", adapt:"Без резинки" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["kettlebell","dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Становая тяга с пола", adapt:"От степа" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["bodybar"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Мёртвая тяга с бодибаром", adapt:"Меньший вес" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:1, eq:["kettlebell"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Тяга сумо с гирей", adapt:"Узкий хват" },
+  { zone:"lower", phase:"hinge", pairId:"sl_hinge", blockHint:1, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Наклон на 1 ноге правая", adapt:"Опора носком" },
+  { zone:"lower", phase:"hinge", pairId:"sl_hinge", blockHint:1, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Наклон на 1 ноге левая", adapt:"Опора носком" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:false, base:"Сгибание голени лёжа", adapt:"Без резинки" },
+  { zone:"lower", phase:"hinge", pairId:null, blockHint:3, eq:["mat"], k:1, b:1, w:0, li:1, st:0, isCombo:false, splitTiming:false, base:"Сгибание голени с фитболом", adapt:"Меньше повторов" },
 
-  // Р•РґРёРЅС‹Р№ РЅРёР·: РёР·РѕР»СЏС†РёСЏ, РјРѕСЃС‚С‹ Рё РґРѕР±РёРІРєР° (iso / combo)
-  { zone:"lower", phase:"iso", pairId:null, blockHint:1, eq:["mat","dumbbells"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"РЇРіРѕРґРёС‡РЅС‹Р№ РјРѕСЃС‚ + РїР°СѓР·Р° 3СЃ", adapt:"Р‘РµР· РІРµСЃР°" },
-  { zone:"lower", phase:"iso", pairId:"bridge_1", blockHint:1, eq:["mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"РњРѕСЃС‚ РЅР° 1 РЅРѕРіРµ РїСЂР°РІР°СЏ 20СЃ", adapt:"Р”РІРµ СЃС‚РѕРїС‹" },
-  { zone:"lower", phase:"iso", pairId:"bridge_1", blockHint:1, eq:["mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"РњРѕСЃС‚ РЅР° 1 РЅРѕРіРµ Р»РµРІР°СЏ 20СЃ", adapt:"Р”РІРµ СЃС‚РѕРїС‹" },
-  { zone:"lower", phase:"iso", pairId:"ht_1", blockHint:1, eq:["step","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"РҐРёРї-С‚СЂР°СЃС‚ 1 РЅРѕРіР° РїСЂР°РІР°СЏ", adapt:"Р”РІРµ СЃС‚РѕРїС‹" },
-  { zone:"lower", phase:"iso", pairId:"ht_1", blockHint:1, eq:["step","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"РҐРёРї-С‚СЂР°СЃС‚ 1 РЅРѕРіР° Р»РµРІР°СЏ", adapt:"Р”РІРµ СЃС‚РѕРїС‹" },
-  { zone:"lower", phase:"iso", pairId:null, blockHint:1, eq:["step","band"], k:1, b:1, w:1, li:1, st:1, isCombo:true, splitTiming:false, base:"РҐРёРї-С‚СЂР°СЃС‚ + РёР·РѕРјРµС‚СЂРёСЏ СЂРµР·РёРЅРєРё", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РњРѕСЃС‚ + 3 СЂР°Р·РІРµРґРµРЅРёСЏ", adapt:"РЎРЅСЏС‚СЊ СЂРµР·РёРЅРєСѓ" },
-  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"РњРѕСЃС‚ + РёР·РѕРјРµС‚СЂРёСЏ 25СЃ", adapt:"РњРµРЅСЊС€Рµ РІСЂРµРјСЏ" },
-  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"РџСѓР»СЊСЃ РІ РІРµСЂС…РЅРёС… 20% РјРѕСЃС‚Р°", adapt:"РљР»Р°СЃСЃРёС‡РµСЃРєРёР№ РјРѕСЃС‚" },
-  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Р›СЏРіСѓС€РєР° (frog pump) РїСѓР»СЊСЃ", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:3, eq:["step","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РњРѕСЃС‚ РЅР° СЃС‚РµРїРµ + С€Р°РіРё", adapt:"Р‘РµР· С€Р°РіРѕРІ" },
-  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"РџРѕРґСЉС‘Рј С‚Р°Р·Р° СЃ СЂРµР·РёРЅРѕР№", adapt:"РЎРЅСЏС‚СЊ СЂРµР·РёРЅРєСѓ" },
-  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["step","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"РћР±СЂР°С‚РЅР°СЏ РіРёРїРµСЂСЌРєСЃС‚РµРЅР·РёСЏ", adapt:"РЈРјРµРЅСЊС€РёС‚СЊ Р°РјРїР»РёС‚СѓРґСѓ" },
-  { zone:"lower", phase:"combo", pairId:"abd_back_side", blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"РћС‚РІРµРґРµРЅРёРµ РЅР°Р·Р°Рґ/РІР±РѕРє РїСЂР°РІР°СЏ", adapt:"РЎРЅСЏС‚СЊ СЂРµР·РёРЅРєСѓ" },
-  { zone:"lower", phase:"combo", pairId:"abd_back_side", blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"РћС‚РІРµРґРµРЅРёРµ РЅР°Р·Р°Рґ/РІР±РѕРє Р»РµРІР°СЏ", adapt:"РЎРЅСЏС‚СЊ СЂРµР·РёРЅРєСѓ" },
-  { zone:"lower", phase:"combo", pairId:"quad_pulse", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, base:"РћС‚РІРµРґРµРЅРёРµ + 2 РїСЂСѓР¶РёРЅС‹ РїСЂР°РІР°СЏ", adapt:"Р‘РµР· РїСЂСѓР¶РёРЅ" },
-  { zone:"lower", phase:"combo", pairId:"quad_pulse", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, base:"РћС‚РІРµРґРµРЅРёРµ + 2 РїСЂСѓР¶РёРЅС‹ Р»РµРІР°СЏ", adapt:"Р‘РµР· РїСЂСѓР¶РёРЅ" },
-  { zone:"lower", phase:"combo", pairId:"fire_ext", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, base:"Р“РёРґСЂР°РЅС‚ + РІС‹РїСЂСЏРјР»РµРЅРёРµ РїСЂР°РІР°СЏ", adapt:"РўРѕР»СЊРєРѕ РіРёРґСЂР°РЅС‚" },
-  { zone:"lower", phase:"combo", pairId:"fire_ext", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, base:"Р“РёРґСЂР°РЅС‚ + РІС‹РїСЂСЏРјР»РµРЅРёРµ Р»РµРІР°СЏ", adapt:"РўРѕР»СЊРєРѕ РіРёРґСЂР°РЅС‚" },
-  { zone:"lower", phase:"iso", pairId:"clam_side", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:true, base:"Р Р°РєСѓС€РєР° РІ Р±РѕРєРѕРІРѕР№ РїР»Р°РЅРєРµ РїСЂР°РІ", adapt:"РЎ РєРѕР»РµРЅР°" },
-  { zone:"lower", phase:"iso", pairId:"clam_side", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:true, base:"Р Р°РєСѓС€РєР° РІ Р±РѕРєРѕРІРѕР№ РїР»Р°РЅРєРµ Р»РµРІ", adapt:"РЎ РєРѕР»РµРЅР°" },
-  { zone:"lower", phase:"iso", pairId:"prone_ext", blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Р Р°Р·РіРёР±Р°РЅРёРµ Р±РµРґСЂР° Р»С‘Р¶Р° РїСЂР°РІР°СЏ", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"iso", pairId:"prone_ext", blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Р Р°Р·РіРёР±Р°РЅРёРµ Р±РµРґСЂР° Р»С‘Р¶Р° Р»РµРІР°СЏ", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"iso", pairId:"stand_back", blockHint:3, eq:["none","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"РњР°С…Рё РЅР°Р·Р°Рґ СЃС‚РѕСЏ РїСЂР°РІР°СЏ", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"iso", pairId:"stand_back", blockHint:3, eq:["none","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"РњР°С…Рё РЅР°Р·Р°Рґ СЃС‚РѕСЏ Р»РµРІР°СЏ", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"iso", pairId:"stand_side", blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"РћС‚РІРµРґРµРЅРёРµ РІР±РѕРє СЃС‚РѕСЏ РїСЂР°РІР°СЏ", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"iso", pairId:"stand_side", blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"РћС‚РІРµРґРµРЅРёРµ РІР±РѕРє СЃС‚РѕСЏ Р»РµРІР°СЏ", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"РљСЂР°Р±РёРє 2 РІРїСЂР°РІРѕ / 2 РІР»РµРІРѕ", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"РњРѕРЅСЃС‚СЂ-РІРѕРє СЃ СЂРµР·РёРЅРєРѕР№", adapt:"РЈР·РєРёР№ С€Р°Рі" },
-  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Р‘РѕРєРѕРІС‹Рµ С€Р°РіРё РІ РїРѕР»СѓРїСЂРёСЃРµРґРµ", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"lower", phase:"combo", pairId:null, blockHint:3, eq:["band"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"3 РїСѓР»СЊСЃР° Рё 3 СЂР°Р·РІРµРґРµРЅРёСЏ", adapt:"Р‘РµР· РїСѓР»СЊСЃР°" },
-  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"РЁР°РіРё СЃРёРґСЏ СЃ СЂРµР·РёРЅРєРѕР№ 8/8", adapt:"РЎРЅСЏС‚СЊ СЂРµР·РёРЅРєСѓ" },
-  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["step"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"РџРѕРґСЉС‘Рј РЅР° РЅРѕСЃРєРё РЅР° СЃС‚РµРїРµ", adapt:"РЎ РїРѕР»Р°" },
+  // Единый низ: изоляция, мосты и добивка (iso / combo)
+  { zone:"lower", phase:"iso", pairId:null, blockHint:1, eq:["mat","dumbbells"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Ягодичный мост + пауза 3с", adapt:"Без веса" },
+  { zone:"lower", phase:"iso", pairId:"bridge_1", blockHint:1, eq:["mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Мост на 1 ноге правая 20с", adapt:"Две стопы" },
+  { zone:"lower", phase:"iso", pairId:"bridge_1", blockHint:1, eq:["mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Мост на 1 ноге левая 20с", adapt:"Две стопы" },
+  { zone:"lower", phase:"iso", pairId:"ht_1", blockHint:1, eq:["step","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Хип-траст 1 нога правая", adapt:"Две стопы" },
+  { zone:"lower", phase:"iso", pairId:"ht_1", blockHint:1, eq:["step","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Хип-траст 1 нога левая", adapt:"Две стопы" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:1, eq:["step","band"], k:1, b:1, w:1, li:1, st:1, isCombo:true, splitTiming:false, base:"Хип-траст + изометрия резинки", adapt:"Без резинки" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Мост + 3 разведения", adapt:"Снять резинку" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Мост + изометрия 25с", adapt:"Меньше время" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Пульс в верхних 20% моста", adapt:"Классический мост" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Лягушка (frog pump) пульс", adapt:"Без резинки" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:3, eq:["step","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Мост на степе + шаги", adapt:"Без шагов" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Подъём таза с резиной", adapt:"Снять резинку" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["step","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Обратная гиперэкстензия", adapt:"Уменьшить амплитуду" },
+  { zone:"lower", phase:"combo", pairId:"abd_back_side", blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Отведение назад/вбок правая", adapt:"Снять резинку" },
+  { zone:"lower", phase:"combo", pairId:"abd_back_side", blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Отведение назад/вбок левая", adapt:"Снять резинку" },
+  { zone:"lower", phase:"combo", pairId:"quad_pulse", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, base:"Отведение + 2 пружины правая", adapt:"Без пружин" },
+  { zone:"lower", phase:"combo", pairId:"quad_pulse", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, base:"Отведение + 2 пружины левая", adapt:"Без пружин" },
+  { zone:"lower", phase:"combo", pairId:"fire_ext", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, base:"Гидрант + выпрямление правая", adapt:"Только гидрант" },
+  { zone:"lower", phase:"combo", pairId:"fire_ext", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:true, base:"Гидрант + выпрямление левая", adapt:"Только гидрант" },
+  { zone:"lower", phase:"iso", pairId:"clam_side", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:true, base:"Ракушка в боковой планке прав", adapt:"С колена" },
+  { zone:"lower", phase:"iso", pairId:"clam_side", blockHint:3, eq:["mat","band"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:true, base:"Ракушка в боковой планке лев", adapt:"С колена" },
+  { zone:"lower", phase:"iso", pairId:"prone_ext", blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Разгибание бедра лёжа правая", adapt:"Без резинки" },
+  { zone:"lower", phase:"iso", pairId:"prone_ext", blockHint:3, eq:["mat","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Разгибание бедра лёжа левая", adapt:"Без резинки" },
+  { zone:"lower", phase:"iso", pairId:"stand_back", blockHint:3, eq:["none","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Махи назад стоя правая", adapt:"Без резинки" },
+  { zone:"lower", phase:"iso", pairId:"stand_back", blockHint:3, eq:["none","band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Махи назад стоя левая", adapt:"Без резинки" },
+  { zone:"lower", phase:"iso", pairId:"stand_side", blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Отведение вбок стоя правая", adapt:"Без резинки" },
+  { zone:"lower", phase:"iso", pairId:"stand_side", blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Отведение вбок стоя левая", adapt:"Без резинки" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Крабик 2 вправо / 2 влево", adapt:"Без резинки" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Монстр-вок с резинкой", adapt:"Узкий шаг" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:0, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Боковые шаги в полуприседе", adapt:"Без резинки" },
+  { zone:"lower", phase:"combo", pairId:null, blockHint:3, eq:["band"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"3 пульса и 3 разведения", adapt:"Без пульса" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Шаги сидя с резинкой 8/8", adapt:"Снять резинку" },
+  { zone:"lower", phase:"iso", pairId:null, blockHint:3, eq:["step"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Подъём на носки на степе", adapt:"С пола" },
 
-  // Р’РµСЂС… С‚РµР»Р°
-  { zone:"upper", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:0, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РўСЏРіР° Рё СЂР°Р·РіРёР±Р°РЅРёРµ С‚СЂРёС†РµРїСЃР°", adapt:"РњРµРЅСЊС€РёР№ РІРµСЃ" },
-  { zone:"upper", phase:"combo", pairId:"row_rot", blockHint:1, eq:["dumbbells","kettlebell"], k:1, b:0, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"РўСЏРіР° Рё РїРѕРІРѕСЂРѕС‚ РїСЂР°РІР°СЏ", adapt:"Р‘РµР· РїРѕРІРѕСЂРѕС‚Р°" },
-  { zone:"upper", phase:"combo", pairId:"row_rot", blockHint:1, eq:["dumbbells","kettlebell"], k:1, b:0, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"РўСЏРіР° Рё РїРѕРІРѕСЂРѕС‚ Р»РµРІР°СЏ", adapt:"Р‘РµР· РїРѕРІРѕСЂРѕС‚Р°" },
-  { zone:"upper", phase:"compound", pairId:null, blockHint:1, eq:["bodybar"], k:1, b:0, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"РўСЏРіР° Р±РѕРґРёР±Р°СЂР° РѕР±СЂР°С‚РЅС‹Рј С…РІР°С‚РѕРј", adapt:"РњРµРЅСЊС€РёР№ РІРµСЃ" },
-  { zone:"upper", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"РўСЏРіР° СЂРµР·РёРЅРєРё Рё Р»РѕРїР°С‚РєРё 2СЃ", adapt:"Р›С‘РіРєР°СЏ СЂРµР·РёРЅРєР°" },
-  { zone:"upper", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Р¤РµР№СЃ-РїСѓР»Р» СЃ СЂРµР·РёРЅРєРѕР№", adapt:"Р‘РµР· РїР°СѓР·С‹" },
-  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Р Р°Р·РІРµРґРµРЅРёРµ РіСЂСѓРґРё Рё Y РІРІРµСЂС…", adapt:"Р‘РµР· РїРѕРґСЉС‘РјР°" },
-  { zone:"upper", phase:"iso", pairId:null, blockHint:1, eq:["mat","none"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Y-T-W СЂР°Р·РІРµРґРµРЅРёСЏ Р»С‘Р¶Р°", adapt:"РњРµРЅСЊС€Рµ РїРѕРІС‚РѕСЂРѕРІ" },
-  { zone:"upper", phase:"iso", pairId:null, blockHint:1, eq:["bodybar","dumbbells"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"РЁСЂР°РіРё + РїР°СѓР·Р° 2СЃ", adapt:"Р‘РµР· РїР°СѓР·С‹" },
-  { zone:"upper", phase:"compound", pairId:null, blockHint:1, eq:["dumbbells","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Р–РёРј Р»С‘Р¶Р° Рё СЃРІРµРґРµРЅРёРµ", adapt:"РњРµРЅСЊС€РёР№ РІРµСЃ" },
-  { zone:"upper", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells","medball","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РџСѓР»Р»РѕРІРµСЂ Рё Р¶РёРј РіСЂСѓРґРё", adapt:"Р›С‘РіРєРёР№ РІРµСЃ" },
-  { zone:"upper", phase:"iso", pairId:null, blockHint:1, eq:["dumbbells","mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Р Р°Р·РІРѕРґРєР° Р»С‘Р¶Р° СЃ РїР°СѓР·РѕР№", adapt:"РњРµРЅСЊС€Р°СЏ Р°РјРїР»РёС‚СѓРґР°" },
-  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РЎРІРµРґРµРЅРёРµ СЂРµР·РёРЅРєРё Рё РїСѓР»СЊСЃ", adapt:"Р‘РµР· РїСѓР»СЊСЃР°" },
-  { zone:"upper", phase:"compound", pairId:null, blockHint:1, eq:["mat","none"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:false, base:"РћС‚Р¶РёРјР°РЅРёСЏ СЃ РєРѕР»РµРЅ РЅРµРіР°С‚РёРІ 3СЃ", adapt:"РћС‚ СЃС‚РµРЅС‹/СЃС‚РµРїР°" },
-  { zone:"upper", phase:"iso", pairId:null, blockHint:3, eq:["mat","none"], k:1, b:1, w:0, li:1, st:0, isCombo:false, splitTiming:false, base:"РџРѕР»-РѕС‚Р¶РёРјР°РЅРёСЏ РїСѓР»СЊСЃ", adapt:"РЎ РєРѕР»РµРЅ" },
-  { zone:"upper", phase:"combo", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"РћС‚Р¶РёРјР°РЅРёСЏ РѕС‚ СЃС‚РµРїР° Рё РїР»Р°РЅРєР°", adapt:"РЎ РєРѕР»РµРЅ" },
-  { zone:"upper", phase:"compound", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Р–РёРј РђСЂРЅРѕР»СЊРґР° СЃ РїР°СѓР·РѕР№", adapt:"Р›С‘РіРєРёР№ РІРµСЃ" },
-  { zone:"upper", phase:"compound", pairId:"kb_press", blockHint:1, eq:["kettlebell"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Р–РёРј РіРёСЂРё 1 СЂСѓРєРѕР№ РїСЂР°РІР°СЏ", adapt:"РњРµРЅСЊС€РёР№ РІРµСЃ" },
-  { zone:"upper", phase:"compound", pairId:"kb_press", blockHint:1, eq:["kettlebell"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Р–РёРј РіРёСЂРё 1 СЂСѓРєРѕР№ Р»РµРІР°СЏ", adapt:"РњРµРЅСЊС€РёР№ РІРµСЃ" },
-  { zone:"upper", phase:"combo", pairId:null, blockHint:1, eq:["bodybar"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РџСЂРѕС‚СЏР¶РєР° Р±Р°СЂР° Рё Р¶РёРј", adapt:"Р›С‘РіРєРёР№ Р±Р°СЂ" },
-  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РњР°С…Рё РІ СЃС‚РѕСЂРѕРЅС‹ Рё РІРїРµСЂС‘Рґ", adapt:"РњРµРЅСЊС€РёР№ РІРµСЃ" },
-  { zone:"upper", phase:"iso", pairId:null, blockHint:3, eq:["dumbbells","band"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Р—Р°РґРЅСЏСЏ РґРµР»СЊС‚Р° + СЃС‚Р°С‚РёРєР°", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"upper", phase:"iso", pairId:null, blockHint:3, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"РЈРґРµСЂР¶Р°РЅРёРµ РіР°РЅС‚РµР»РµР№ РІ СЃС‚РѕСЂРѕРЅС‹", adapt:"РњРµРЅСЊС€Рµ РІСЂРµРјСЏ" },
-  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["dumbbells","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Р‘РёС†РµРїСЃ Рё РјРѕР»РѕС‚РєРё", adapt:"Р›С‘РіРєРёР№ РІРµСЃ" },
-  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:1, isCombo:true, splitTiming:false, base:"Р‘РёС†РµРїСЃ СЃ СЂРµР·РёРЅРєРѕР№ 90В°", adapt:"Р‘РµР· РїР°СѓР·С‹" },
-  { zone:"upper", phase:"iso", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Р¤СЂР°РЅС†СѓР·СЃРєРёР№ Р¶РёРј РґРІСѓРјСЏ СЂСѓРєР°РјРё", adapt:"Р›С‘РіРєРёР№ РІРµСЃ" },
-  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["dumbbells","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Р¤СЂР°РЅС†СѓР·СЃРєРёР№ Рё СЂР°Р·РіРёР±Р°РЅРёРµ", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["step"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"РћР±СЂР°С‚РЅС‹Рµ РѕС‚Р¶РёРјР°РЅРёСЏ Рё С‚Р°Р·", adapt:"РљРѕР»РµРЅРё СЃРѕРіРЅСѓС‚С‹" },
-  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["dumbbells","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РџР°РјРїРёРЅРі СЂСѓРє СЃСѓРїРµСЂСЃРµС‚", adapt:"Р›С‘РіРєРёР№ РІРµСЃ" },
-  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"3 РІРѕР»РЅС‹ РјР°С…РѕРІ РїР»РµС‡", adapt:"Р‘РµР· РЅР°РєР»РѕРЅР°" },
+  // Верх тела
+  { zone:"upper", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:0, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Тяга и разгибание трицепса", adapt:"Меньший вес" },
+  { zone:"upper", phase:"combo", pairId:"row_rot", blockHint:1, eq:["dumbbells","kettlebell"], k:1, b:0, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Тяга и поворот правая", adapt:"Без поворота" },
+  { zone:"upper", phase:"combo", pairId:"row_rot", blockHint:1, eq:["dumbbells","kettlebell"], k:1, b:0, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Тяга и поворот левая", adapt:"Без поворота" },
+  { zone:"upper", phase:"compound", pairId:null, blockHint:1, eq:["bodybar"], k:1, b:0, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Тяга бодибара обратным хватом", adapt:"Меньший вес" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Тяга резинки и лопатки 2с", adapt:"Лёгкая резинка" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Фейс-пулл с резинкой", adapt:"Без паузы" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Разведение груди и Y вверх", adapt:"Без подъёма" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:1, eq:["mat","none"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Y-T-W разведения лёжа", adapt:"Меньше повторов" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:1, eq:["bodybar","dumbbells"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Шраги + пауза 2с", adapt:"Без паузы" },
+  { zone:"upper", phase:"compound", pairId:null, blockHint:1, eq:["dumbbells","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Жим лёжа и сведение", adapt:"Меньший вес" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:1, eq:["dumbbells","medball","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Пулловер и жим груди", adapt:"Лёгкий вес" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:1, eq:["dumbbells","mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Разводка лёжа с паузой", adapt:"Меньшая амплитуда" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Сведение резинки и пульс", adapt:"Без пульса" },
+  { zone:"upper", phase:"compound", pairId:null, blockHint:1, eq:["mat","none"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:false, base:"Отжимания с колен негатив 3с", adapt:"От стены/степа" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:3, eq:["mat","none"], k:1, b:1, w:0, li:1, st:0, isCombo:false, splitTiming:false, base:"Пол-отжимания пульс", adapt:"С колен" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Отжимания от степа и планка", adapt:"С колен" },
+  { zone:"upper", phase:"compound", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Жим Арнольда с паузой", adapt:"Лёгкий вес" },
+  { zone:"upper", phase:"compound", pairId:"kb_press", blockHint:1, eq:["kettlebell"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Жим гири 1 рукой правая", adapt:"Меньший вес" },
+  { zone:"upper", phase:"compound", pairId:"kb_press", blockHint:1, eq:["kettlebell"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Жим гири 1 рукой левая", adapt:"Меньший вес" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:1, eq:["bodybar"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Протяжка бара и жим", adapt:"Лёгкий бар" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Махи в стороны и вперёд", adapt:"Меньший вес" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:3, eq:["dumbbells","band"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Задняя дельта + статика", adapt:"Без резинки" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:3, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Удержание гантелей в стороны", adapt:"Меньше время" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["dumbbells","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Бицепс и молотки", adapt:"Лёгкий вес" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["band"], k:1, b:1, w:1, li:1, st:1, isCombo:true, splitTiming:false, base:"Бицепс с резинкой 90°", adapt:"Без паузы" },
+  { zone:"upper", phase:"iso", pairId:null, blockHint:1, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Французский жим двумя руками", adapt:"Лёгкий вес" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["dumbbells","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Французский и разгибание", adapt:"Без резинки" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["step"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Обратные отжимания и таз", adapt:"Колени согнуты" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["dumbbells","band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Пампинг рук суперсет", adapt:"Лёгкий вес" },
+  { zone:"upper", phase:"combo", pairId:null, blockHint:3, eq:["dumbbells"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"3 волны махов плеч", adapt:"Без наклона" },
 
-  // РљРѕСЂ Рё Р°РЅС‚РёСЂРѕС‚Р°С†РёСЏ
-  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"РџР»Р°РЅРєР°, РїР»РµС‡Рё Рё РґР¶РµРє", adapt:"Р‘РµР· РїСЂС‹Р¶РєР°" },
-  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["mat","band"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"РњРµРґРІРµРґСЊ Рё СЂР°Р·РІРµРґРµРЅРёРµ РЅРѕРі", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"РњРµРґРІРµР¶СЊСЏ РїРѕС…РѕРґРєР°", adapt:"РљРѕСЂРѕС‚РєРёР№ С€Р°Рі" },
-  { zone:"core", phase:"iso", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:false, base:"РџР»Р°РЅРєР° Рё РїРµСЂРµРЅРѕСЃ РІРµСЃР°", adapt:"РЎС‚Р°С‚РёРєР°" },
-  { zone:"core", phase:"iso", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:true, base:"РџР»Р°РЅРєР° Рё РѕС‚СЂС‹РІ СЃС‚РѕРї", adapt:"РЎС‚Р°С‚РёРєР°" },
-  { zone:"core", phase:"combo", pairId:"side_plank", blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:true, splitTiming:true, base:"Р‘РѕРєРѕРІР°СЏ РїР»Р°РЅРєР° Рё СЃРєСЂСѓС‚РєР° РїСЂР°РІ", adapt:"РЎ РєРѕР»РµРЅР°" },
-  { zone:"core", phase:"combo", pairId:"side_plank", blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:true, splitTiming:true, base:"Р‘РѕРєРѕРІР°СЏ РїР»Р°РЅРєР° Рё СЃРєСЂСѓС‚РєР° Р»РµРІ", adapt:"РЎ РєРѕР»РµРЅР°" },
-  { zone:"core", phase:"iso", pairId:"side_knee", blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:true, base:"Р‘РѕРєРѕРІР°СЏ РїР»Р°РЅРєР° СЃ РєРѕР»РµРЅР° РїСЂР°РІ", adapt:"РњРµРЅСЊС€Рµ РІСЂРµРјСЏ" },
-  { zone:"core", phase:"iso", pairId:"side_knee", blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:true, base:"Р‘РѕРєРѕРІР°СЏ РїР»Р°РЅРєР° СЃ РєРѕР»РµРЅР° Р»РµРІ", adapt:"РњРµРЅСЊС€Рµ РІСЂРµРјСЏ" },
-  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РџРѕРґСЉС‘Рј РєРѕСЂРїСѓСЃР° Рё СЃРєСЂСѓС‚РєРё", adapt:"Р‘РµР· РіР°РЅС‚РµР»Рё" },
-  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р“Р°РЅС‚РµР»СЊ РІРІРµСЂС… Рё РѕРїСѓСЃРєР°РЅРёРµ РЅРѕРі", adapt:"РљРѕР»РµРЅРё СЃРѕРіРЅСѓС‚С‹" },
-  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["bodybar","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"РЎРєСЂСѓС‚РєР° СЃ Р±Р°СЂРѕРј Рё РЅРѕРіРё", adapt:"Р‘РµР· Р±Р°СЂР°" },
-  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["bodybar","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Р”РёР°РіРѕРЅР°Р»Рё СЃ Р±РѕРґРёР±Р°СЂРѕРј", adapt:"Р‘РµР· Р±Р°СЂР°" },
-  { zone:"core", phase:"iso", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"РњС‘СЂС‚РІС‹Р№ Р¶СѓРє СЃ РїР°СѓР·РѕР№", adapt:"РњРµРЅСЊС€Рµ Р°РјРїР»РёС‚СѓРґР°" },
-  { zone:"core", phase:"iso", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Р›РѕРґРѕС‡РєР° Рё РїРѕРєР°С‡РёРІР°РЅРёСЏ", adapt:"РЎС‚Р°С‚РёРєР°" },
-  { zone:"core", phase:"iso", pairId:null, blockHint:3, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"РЎРєСЂСѓС‡РёРІР°РЅРёСЏ СЃ РїР°СѓР·РѕР№", adapt:"Р‘РµР· РїР°СѓР·С‹" },
-  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Р’РµР»РѕСЃРёРїРµРґ РІ РєРѕРЅС‚СЂРѕР»Рµ", adapt:"РњРµРґР»РµРЅРЅРµРµ" },
-  { zone:"core", phase:"iso", pairId:null, blockHint:3, eq:["mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"РљР°СЃР°РЅРёРµ РїСЏС‚РѕРє Р»С‘Р¶Р°", adapt:"РњРµРґР»РµРЅРЅРµРµ" },
-  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["medball","dumbbells","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Р СѓСЃСЃРєРёР№ С‚РІРёСЃС‚", adapt:"Р‘РµР· РІРµСЃР°" },
-  { zone:"core", phase:"iso", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"РќРѕР¶РЅРёС†С‹ Р»С‘Р¶Р°", adapt:"Р’С‹СЃРѕРєРёР№ СѓРіРѕР»" },
-  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"РџР°Р»Р»РѕС„-РїСЂРµСЃСЃ Рё РІС‹РїР°Рґ", adapt:"Р‘РµР· РІС‹РїР°РґР°" },
-  { zone:"core", phase:"combo", pairId:null, blockHint:3, eq:["medball","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РЎРєР»Р°РґРєР° СЃ РјРµРґР±РѕР»РѕРј", adapt:"Р‘РµР· РјРµРґР±РѕР»Р°" },
-  { zone:"core", phase:"combo", pairId:null, blockHint:3, eq:["mat"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"РџР»Р°РЅРєР°-РјРµРґРІРµРґСЊ РјРёРєСЂРѕ-С€Р°РіРё", adapt:"РЎС‚Р°С‚РёРєР°" },
+  // Кор и антиротация
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Планка, плечи и джек", adapt:"Без прыжка" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["mat","band"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Медведь и разведение ног", adapt:"Без резинки" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Медвежья походка", adapt:"Короткий шаг" },
+  { zone:"core", phase:"iso", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:false, base:"Планка и перенос веса", adapt:"Статика" },
+  { zone:"core", phase:"iso", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:true, base:"Планка и отрыв стоп", adapt:"Статика" },
+  { zone:"core", phase:"combo", pairId:"side_plank", blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:true, splitTiming:true, base:"Боковая планка и скрутка прав", adapt:"С колена" },
+  { zone:"core", phase:"combo", pairId:"side_plank", blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:true, splitTiming:true, base:"Боковая планка и скрутка лев", adapt:"С колена" },
+  { zone:"core", phase:"iso", pairId:"side_knee", blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:true, base:"Боковая планка с колена прав", adapt:"Меньше время" },
+  { zone:"core", phase:"iso", pairId:"side_knee", blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:true, base:"Боковая планка с колена лев", adapt:"Меньше время" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Подъём корпуса и скрутки", adapt:"Без гантели" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Гантель вверх и опускание ног", adapt:"Колени согнуты" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["bodybar","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Скрутка с баром и ноги", adapt:"Без бара" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["bodybar","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Диагонали с бодибаром", adapt:"Без бара" },
+  { zone:"core", phase:"iso", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Мёртвый жук с паузой", adapt:"Меньше амплитуда" },
+  { zone:"core", phase:"iso", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Лодочка и покачивания", adapt:"Статика" },
+  { zone:"core", phase:"iso", pairId:null, blockHint:3, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Скручивания с паузой", adapt:"Без паузы" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Велосипед в контроле", adapt:"Медленнее" },
+  { zone:"core", phase:"iso", pairId:null, blockHint:3, eq:["mat"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Касание пяток лёжа", adapt:"Медленнее" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["medball","dumbbells","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Русский твист", adapt:"Без веса" },
+  { zone:"core", phase:"iso", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Ножницы лёжа", adapt:"Высокий угол" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:2, eq:["band"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:true, base:"Паллоф-пресс и выпад", adapt:"Без выпада" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:3, eq:["medball","mat"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Складка с медболом", adapt:"Без медбола" },
+  { zone:"core", phase:"combo", pairId:null, blockHint:3, eq:["mat"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Планка-медведь микро-шаги", adapt:"Статика" },
 
-  // РљР°СЂРґРёРѕ, РєСЂРѕСЃСЃС„РёС‚, С‚Р°Р±Р°С‚Р° Рё СЃС‚РµРї
-  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["bodybar"], k:0, b:1, w:0, li:0, st:0, isCombo:true, splitTiming:false, base:"Р‘С‘СЂРїРё Рё РїСЂС‹Р¶РѕРє С‡РµСЂРµР· Р±Р°СЂ", adapt:"РџРµСЂРµС€Р°РіРЅСѓС‚СЊ" },
-  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Р‘С‘СЂРїРё С€Р°РіРѕРј Рё РѕС‚Р¶РёРјР°РЅРёРµ", adapt:"РЎ РєРѕР»РµРЅ" },
-  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["kettlebell"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РњР°С…Рё РіРёСЂРµР№ Рё 2 РїСѓР»СЊСЃР°", adapt:"Р‘РµР· РїСѓР»СЊСЃР°" },
-  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["kettlebell"], k:0, b:0, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"РЎРІРёРЅРіРё РіРёСЂРµР№ РІ С‚РµРјРїРµ", adapt:"РњРµРЅСЊС€РёР№ РІРµСЃ" },
-  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РўСЂР°СЃС‚РµСЂС‹ СЃ РіР°РЅС‚РµР»СЏРјРё", adapt:"Р‘РµР· РїСЂС‹Р¶РєР°" },
-  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["medball"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РЎР»СЌРј РјРµРґР±РѕР»Р° Рё С€Р°Рі", adapt:"Р‘РµР· СЃР»СЌРјР°" },
-  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"РЎРєР°Р»РѕР»Р°Р· Рё РїР»РµС‡Рё", adapt:"РњРµРґР»РµРЅРЅРµРµ" },
-  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"РљРѕРЅСЊРєРѕР±РµР¶РµС† Рё РєР°СЃР°РЅРёРµ", adapt:"Р‘РµР· РЅР°РєР»РѕРЅР°" },
-  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Р‘РѕРєСЃРµСЂСЃРєР°СЏ РґРІРѕР№РєР° Рё СѓРєР»РѕРЅ", adapt:"РЎСЂРµРґРЅРёР№ С‚РµРјРї" },
-  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["dumbbells","kettlebell"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Р¤РµСЂРјРµСЂСЃРєР°СЏ РїСЂРѕС…РѕРґРєР°", adapt:"Р›С‘РіРєРёР№ РІРµСЃ" },
-  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Р’С‹СЃРѕРєРѕРµ РїРѕРґРЅРёРјР°РЅРёРµ РєРѕР»РµРЅ", adapt:"РњР°СЂС€" },
-  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Р—Р°С…Р»С‘СЃС‚ РіРѕР»РµРЅРё", adapt:"РЁР°РіРѕРІС‹Р№" },
-  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РўР°Р±Р°С‚Р°: РїСЂРёСЃРµРґ-РїСѓР»СЊСЃ Рё РґР¶РµРє", adapt:"РЁР°РіРѕРІС‹Р№ РґР¶РµРє" },
-  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"РЈРєР»РѕРЅ Рё РїСЂСЏРјРѕР№ СѓРґР°СЂ", adapt:"РЎСЂРµРґРЅРёР№ С‚РµРјРї" },
-  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:0, li:1, st:0, isCombo:false, splitTiming:true, base:"Р”РёР°РіРѕРЅР°Р»СЊ РЅР° СЃС‚РµРїРµ", adapt:"Р‘РµР· РїСЂС‹Р¶РєР°" },
-  { zone:"cardio", phase:"flow", pairId:"k3", blockHint:2, eq:["step"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"РўСЂРё РєРѕР»РµРЅР° РЅР° СЃС‚РµРїРµ РїСЂР°РІР°СЏ", adapt:"1 РєРѕР»РµРЅРѕ" },
-  { zone:"cardio", phase:"flow", pairId:"k3", blockHint:2, eq:["step"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"РўСЂРё РєРѕР»РµРЅР° РЅР° СЃС‚РµРїРµ Р»РµРІР°СЏ", adapt:"1 РєРѕР»РµРЅРѕ" },
-  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Р’Рё-СЃС‚РµРї Рё РґР¶РµРє", adapt:"РЁР°РіРѕРІС‹Р№" },
-  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"РњР°СЏС‚РЅРёРє РІРѕРєСЂСѓРі СЃС‚РµРїР°", adapt:"РњРµРґР»РµРЅРЅРµРµ" },
-  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"РЁР°РіРѕРІС‹Р№ С‚РІРёСЃС‚ РЅР° СЃС‚РµРїРµ", adapt:"РќРёР·РєРёР№ РїСѓР»СЊСЃ" },
+  // Кардио, кроссфит, табата и степ
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["bodybar"], k:0, b:1, w:0, li:0, st:0, isCombo:true, splitTiming:false, base:"Бёрпи и прыжок через бар", adapt:"Перешагнуть" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Бёрпи шагом и отжимание", adapt:"С колен" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["kettlebell"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Махи гирей и 2 пульса", adapt:"Без пульса" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["kettlebell"], k:0, b:0, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Свинги гирей в темпе", adapt:"Меньший вес" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["dumbbells"], k:0, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Трастеры с гантелями", adapt:"Без прыжка" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["medball"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Слэм медбола и шаг", adapt:"Без слэма" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["mat"], k:1, b:1, w:0, li:1, st:0, isCombo:true, splitTiming:false, base:"Скалолаз и плечи", adapt:"Медленнее" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Конькобежец и касание", adapt:"Без наклона" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Боксерская двойка и уклон", adapt:"Средний темп" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["dumbbells","kettlebell"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Фермерская проходка", adapt:"Лёгкий вес" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Высокое поднимание колен", adapt:"Марш" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Захлёст голени", adapt:"Шаговый" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Табата: присед-пульс и джек", adapt:"Шаговый джек" },
+  { zone:"cardio", phase:"combo", pairId:null, blockHint:2, eq:["none"], k:1, b:1, w:1, li:1, st:0, isCombo:true, splitTiming:false, base:"Уклон и прямой удар", adapt:"Средний темп" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:0, li:1, st:0, isCombo:false, splitTiming:true, base:"Диагональ на степе", adapt:"Без прыжка" },
+  { zone:"cardio", phase:"flow", pairId:"k3", blockHint:2, eq:["step"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Три колена на степе правая", adapt:"1 колено" },
+  { zone:"cardio", phase:"flow", pairId:"k3", blockHint:2, eq:["step"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:true, base:"Три колена на степе левая", adapt:"1 колено" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Ви-степ и джек", adapt:"Шаговый" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Маятник вокруг степа", adapt:"Медленнее" },
+  { zone:"cardio", phase:"flow", pairId:null, blockHint:2, eq:["step"], k:1, b:1, w:1, li:1, st:0, isCombo:false, splitTiming:false, base:"Шаговый твист на степе", adapt:"Низкий пульс" },
 
-  // РњРѕР±РёР»СЊРЅРѕСЃС‚СЊ Рё Р·Р°РјРёРЅРєР°
-  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"РљРѕС€РєР°-РєРѕСЂРѕРІР° Рё РІРѕР»РЅР° С‚Р°Р·РѕРј", adapt:"РњСЏРіРєРѕ" },
-  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:false, base:"РЎРѕР±Р°РєР° РјРѕСЂРґРѕР№ РІРЅРёР·", adapt:"РљРѕР»РµРЅРё РјСЏРіРєРёРµ" },
-  { zone:"mobility", phase:"flow", pairId:"mob_lunge", blockHint:0, eq:["mat"], k:0, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Р’С‹РїР°Рґ Рё СЂРѕС‚Р°С†РёСЏ РїСЂР°РІР°СЏ", adapt:"РћРїРѕСЂР° РєРѕР»РµРЅР°" },
-  { zone:"mobility", phase:"flow", pairId:"mob_lunge", blockHint:0, eq:["mat"], k:0, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Р’С‹РїР°Рґ Рё СЂРѕС‚Р°С†РёСЏ Р»РµРІР°СЏ", adapt:"РћРїРѕСЂР° РєРѕР»РµРЅР°" },
-  { zone:"mobility", phase:"flow", pairId:"pigeon", blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"РџРѕР·Р° РіРѕР»СѓР±СЊ РїСЂР°РІР°СЏ", adapt:"РќР° СЃРїРёРЅРµ" },
-  { zone:"mobility", phase:"flow", pairId:"pigeon", blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"РџРѕР·Р° РіРѕР»СѓР±СЊ Р»РµРІР°СЏ", adapt:"РќР° СЃРїРёРЅРµ" },
-  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["band"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"РџСЂРѕРІРѕСЂРѕС‚С‹ СЃ СЂРµР·РёРЅРєРѕР№", adapt:"Р‘РµР· СЂРµР·РёРЅРєРё" },
-  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"РњСЏРіРєР°СЏ СЃРєСЂСѓС‚РєР° Р»С‘Р¶Р°", adapt:"Р”С‹С…Р°РЅРёРµ 4-4" },
-  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Р Р°СЃРєСЂС‹С‚РёРµ РіСЂСѓРґРЅРѕРіРѕ Р»С‘Р¶Р°", adapt:"РњРµРґР»РµРЅРЅРѕ" },
-  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"РќР°РєР»РѕРЅ Рє РїСЂСЏРјРѕР№ РЅРѕРіРµ", adapt:"РћРїРѕСЂР° СЂСѓРє" },
-  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["none"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"РљСЂСѓРіРё РїР»РµС‡Р°РјРё", adapt:"РњСЏРіРєРѕ" }
+  // Мобильность и заминка
+  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Кошка-корова и волна тазом", adapt:"Мягко" },
+  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["mat"], k:1, b:1, w:0, li:1, st:1, isCombo:false, splitTiming:false, base:"Собака мордой вниз", adapt:"Колени мягкие" },
+  { zone:"mobility", phase:"flow", pairId:"mob_lunge", blockHint:0, eq:["mat"], k:0, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Выпад и ротация правая", adapt:"Опора колена" },
+  { zone:"mobility", phase:"flow", pairId:"mob_lunge", blockHint:0, eq:["mat"], k:0, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Выпад и ротация левая", adapt:"Опора колена" },
+  { zone:"mobility", phase:"flow", pairId:"pigeon", blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Поза голубь правая", adapt:"На спине" },
+  { zone:"mobility", phase:"flow", pairId:"pigeon", blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Поза голубь левая", adapt:"На спине" },
+  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["band"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Провороты с резинкой", adapt:"Без резинки" },
+  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Мягкая скрутка лёжа", adapt:"Дыхание 4-4" },
+  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Раскрытие грудного лёжа", adapt:"Медленно" },
+  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["mat"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:true, base:"Наклон к прямой ноге", adapt:"Опора рук" },
+  { zone:"mobility", phase:"flow", pairId:null, blockHint:0, eq:["none"], k:1, b:1, w:1, li:1, st:1, isCombo:false, splitTiming:false, base:"Круги плечами", adapt:"Мягко" }
 ];
 
 const CATALOG = FULL_BANK.map((s, idx) => ({
@@ -628,7 +628,7 @@ const CATALOG = FULL_BANK.map((s, idx) => ({
   k: !!s.k, b: !!s.b, w: !!s.w, li: !!s.li, st: !!s.st,
   isCombo: !!s.isCombo,
   splitTiming: !!s.splitTiming,
-  adapt: s.adapt || "Р‘Р°Р·РѕРІС‹Р№ С‚РµРјРї"
+  adapt: s.adapt || "Базовый темп"
 }));
 
 function isLowerFocus(item) {
@@ -681,12 +681,12 @@ function shuffle(arr) {
 function toggleTheme() {
   const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", next);
-  document.getElementById("themeBtn").textContent = next === "dark" ? "вЂпёЏ" : "рџЊ™";
+  document.getElementById("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
   try { localStorage.setItem(THEME_KEY, next); } catch {}
 }
 function toggleAdapt() {
   showAdapt = !showAdapt;
-  document.getElementById("adaptToggleBtn").textContent = `РђРґР°РїС‚Р°С†РёРё: ${showAdapt ? "Р’РљР›" : "Р’Р«РљР›"}`;
+  document.getElementById("adaptToggleBtn").textContent = `Адаптации: ${showAdapt ? "ВКЛ" : "ВЫКЛ"}`;
   renderBuilder();
   renderLivePlan();
 }
@@ -699,14 +699,14 @@ function switchTab(name) {
 function onFormatChange() {
   const f = document.getElementById("format").value;
   if (f === "lower") {
-    document.getElementById("bTitle1").textContent = "Р‘Р»РѕРє 1 (РЅРёР·: РјРЅРѕРіРѕСЃСѓСЃС‚Р°РІРЅС‹Рµ в†’ С‚СЏРіРё в†’ РёР·РѕР»СЏС†РёСЏ)";
-    document.getElementById("bTitle2").textContent = "Р‘Р»РѕРє 2 (РєР°СЂРґРёРѕ-РЅРёР· + РєРѕСЂ/Р°РЅС‚РёСЂРѕС‚Р°С†РёСЏ)";
-    document.getElementById("bTitle3").textContent = "Р‘Р»РѕРє 3 (РґРѕР±РёРІРєР° / СЂРµР·РёРЅР° вЂў Р±РµР· РѕС‚РґС‹С…Р°)";
+    document.getElementById("bTitle1").textContent = "Блок 1 (низ: многосуставные → тяги → изоляция)";
+    document.getElementById("bTitle2").textContent = "Блок 2 (кардио-низ + кор/антиротация)";
+    document.getElementById("bTitle3").textContent = "Блок 3 (добивка / резина • без отдыха)";
     document.getElementById("block3NoRest").checked = true;
   } else {
-    document.getElementById("bTitle1").textContent = "Р‘Р»РѕРє 1 (РЅРёР· в†’ РІРµСЂС…)";
-    document.getElementById("bTitle2").textContent = "Р‘Р»РѕРє 2 (РЅРёР· в†’ РІРµСЂС…)";
-    document.getElementById("bTitle3").textContent = "Р‘Р»РѕРє 3 (СЃРІРѕР±РѕРґРЅС‹Р№: РїСЂРµСЃСЃ / СЂРµР·РёРЅР° / РґРѕР±РёРІРєР°)";
+    document.getElementById("bTitle1").textContent = "Блок 1 (низ → верх)";
+    document.getElementById("bTitle2").textContent = "Блок 2 (низ → верх)";
+    document.getElementById("bTitle3").textContent = "Блок 3 (свободный: пресс / резина / добивка)";
   }
   buildPlan();
 }
@@ -826,7 +826,7 @@ function buildPlan() {
   const eqs = selectedEq();
 
   if (!eqs.length) {
-    setBuildStatus("Р’С‹Р±РµСЂРё С…РѕС‚СЏ Р±С‹ РѕРґРёРЅ РІР°СЂРёР°РЅС‚ РёРЅРІРµРЅС‚Р°СЂСЏ. РџР»Р°РЅ РЅРµ РёР·РјРµРЅС‘РЅ.");
+    setBuildStatus("Выбери хотя бы один вариант инвентаря. План не изменён.");
     return;
   }
 
@@ -846,16 +846,16 @@ function buildPlan() {
       const items = pickBlockItems(
         idx + 1, cfg.type, format, cfg.n, eqs, knees, back, wrists, lowImpact, moreStatic, used, antiRepeat, lastHistory
       );
-      if (items.length < cfg.n) shortages.push(`РўСЂРµРЅРёСЂРѕРІРєР° ${s + 1}, Р±Р»РѕРє ${idx + 1}: РґРѕСЃС‚СѓРїРЅРѕ ${items.length} РёР· ${cfg.n}`);
+      if (items.length < cfg.n) shortages.push(`Тренировка ${s + 1}, блок ${idx + 1}: доступно ${items.length} из ${cfg.n}`);
       items.forEach(it => nextHist.add(it.baseName));
       return { num: idx + 1, type: cfg.type, rounds: cfg.r, items };
     });
-    sessions.push({ title: `РўСЂРµРЅРёСЂРѕРІРєР° ${s + 1}`, blocks });
+    sessions.push({ title: `Тренировка ${s + 1}`, blocks });
   }
   if (antiRepeat) lastHistory = nextHist;
   setBuildStatus(
-    `РЎРѕР±СЂР°РЅРѕ: ${count} (Р±Р°Р·Р°: ${CATALOG.length}, СЂРµР¶РёРј: ${format === "lower" ? "РµРґРёРЅС‹Р№ РЅРёР· + С„Р°Р·С‹" : format === "upper" ? "РІРµСЂС…" : format === "hiit" ? "РєР°СЂРґРёРѕ / HIIT" : "РЅРёР·в†’РІРµСЂС…"}).` +
-    (shortages.length ? ` Р’РЅРёРјР°РЅРёРµ: ${shortages.join("; ")}. РћСЃР»Р°Р±СЊ РѕРіСЂР°РЅРёС‡РµРЅРёСЏ РёР»Рё РґРѕР±Р°РІСЊ РёРЅРІРµРЅС‚Р°СЂСЊ.` : "")
+    `Собрано: ${count} (база: ${CATALOG.length}, режим: ${format === "lower" ? "единый низ + фазы" : format === "upper" ? "верх" : format === "hiit" ? "кардио / HIIT" : "низ→верх"}).` +
+    (shortages.length ? ` Внимание: ${shortages.join("; ")}. Ослабь ограничения или добавь инвентарь.` : "")
   );
   renderBuilder();
   rebuildTiming();
@@ -868,21 +868,21 @@ function renderBuilder() {
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
         <b>${escapeHtml(ses.title)}</b>
-        <button class="sec mini" type="button" onclick="loadSessionToLive(${sIdx})">Р’ РєР»Р°СЃСЃ в–¶</button>
+        <button class="sec mini" type="button" onclick="loadSessionToLive(${sIdx})">В класс ▶</button>
       </div>
       ${ses.blocks.map(b => `
         <div class="block-box">
-          <div class="block-title">Р‘Р»РѕРє ${b.num} вЂў ${BLOCK_LABELS[b.type]} Г— ${b.rounds}</div>
+          <div class="block-title">Блок ${b.num} • ${BLOCK_LABELS[b.type]} × ${b.rounds}</div>
           <ol>
             ${b.items.map((it, iIdx) => `
               <li>
                 <div class="li-row">
                   <div>
                     <b>${escapeHtml(it.shortName)}</b>
-                    <span class="small"> В· ${escapeHtml(isLowerFocus(it) ? "РЅРёР·" : it.zone)} В· ${escapeHtml(it.phase)}${it.splitTiming ? " В· СЃРїР»РёС‚" : ""}</span>
+                    <span class="small"> · ${escapeHtml(isLowerFocus(it) ? "низ" : it.zone)} · ${escapeHtml(it.phase)}${it.splitTiming ? " · сплит" : ""}</span>
                     ${showAdapt && it.adapt ? `<div class="small">${escapeHtml(it.adapt)}</div>` : ""}
                   </div>
-                  <button class="sec mini" type="button" onclick="replaceItem(${sIdx},${b.num-1},${iIdx})">Р—Р°РјРµРЅР°</button>
+                  <button class="sec mini" type="button" onclick="replaceItem(${sIdx},${b.num-1},${iIdx})">Замена</button>
                 </div>
               </li>
             `).join("")}
@@ -922,7 +922,7 @@ function replaceItem(sIdx, bIdx, iIdx) {
   const used = new Set(blk.items.filter((_, index) => index !== iIdx).map(x => x.baseName));
   const candidates = pool.filter(x => !used.has(x.baseName));
   if (!candidates.length) {
-    setBuildStatus("РќРµС‚ РїРѕРґС…РѕРґСЏС‰РµР№ Р·Р°РјРµРЅС‹ СЃ С‚РµРєСѓС‰РёРјРё РѕРіСЂР°РЅРёС‡РµРЅРёСЏРјРё. РР·РјРµРЅРё С„РёР»СЊС‚СЂС‹ РёР»Рё РёРЅРІРµРЅС‚Р°СЂСЊ.");
+    setBuildStatus("Нет подходящей замены с текущими ограничениями. Измени фильтры или инвентарь.");
     return;
   }
   const avoidHistory = document.getElementById("history").checked;
@@ -949,7 +949,7 @@ function rebuildTiming() {
     stopBeat();
     pauseMedia();
     releaseWakeLock();
-    setBuildStatus("РџР»Р°РЅ РёР»Рё С‚Р°Р№РјРёРЅРі РёР·РјРµРЅС‘РЅ вЂ” С‚Р°Р№РјРµСЂ РѕСЃС‚Р°РЅРѕРІР»РµРЅ. РќР°Р¶РјРё В«РЎС‚Р°СЂС‚В», С‡С‚РѕР±С‹ РЅР°С‡Р°С‚СЊ Р·Р°РЅРѕРІРѕ.");
+    setBuildStatus("План или тайминг изменён — таймер остановлен. Нажми «Старт», чтобы начать заново.");
   }
   const ses = sessions[0];
   if (!ses) return;
@@ -960,22 +960,22 @@ function rebuildTiming() {
   const warm = Math.max(0, Number(document.getElementById("cfgWarm").value || 300));
   const cool = Math.max(0, Number(document.getElementById("cfgCool").value || 300));
   const stepMode = document.getElementById("stepWindowMode").value;
-  const gearHint = document.getElementById("cfgGearHint").value || "РЎРјРµРЅР° Р±Р»РѕРєР°";
+  const gearHint = document.getElementById("cfgGearHint").value || "Смена блока";
   const block3NoRest = document.getElementById("block3NoRest").checked;
   const manualRounds = Math.max(1, Number(document.getElementById("cfgRounds").value || 12));
   const gearEvery = Math.max(0, Number(document.getElementById("cfgGearEvery").value || 4));
 
   const nextSteps = [];
-  if (warm > 0) nextSteps.push({ type:"warm", label:"Р Р°Р·РјРёРЅРєР°", cue:"СЂР°Р±РѕС‚Р°РµРј", sec:warm });
+  if (warm > 0) nextSteps.push({ type:"warm", label:"Разминка", cue:"работаем", sec:warm });
 
   if (mode === "manual") {
     const flat = ses.blocks.flatMap(b => b.items);
     for (let r = 0; r < manualRounds; r++) {
-      const it = flat[r % flat.length] || { shortName:"Р Р°Р±РѕС‚Р°" };
-      nextSteps.push({ type:"work", label:it.shortName, cue:"СЂР°Р±РѕС‚Р°РµРј", sec:work });
-      if (rest > 0) nextSteps.push({ type:"rest", label:"РџР°СѓР·Р°", cue:"РїР°СѓР·Р°", sec:rest });
+      const it = flat[r % flat.length] || { shortName:"Работа" };
+      nextSteps.push({ type:"work", label:it.shortName, cue:"работаем", sec:work });
+      if (rest > 0) nextSteps.push({ type:"rest", label:"Пауза", cue:"пауза", sec:rest });
       if (gearEvery > 0 && (r + 1) % gearEvery === 0 && r < manualRounds - 1) {
-        nextSteps.push({ type:"gear", label:gearHint, cue:"СЃРјРµРЅР°", sec:blockBreak });
+        nextSteps.push({ type:"gear", label:gearHint, cue:"смена", sec:blockBreak });
       }
     }
   } else {
@@ -983,24 +983,24 @@ function rebuildTiming() {
       const isFinisher = bIdx === 2 && block3NoRest;
       for (let r = 0; r < b.rounds; r++) {
         b.items.forEach(it => {
-          nextSteps.push({ type:"work", label:it.shortName, cue:"СЂР°Р±РѕС‚Р°РµРј", sec:work });
-          if (rest > 0 && !isFinisher) nextSteps.push({ type:"rest", label:"РџР°СѓР·Р°", cue:"РїР°СѓР·Р°", sec:rest });
+          nextSteps.push({ type:"work", label:it.shortName, cue:"работаем", sec:work });
+          if (rest > 0 && !isFinisher) nextSteps.push({ type:"rest", label:"Пауза", cue:"пауза", sec:rest });
         });
         if (!isFinisher && stepMode !== "off" && r < b.rounds - 1) {
           nextSteps.push({
             type:"gear",
-            label: stepMode === "cardio" ? "РЎС‚РµРї В· РєР°СЂРґРёРѕ-Р±Р»РѕРє" : "РЎС‚РµРї В· РѕРєРЅРѕ",
-            cue:"СЃРјРµРЅР°",
+            label: stepMode === "cardio" ? "Степ · кардио-блок" : "Степ · окно",
+            cue:"смена",
             sec: Math.min(45, Math.max(20, blockBreak))
           });
         }
       }
       if (bIdx < ses.blocks.length - 1 && blockBreak > 0) {
-        nextSteps.push({ type:"gear", label:gearHint, cue:"СЃРјРµРЅР°", sec:blockBreak });
+        nextSteps.push({ type:"gear", label:gearHint, cue:"смена", sec:blockBreak });
       }
     });
   }
-  if (cool > 0) nextSteps.push({ type:"cool", label:"Р—Р°РјРёРЅРєР°", cue:"РїР°СѓР·Р°", sec:cool });
+  if (cool > 0) nextSteps.push({ type:"cool", label:"Заминка", cue:"пауза", sec:cool });
 
   steps = nextSteps;
   curIdx = 0;
@@ -1012,7 +1012,7 @@ function rebuildTiming() {
 function renderStepsList() {
   const box = document.getElementById("stepList");
   const total = steps.reduce((a, b) => a + b.sec, 0);
-  box.innerHTML = `<div class="small" style="margin-bottom:8px;">РЁР°РіРѕРІ: ${steps.length} вЂў Р”Р»РёС‚РµР»СЊРЅРѕСЃС‚СЊ: ${fmt(total)}</div>` +
+  box.innerHTML = `<div class="small" style="margin-bottom:8px;">Шагов: ${steps.length} • Длительность: ${fmt(total)}</div>` +
     steps.map((s, i) => `
       <div class="item ${i === curIdx ? "active" : ""}">
         <div><b>${i+1}. ${escapeHtml(s.label)}</b> <span class="small">(${escapeHtml(s.cue)})</span></div>
@@ -1026,13 +1026,13 @@ function renderLivePlan() {
   if (!ses) { box.innerHTML = ""; return; }
   box.innerHTML = `<div class="card"><b>${escapeHtml(ses.title)}</b>` + ses.blocks.map(b => `
     <div class="block-box" style="margin-top:8px;">
-      <div class="block-title">Р‘Р»РѕРє ${b.num} Г— ${b.rounds}</div>
-      ${b.items.map(it => `<div class="small">вЂў ${escapeHtml(it.shortName)}${showAdapt && it.adapt ? ` вЂ” ${escapeHtml(it.adapt)}` : ""}</div>`).join("")}
+      <div class="block-title">Блок ${b.num} × ${b.rounds}</div>
+      ${b.items.map(it => `<div class="small">• ${escapeHtml(it.shortName)}${showAdapt && it.adapt ? ` — ${escapeHtml(it.adapt)}` : ""}</div>`).join("")}
     </div>
   `).join("") + `</div>`;
 }
 function renderClock() {
-  const cur = steps[curIdx] || { type:"work", label:"Р“РѕС‚РѕРІРѕ", cue:"СЂР°Р±РѕС‚Р°РµРј", sec:0 };
+  const cur = steps[curIdx] || { type:"work", label:"Готово", cue:"работаем", sec:0 };
   const nxt = steps[curIdx + 1];
   const total = steps.reduce((a, b) => a + b.sec, 0);
   const rem = left + steps.slice(curIdx + 1).reduce((a, b) => a + b.sec, 0);
@@ -1041,22 +1041,22 @@ function renderClock() {
   const cls = cur.type === "rest" ? "rest" : cur.type === "gear" ? "gear" : "";
   const liveCard = document.getElementById("liveCard");
   liveCard.className = `card live-card ${cls}`;
-  document.getElementById("phasePill").textContent = `${cur.cue.toUpperCase()} вЂў РЁРђР“ ${curIdx+1}/${steps.length || 1}`;
-  document.getElementById("clockMeta").textContent = `РС‚РѕРіРѕ ${fmt(total)} вЂў РћСЃС‚Р°Р»РѕСЃСЊ ${fmt(rem)}`;
+  document.getElementById("phasePill").textContent = `${cur.cue.toUpperCase()} • ШАГ ${curIdx+1}/${steps.length || 1}`;
+  document.getElementById("clockMeta").textContent = `Итого ${fmt(total)} • Осталось ${fmt(rem)}`;
   document.getElementById("liveClock").textContent = fmt(left);
   document.getElementById("liveTitle").textContent = cur.label;
-  document.getElementById("liveNext").textContent = nxt ? `Р”Р°Р»РµРµ: ${nxt.label}` : "Р¤РёРЅР°Р» С‚СЂРµРЅРёСЂРѕРІРєРё";
+  document.getElementById("liveNext").textContent = nxt ? `Далее: ${nxt.label}` : "Финал тренировки";
   document.getElementById("liveBar").style.width = `${pct}%`;
 
   const fs = document.getElementById("fsOverlay");
   fs.className = `fs-overlay ${cls} ${fs.classList.contains("open") ? "open" : ""}`;
-  document.getElementById("fsMeta").textContent = `РЁРђР“ ${curIdx+1}/${steps.length || 1}`;
+  document.getElementById("fsMeta").textContent = `ШАГ ${curIdx+1}/${steps.length || 1}`;
   document.getElementById("fsClock").textContent = fmt(left);
   document.getElementById("fsStage").textContent = cur.cue.toUpperCase();
   document.getElementById("fsTitle").textContent = cur.label;
-  document.getElementById("fsNext").textContent = nxt ? `Р”Р°Р»РµРµ: ${nxt.label}` : "Р¤РёРЅР°Р»";
+  document.getElementById("fsNext").textContent = nxt ? `Далее: ${nxt.label}` : "Финал";
   document.getElementById("fsBar").style.width = `${pct}%`;
-  const btnLabel = running ? "РџР°СѓР·Р°" : "РЎС‚Р°СЂС‚";
+  const btnLabel = running ? "Пауза" : "Старт";
   document.getElementById("runBtn").textContent = btnLabel;
   document.getElementById("fsRunBtn").textContent = btnLabel;
 }
@@ -1108,14 +1108,14 @@ function toggleRun() {
     stopBeat();
     pauseMedia();
     releaseWakeLock();
-    speak("РїР°СѓР·Р°");
+    speak("пауза");
     renderClock();
     return;
   }
   if (!steps.length) rebuildTiming();
   running = true;
   requestWake();
-  speak(steps[curIdx]?.cue || "СЂР°Р±РѕС‚Р°РµРј");
+  speak(steps[curIdx]?.cue || "работаем");
   applyMusicMode();
   clearInterval(tickId);
   tickId = setInterval(() => {
@@ -1180,34 +1180,34 @@ async function closeFullscreen() {
 function openTelegram() {
   const raw = document.getElementById("tgLink").value.trim() || "https://t.me/";
   let url;
-  try { url = new URL(raw); } catch { setBuildStatus("РЈРєР°Р¶Рё РєРѕСЂСЂРµРєС‚РЅСѓСЋ СЃСЃС‹Р»РєСѓ Telegram РІРёРґР° https://t.me/..."); return; }
+  try { url = new URL(raw); } catch { setBuildStatus("Укажи корректную ссылку Telegram вида https://t.me/..."); return; }
   if (url.protocol !== "https:" || !["t.me", "telegram.me"].includes(url.hostname.toLowerCase())) {
-    setBuildStatus("Р Р°Р·СЂРµС€РµРЅС‹ С‚РѕР»СЊРєРѕ СЃСЃС‹Р»РєРё Telegram СЃ Р°РґСЂРµСЃРѕРј t.me РёР»Рё telegram.me.");
+    setBuildStatus("Разрешены только ссылки Telegram с адресом t.me или telegram.me.");
     return;
   }
   window.open(url.href, "_blank", "noopener,noreferrer");
 }
 async function copyText(text, successMessage) {
   try {
-    if (!navigator.clipboard?.writeText) throw new Error("Clipboard API РЅРµРґРѕСЃС‚СѓРїРµРЅ");
+    if (!navigator.clipboard?.writeText) throw new Error("Clipboard API недоступен");
     await navigator.clipboard.writeText(text);
     setBuildStatus(successMessage);
   } catch {
-    setBuildStatus("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРєРѕРїРёСЂРѕРІР°С‚СЊ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё. РџСЂРѕРІРµСЂСЊ СЂР°Р·СЂРµС€РµРЅРёРµ Р±СЂР°СѓР·РµСЂР° РЅР° Р±СѓС„РµСЂ РѕР±РјРµРЅР°.");
+    setBuildStatus("Не удалось скопировать автоматически. Проверь разрешение браузера на буфер обмена.");
   }
 }
 async function copyTelegram() {
-  const lines = sessions.flatMap(s => [s.title, ...s.blocks.flatMap(b => [`Р‘Р»РѕРє ${b.num} Г— ${b.rounds}:`, ...b.items.map(i => `- ${i.shortName}`) ])]);
-  await copyText(lines.join("\n"), "РЎРєРѕРїРёСЂРѕРІР°РЅРѕ РґР»СЏ Telegram.");
+  const lines = sessions.flatMap(s => [s.title, ...s.blocks.flatMap(b => [`Блок ${b.num} × ${b.rounds}:`, ...b.items.map(i => `- ${i.shortName}`) ])]);
+  await copyText(lines.join("\n"), "Скопировано для Telegram.");
 }
 async function copyMarkdown() {
-  const lines = sessions.flatMap(s => [`## ${s.title}`, ...s.blocks.flatMap(b => [`### Р‘Р»РѕРє ${b.num} Г— ${b.rounds}`, ...b.items.map(i => `1. ${i.shortName}`) ])]);
-  await copyText(lines.join("\n"), "РЎРєРѕРїРёСЂРѕРІР°РЅРѕ РІ Markdown.");
+  const lines = sessions.flatMap(s => [`## ${s.title}`, ...s.blocks.flatMap(b => [`### Блок ${b.num} × ${b.rounds}`, ...b.items.map(i => `1. ${i.shortName}`) ])]);
+  await copyText(lines.join("\n"), "Скопировано в Markdown.");
 }
 async function copyShareLink() {
   const url = document.getElementById("tgLink").value.trim();
-  if (!url) { setBuildStatus("РЎРЅР°С‡Р°Р»Р° СѓРєР°Р¶Рё СЃСЃС‹Р»РєСѓ Telegram РІ РїРѕР»Рµ РІС‹С€Рµ."); return; }
-  await copyText(url, "РЎСЃС‹Р»РєР° СЃРєРѕРїРёСЂРѕРІР°РЅР°.");
+  if (!url) { setBuildStatus("Сначала укажи ссылку Telegram в поле выше."); return; }
+  await copyText(url, "Ссылка скопирована.");
 }
 function stopBeat() { clearInterval(beatId); beatId = null; }
 function updateBpm() { if (document.getElementById("musicMode").value === "beat" && running) applyMusicMode(); }
@@ -1221,7 +1221,7 @@ function loadAudioFiles(e) {
   player.removeAttribute("src");
   const sel = document.getElementById("trackSelect");
   sel.innerHTML = uploadedTracks.map((f, i) => `<option value="${i}">${escapeHtml(f.name)}</option>`).join("");
-  if (!uploadedTracks.length) setBuildStatus("РђСѓРґРёРѕС„Р°Р№Р»С‹ РЅРµ РІС‹Р±СЂР°РЅС‹.");
+  if (!uploadedTracks.length) setBuildStatus("Аудиофайлы не выбраны.");
   applyMusicMode();
 }
 function applyMusicMode() {
@@ -1242,13 +1242,13 @@ function applyMusicMode() {
       currentTrackFile = file;
       player.src = currentAudioUrl;
     }
-    if (running) player.play().catch(() => setBuildStatus("Р‘СЂР°СѓР·РµСЂ РЅРµ СЂР°Р·СЂРµС€РёР» РІРѕСЃРїСЂРѕРёР·РІРµРґРµРЅРёРµ Р°СѓРґРёРѕ. РќР°Р¶РјРё В«РЎС‚Р°СЂС‚В» РµС‰С‘ СЂР°Р·."));
+    if (running) player.play().catch(() => setBuildStatus("Браузер не разрешил воспроизведение аудио. Нажми «Старт» ещё раз."));
   } else {
     player.pause();
   }
 }
 function saveTemplate() {
-  const name = document.getElementById("tplName").value.trim() || `РЁР°Р±Р»РѕРЅ ${customTpls.length + 1}`;
+  const name = document.getElementById("tplName").value.trim() || `Шаблон ${customTpls.length + 1}`;
   customTpls.push({ name, cfg: {
     fmt: document.getElementById("format").value,
     t1: document.getElementById("tBlock1").value, n1: document.getElementById("nBlock1").value, r1: document.getElementById("rBlock1").value,
@@ -1258,7 +1258,7 @@ function saveTemplate() {
   try {
     localStorage.setItem(TPL_KEY, JSON.stringify(customTpls));
   } catch {
-    setBuildStatus("РЁР°Р±Р»РѕРЅ РґРѕР±Р°РІР»РµРЅ РґРѕ РїРµСЂРµР·Р°РіСЂСѓР·РєРё, РЅРѕ Р±СЂР°СѓР·РµСЂ РЅРµ СЂР°Р·СЂРµС€РёР» СЃРѕС…СЂР°РЅРёС‚СЊ РµРіРѕ РІ РїР°РјСЏС‚Рё.");
+    setBuildStatus("Шаблон добавлен до перезагрузки, но браузер не разрешил сохранить его в памяти.");
   }
   renderTemplates();
 }
@@ -1278,8 +1278,8 @@ function applyTemplate(i) {
 function renderTemplates() {
   const box = document.getElementById("tplList");
   box.innerHTML = customTpls.map((t, i) => `
-    <span class="tpl-chip">${escapeHtml(t.name)} <button type="button" onclick="applyTemplate(${i})">в–¶</button></span>
-  `).join("") || `<span class="small">РџРѕРєР° РЅРµС‚ СЃРѕС…СЂР°РЅС‘РЅРЅС‹С… С€Р°Р±Р»РѕРЅРѕРІ.</span>`;
+    <span class="tpl-chip">${escapeHtml(t.name)} <button type="button" onclick="applyTemplate(${i})">▶</button></span>
+  `).join("") || `<span class="small">Пока нет сохранённых шаблонов.</span>`;
 }
 function initVoices() {
   if (!("speechSynthesis" in window)) return;
@@ -1297,7 +1297,7 @@ function initVoices() {
     const savedTheme = localStorage.getItem(THEME_KEY);
     if (savedTheme) {
       document.documentElement.setAttribute("data-theme", savedTheme);
-      document.getElementById("themeBtn").textContent = savedTheme === "dark" ? "вЂпёЏ" : "рџЊ™";
+      document.getElementById("themeBtn").textContent = savedTheme === "dark" ? "☀️" : "🌙";
     }
   } catch {}
   initVoices();
